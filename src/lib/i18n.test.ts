@@ -64,4 +64,13 @@ describe("i18n dictionaries", () => {
     }
     expect(offenders).toEqual([]);
   });
+
+  test("no decorative // separators", () => {
+    const offenders = (["en", "it"] as const).flatMap((locale) =>
+      Object.entries(dicts[locale])
+        .filter(([, value]) => /(^|\s)\/\/(\s|$)/.test(value))
+        .map(([key]) => `${locale}:${key}`),
+    );
+    expect(offenders).toEqual([]);
+  });
 });

@@ -223,9 +223,8 @@ function Index() {
                 className="animate-reveal"
                 style={{ animationDelay: `${400 + i * 50}ms` }}
               >
-                <h3 className="text-base font-semibold mb-4">
-                  {p.n} // {p.t}
-                </h3>
+                <span className="block mb-2 text-sm text-muted-foreground tabular-nums">{p.n}</span>
+                <h3 className="text-base font-semibold mb-4">{p.t}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.b}</p>
               </div>
             ))}
