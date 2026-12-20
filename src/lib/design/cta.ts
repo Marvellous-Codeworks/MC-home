@@ -20,3 +20,5 @@ export const CTA_SKETCH_FRAMED = `${CTA_SKETCH} ${SKETCH_FOCUS}`;
 export const CTA_SKETCH_SM = `h-9 px-4 rounded-md text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors bg-transparent hover:bg-muted ${SKETCH_FOCUS}`;
 export const LINK_BRAND = "text-sm font-medium text-brand hover:underline underline-offset-4";
 export const CTA_EDGE = `${BASE} border border-[#0b7acc]/30 bg-[#0b7acc]/10 text-[#0b7acc] dark:text-[#4ab4f5] hover:bg-[#0b7acc]/20`;
+/** Edge store blue, for the text of a sketched secondary that links to the Edge add-on. */
+export const EDGE_TEXT = "text-[#0b7acc] dark:text-[#4ab4f5]";

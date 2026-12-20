@@ -187,6 +187,18 @@ describe("sketch primitives markup", () => {
     expect(secondary).toContain("text-pencil");
   });
 
+  test("SketchButton: edge accent colours only the label, frame stays pencil", () => {
+    const html = renderToStaticMarkup(
+      <SketchButton href="https://edge" accent="edge" external>
+        Edge
+      </SketchButton>,
+    );
+    expect(html).toMatch(/<a [^>]*class="[^"]*text-\[#0b7acc\][^"]*"[^>]*>Edge<\/a>/);
+    expect(html).toContain("text-pencil");
+    const plain = renderToStaticMarkup(<SketchButton href="/x">X</SketchButton>);
+    expect(plain).not.toContain("#0b7acc");
+  });
+
   test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {
     const html = renderToStaticMarkup(<RobotReveal src="/robot.webp" />);
     expect(html).toContain("sketch-erased");
