@@ -9,6 +9,7 @@ export const RESTYLED_FILES: string[] = [
   "src/styles.css",
   "src/routes/__root.tsx",
   "src/lib/design/cta.ts",
+  "src/components/home/CodeBackdrop.tsx",
   "src/components/design/Eyebrow.tsx",
   "src/components/design/SectionHeading.tsx",
   "src/components/SiteNav.tsx",

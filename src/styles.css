@@ -169,6 +169,53 @@
 }
 
 /*
+ * Code scrolling behind the principles band (CodeBackdrop): faint tinted source,
+ * dissolving toward the band's edges. Static unless JavaScript runs and motion is
+ * allowed (see the motion block below).
+ */
+.code-backdrop {
+  --code-a: 14%;
+  color: color-mix(in oklab, var(--color-foreground) var(--code-a), transparent);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, black 25%, black 75%, transparent),
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, black 25%, black 75%, transparent),
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-composite: intersect;
+}
+.dark .code-backdrop {
+  --code-a: 17%;
+}
+/* One column runs right under the stacked texts on small screens: keep it fainter. */
+@media (max-width: 767px) {
+  .code-backdrop {
+    --code-a: 9%;
+  }
+  .dark .code-backdrop {
+    --code-a: 11%;
+  }
+}
+.code-kw {
+  color: color-mix(in oklab, var(--color-pen) calc(var(--code-a) * 1.5), transparent);
+}
+.code-str {
+  color: color-mix(in oklab, var(--color-brand) calc(var(--code-a) * 1.2), transparent);
+}
+.code-num {
+  color: color-mix(in oklab, var(--color-pen) var(--code-a), transparent);
+}
+.code-cm {
+  color: color-mix(in oklab, var(--color-muted-foreground) var(--code-a), transparent);
+  font-style: italic;
+}
+.code-line {
+  position: relative;
+  width: max-content;
+}
+
+/*
  * Sketch layer (src/components/sketch). Elements start undrawn and draw once their
  * root gets data-drawn="true" (see useDrawOnView). The undrawn initial states only
  * apply under html.sketch-js (set by an inline script in the root head) and without
@@ -311,6 +358,60 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-js .code-scroll {
+    animation: code-scroll var(--scroll-dur, 90000ms) linear infinite var(--scroll-dir, normal);
+    will-change: transform;
+  }
+  .sketch-js .code-backdrop[data-inview="false"] .code-scroll {
+    animation-play-state: paused;
+  }
+  .sketch-js .code-typing {
+    clip-path: inset(0 0 0 0);
+    animation: code-type var(--type-ms, 1500ms) steps(var(--chars, 30)) both;
+  }
+  .sketch-js .code-typing::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    height: 1.3em;
+    border-left: 2px solid color-mix(in oklab, var(--color-pen) 60%, transparent);
+    animation:
+      code-caret var(--type-ms, 1500ms) steps(var(--chars, 30)) both,
+      code-blink 0.9s steps(1) infinite;
+  }
+}
+
+@keyframes code-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes code-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes code-caret {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--chars, 30) * 1ch));
+  }
+}
+@keyframes code-blink {
+  50% {
+    opacity: 0;
+  }
+}
 @keyframes sketch-sway {
   0%,
   100% {

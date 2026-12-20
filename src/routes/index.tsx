@@ -11,6 +11,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { ToolCards } from "@/components/home/ToolCards";
 import { BlogGrid } from "@/components/home/BlogGrid";
+import { CodeBackdrop } from "@/components/home/CodeBackdrop";
 import { LINK_BRAND } from "@/lib/design/cta";
 import { SITE_CONTAINER } from "@/lib/design/layout";
 import { aggregateProof } from "@/lib/home-proof";
@@ -221,8 +222,9 @@ function Index() {
           </div>
         </HomeSection>
 
-        {/* Principles: a quiet full-width band right under the products */}
-        <section className="bg-muted/40 py-12">
+        {/* Principles: a quiet full-width band right under the products, over scrolling code */}
+        <section className="relative isolate overflow-hidden bg-muted/40 py-12">
+          <CodeBackdrop className="-z-10" />
           <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-10 md:gap-12`}>
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
