@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -267,7 +268,6 @@
 .sketch-fade {
   opacity: 0;
 }
-
 
 /* Intro-only pieces: guides that fade away once the mascot is drawn. */
 .sketch-intro-only {

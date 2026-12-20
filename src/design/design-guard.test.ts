@@ -93,13 +93,20 @@ describe("design guard", () => {
     expect(css).not.toContain("JetBrains");
   });
 
-  test("fonts: Geist loaded, old fonts gone", () => {
+  test("fonts: self-hosted Geist, Geist Mono and Caveat, no font CDN", () => {
     const root = readFileSync(join(ROOT, "src/routes/__root.tsx"), "utf8");
-    expect(root).toContain("family=Geist:wght@400;500;600");
-    expect(root).toContain("family=Geist+Mono:wght@500");
-    expect(root).toContain("family=Caveat:wght@500;700");
-    expect(root).not.toContain("family=Inter");
-    expect(root).not.toContain("JetBrains");
+    const fonts = readFileSync(join(ROOT, "src/fonts.css"), "utf8");
+    const styles = readFileSync(join(ROOT, "src/styles.css"), "utf8");
+    expect(styles).toContain('@import "./fonts.css"');
+    for (const family of ["Geist", "Geist Mono", "Caveat"]) {
+      expect(fonts).toContain(`font-family: "${family}"`);
+    }
+    for (const source of [root, fonts, styles]) {
+      expect(source).not.toContain("fonts.googleapis.com");
+      expect(source).not.toContain("fonts.gstatic.com");
+      expect(source).not.toContain("Inter");
+      expect(source).not.toContain("JetBrains");
+    }
   });
 
   test("guard covers every component and route", () => {
