@@ -7,7 +7,7 @@ export interface ExtensionStats {
   ratingCount: number | null;
 }
 
-function parseUsers(label: string): number | null {
+export function parseUsers(label: string): number | null {
   const m = label.match(/^([0-9][0-9,.]*)([KM]?)$/);
   if (!m) return null;
   const suffix = m[2];
@@ -19,7 +19,7 @@ function parseUsers(label: string): number | null {
   return Math.round(base * mult);
 }
 
-function parseStats(html: string): ExtensionStats {
+export function parseStats(html: string): ExtensionStats {
   // Total users. Legacy markup: ">100,000 users<".
   // Current markup splits value and label into sibling spans:
   // "<span ...>90K</span><span ...>users</span>"
