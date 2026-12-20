@@ -45,7 +45,7 @@ const CELL =
 
 /**
  * Screenshot gallery that adapts to the image count.
- * - Below sm: a horizontal strip that snaps from image to image.
+ * - Below sm: a horizontal strip that snaps from image to image (padded so focus rings show).
  * - sm to lg: two columns, the first image full width; an odd last one spans both.
  * - lg: a 12-column layout from LG_SPANS, with no empty cells or stray rows.
  * Click any image to open it in the lightbox.
@@ -60,7 +60,9 @@ export function ScreenshotGallery({ slides }: ScreenshotGalleryProps) {
 
   return (
     <>
-      <div className="flex gap-2 overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-12">
+      {/* Below sm the strip scrolls, which would clip the focus ring: a 4px inner
+          padding (cancelled by a negative margin) leaves room for ring and offset. */}
+      <div className="-m-1 flex gap-2 overflow-x-auto scroll-px-1 p-1 snap-x snap-mandatory sm:m-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:p-0 lg:grid-cols-12">
         {cells.map((slide, i) => {
           const wide = i === 0 || (oddTail && i === cells.length - 1);
           const showExtra = extra > 0 && i === cells.length - 1;
