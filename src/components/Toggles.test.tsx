@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { I18nProvider } from "../lib/i18n";
 import { LanguageToggle, ThemeCycleButton } from "./Toggles";
+import { textContent } from "@/test/text-content";
 
 describe("LanguageToggle", () => {
   test("icon-only menu trigger with an accessible label", () => {
@@ -12,7 +13,7 @@ describe("LanguageToggle", () => {
     );
     expect(html).toContain('aria-label="Language"');
     expect(html).toContain('aria-haspopup="menu"');
-    const text = html.replace(/<[^>]*>/g, "");
+    const text = textContent(html);
     expect(text).not.toMatch(/\b(EN|IT|en|it)\b/);
   });
 });

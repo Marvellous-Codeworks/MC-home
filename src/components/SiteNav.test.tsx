@@ -6,6 +6,7 @@ import { ThemeProvider } from "../lib/theme";
 import { SiteNav } from "./SiteNav";
 import { BrandInitials, BrandType } from "./BrandType";
 import { MobileMenu } from "./MobileMenu";
+import { textContent } from "@/test/text-content";
 
 describe("header brand", () => {
   test("home link carries the full name as its accessible name", () => {
@@ -24,7 +25,7 @@ describe("header brand", () => {
   test("server renders the full name, hidden from assistive tech", () => {
     const html = renderToStaticMarkup(<BrandType />);
     expect(html.startsWith('<span aria-hidden="true"')).toBe(true);
-    const visible = html.slice(html.indexOf("</span>") + 7).replace(/<[^>]*>/g, "");
+    const visible = textContent(html.slice(html.indexOf("</span>") + 7));
     expect(visible).toBe("Marvellous Codeworks");
     expect(html).not.toContain("brand-caret");
   });
@@ -32,7 +33,7 @@ describe("header brand", () => {
   test("small screens get the initials with a caret, hidden from assistive tech", () => {
     const html = renderToStaticMarkup(<BrandInitials />);
     expect(html.startsWith('<span aria-hidden="true"')).toBe(true);
-    expect(html.replace(/<[^>]*>/g, "")).toBe("MC");
+    expect(textContent(html)).toBe("MC");
     expect(html).toContain("brand-caret");
   });
 });
