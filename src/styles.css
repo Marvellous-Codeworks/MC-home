@@ -268,10 +268,6 @@
   opacity: 0;
 }
 
-/* Mascot poses (RobotReveal): placed with a static transform round this origin. */
-.sketch-pose {
-  transform-origin: 50% 60%;
-}
 
 /* Intro-only pieces: guides that fade away once the mascot is drawn. */
 .sketch-intro-only {

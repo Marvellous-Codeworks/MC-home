@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { ConstructionLines } from "./ConstructionLines";
 import { ROBOT_SKETCH } from "./robot-sketch-paths";
 import { sketchDelay, useDrawOnView } from "./useDrawOnView";
@@ -17,27 +17,48 @@ const REVEAL_DELAY = 1900;
 const GUIDES_OUT_START = 2600;
 const GUIDES_OUT_MS = 500;
 
-/** Side poses sketch and wipe in a little after the front one (ms per pose). */
-const POSE_STAGGER = 150;
+/** Companions sketch and wipe in one after another, a little after the front pose. */
+const POSE_STAGGER = 110;
 
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+/** Layout unit: positions are given in px of a 440px box and scale with the box. */
+const UNIT = 440;
 
 /**
- * Where a pose stands at angle `deg` round the mascot (0 = front, ±120 = sides):
- * a horizontal ellipse seen slightly from above, smaller and dimmer toward the back.
- * Positions snap to half pixels so the still images stay crisp.
+ * A companion standing round the front pose, in px of the 440 box:
+ * `size` is its share of the front pose's box, `x` the centre of its box, `ground`
+ * where its feet (the bottom of its figure, `foot` share down its image) rest.
+ * Smaller and slightly faded further back (`opacity`), stacked by `z`
+ * (the front pose sits at 5); `flip` mirrors it to face the other way. `blur` (px)
+ * keeps it out of focus behind the sharp front pose, more the further back it is;
+ * only the image is blurred, its pencil sketch is drawn sharp.
  */
-function posePlacement(deg: number, width = 440) {
-  const rad = (deg * Math.PI) / 180;
-  const front = (1 + Math.cos(rad)) / 2;
-  const scale = lerp(0.34, 1, front);
-  const snap = (n: number) => Math.round(n * 2) / 2;
-  const x = snap(0.4 * width * Math.sin(rad));
-  const y = snap(0.12 * width * (1 - front));
+export interface Companion {
+  src: string;
+  sketch?: PoseSketch;
+  size: number;
+  x: number;
+  ground: number;
+  foot: number;
+  flip?: boolean;
+  opacity?: number;
+  blur?: number;
+  z: number;
+}
+
+/** 1x1 transparent GIF: the image source below `companionsFrom`. */
+const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+const pct = (px: number) => `${((Math.round(px) / UNIT) * 100).toFixed(4)}%`;
+
+function companionStyle(c: Companion): CSSProperties {
+  const w = c.size * UNIT;
   return {
-    transform: `translate3d(${x}px, ${y}px, 0) scale(${scale.toFixed(4)})`,
-    opacity: lerp(0.3, 1, front).toFixed(3),
-    zIndex: String(Math.round(front * 10)),
+    left: pct(c.x - w / 2),
+    top: pct(c.ground - c.foot * w),
+    width: pct(w),
+    height: pct(w),
+    opacity: c.opacity,
+    zIndex: c.z,
   };
 }
 
@@ -76,73 +97,83 @@ function PoseLines({ sketch, offset }: { sketch: PoseSketch; offset: number }) {
 }
 
 /**
- * The mascot as it is being sketched: guides, then pencil line art traced from the
- * images themselves (see scripts/trace-robot.py), then the real images wipe in over
- * it while the pencil fades out, and the guides fade away. All the poses stand in
- * their final places from the start (front large and centred, the sides smaller and
- * dimmer beside it) and are sketched together, the sides a beat after the front, so
- * nothing appears later or moves afterwards. With reduced motion (or no JavaScript)
- * the images show at once in the same arrangement, and neither the sketch nor the
- * guides are ever visible. Keeps the box size of the plain image (no layout shift).
+ * The mascot and its crew as they are being sketched: guides, then pencil line art
+ * traced from the images themselves (see scripts/trace-robot.py), then the real
+ * images wipe in over it while the pencil fades out, and the guides fade away.
+ * Everyone stands in their final place from the start and is sketched in one go,
+ * each companion a beat after the last, so nothing appears later or moves afterwards.
+ * With reduced motion (or no JavaScript) the images show at once in the same
+ * arrangement, and neither the sketch nor the guides are ever visible. Keeps the
+ * box size of the front image (no layout shift); companions may reach past it.
  */
 export function RobotReveal({
   src,
   sketch,
-  poses = [],
+  companions = [],
+  companionsFrom,
   className = "",
 }: {
   src: string;
-  /** Line art of the main pose (defaults to the cheering mascot). */
+  /** Line art of the front pose (defaults to the cheering mascot). */
   sketch?: PoseSketch;
-  /** Further poses beside the front one, each with its line art and a scale that evens out its framing. */
-  poses?: { src: string; scale: number; sketch?: PoseSketch }[];
+  companions?: Companion[];
+  /** Viewport width (px) from which the companions show; below it their images are not fetched. */
+  companionsFrom?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useDrawOnView(ref, true);
-  const all = [{ src, scale: 1, sketch: sketch ?? ROBOT_SKETCH }, ...poses];
+  const front = sketch ?? ROBOT_SKETCH;
   return (
-    <div ref={ref} className={`relative ${className}`}>
+    <div ref={ref} className={`pointer-events-none relative ${className}`}>
       <ConstructionLines
         className="inset-0 h-full w-full"
         fadeOut={{ at: GUIDES_OUT_START, ms: GUIDES_OUT_MS }}
       />
-      <div className="relative h-full w-full">
-        {all.map((pose, i) => {
-          const offset = i * POSE_STAGGER;
-          return (
+      <div className="sketch-pose relative z-[5] h-full w-full">
+        <PoseLines sketch={front} offset={0} />
+        <img
+          src={src}
+          alt=""
+          aria-hidden="true"
+          width={840}
+          height={840}
+          decoding="async"
+          className="sketch-reveal relative h-full w-full"
+          style={sketchDelay(REVEAL_DELAY)}
+        />
+      </div>
+      {companions.map((c, i) => {
+        const offset = (i + 1) * POSE_STAGGER;
+        return (
+          <div key={c.src} className="sketch-pose absolute" style={companionStyle(c)}>
             <div
-              key={pose.src}
-              className={`sketch-pose ${i === 0 ? "relative" : "absolute inset-0"} h-full w-full`}
-              style={posePlacement((i * 360) / all.length)}
+              className="relative h-full w-full"
+              style={c.flip ? { transform: "scaleX(-1)" } : undefined}
             >
-              <div
-                className="relative h-full w-full"
-                style={
-                  pose.scale === 1
-                    ? undefined
-                    : { transform: `translateY(${(1 - pose.scale) * 30}%) scale(${pose.scale})` }
-                }
-              >
-                {pose.sketch && <PoseLines sketch={pose.sketch} offset={offset} />}
+              {c.sketch && <PoseLines sketch={c.sketch} offset={offset} />}
+              <picture>
+                {/* Below `companionsFrom` the crew is hidden: an empty source, so nothing downloads. */}
+                {companionsFrom && (
+                  <source media={`(max-width: ${companionsFrom - 0.02}px)`} srcSet={BLANK_GIF} />
+                )}
                 <img
-                  src={pose.src}
+                  src={c.src}
                   alt=""
                   aria-hidden="true"
-                  width={840}
-                  height={840}
                   decoding="async"
-                  // Side poses wait until laid out, so a hidden mascot (below lg) fetches
-                  // only the front image.
-                  loading={i === 0 ? undefined : "lazy"}
+                  loading="lazy"
                   className="sketch-reveal relative h-full w-full"
-                  style={sketchDelay(REVEAL_DELAY + offset)}
+                  style={sketchDelay(
+                    REVEAL_DELAY + offset,
+                    c.blur ? { filter: `blur(${c.blur}px) saturate(0.85)` } : undefined,
+                  )}
                 />
-              </div>
+              </picture>
             </div>
-          );
-        })}
-      </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

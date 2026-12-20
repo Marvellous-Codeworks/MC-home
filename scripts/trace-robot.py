@@ -3,8 +3,10 @@ Trace the mascot's dark outline into the line art used by the hero's sketch-to-i
 
   python scripts/trace-robot.py <image> <out.ts> [CONST_NAME] [epsilon]
 
-  e.g. python scripts/trace-robot.py src/assets/suspendy-guy-lotus.webp \
-         src/components/sketch/robot-sketch-lotus.ts ROBOT_SKETCH_LOTUS 1.6
+  e.g. python scripts/trace-robot.py path/to/suspendy-guy-doctor.png \
+         src/components/sketch/robot-sketch-doctor.ts ROBOT_SKETCH_DOCTOR 1.6
+
+Trace from the high-resolution original, not the small webp shipped in src/assets.
 
 Images are scaled to 840x840 first, so every pose shares one viewBox and one set of
 thresholds. Raise epsilon to trade detail for a smaller file (aim for about 10 KB).

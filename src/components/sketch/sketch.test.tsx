@@ -337,37 +337,64 @@ describe("sketch primitives markup", () => {
     expect(css).not.toMatch(/eraser|sketch-crumb/);
   });
 
-  test("RobotReveal poses: in their final places from the start, each sketched before its image", () => {
+  test("RobotReveal crew: in place from the start, sketched sharp, images out of focus", () => {
     const lines = [{ group: "head" as const, d: ["M0 0 L10 10"] }];
     const html = renderToStaticMarkup(
       <RobotReveal
         src="/a.webp"
-        poses={[
-          { src: "/b.webp", scale: 0.8, sketch: lines },
-          { src: "/c.webp", scale: 0.84, sketch: lines },
+        companions={[
+          {
+            src: "/b.webp",
+            sketch: lines,
+            size: 0.66,
+            x: 405,
+            ground: 400,
+            foot: 0.97,
+            flip: true,
+            blur: 2,
+            z: 4,
+          },
+          {
+            src: "/c.webp",
+            sketch: lines,
+            size: 0.42,
+            x: 505,
+            ground: 300,
+            foot: 0.96,
+            opacity: 0.9,
+            blur: 5,
+            z: 1,
+          },
         ]}
       />,
     );
     const poses = [
       ...html.matchAll(
-        /<div class="sketch-pose[^"]*" style="([^"]*)">(.*?)<img src="([^"]*)" alt="" aria-hidden="true"[^>]*style="([^"]*)"/g,
+        /<div class="sketch-pose[^"]*"(?: style="([^"]*)")?>(.*?)<img src="([^"]*)" alt="" aria-hidden="true"[^>]*style="([^"]*)"/g,
       ),
     ];
     expect(poses.map((m) => m[3])).toEqual(["/a.webp", "/b.webp", "/c.webp"]);
-    expect(poses[0][1]).toContain("opacity:1");
-    // Sides already at their final opacity: nothing pops in later.
-    for (const p of poses.slice(1))
-      expect(Number(p[1].match(/opacity:([\d.]+)/)?.[1])).toBeGreaterThan(0.3);
+    // Front pose: in the flow, sharp, full opacity.
+    expect(poses[0][1]).toBeUndefined();
+    expect(poses[0][4]).not.toContain("blur(");
+    // Companions placed in % of the box (scale with it), visible from the start.
+    expect(poses[1][1]).toContain("left:"); // 405 - 145 = 260 of 440
+    expect(poses[1][1]).toContain("59.0909%");
+    expect(poses[2][1]).toContain("opacity:0.9");
+    // Mirrored companion: sketch and image flip together, so the trace still fits.
+    expect(poses[1][2]).toMatch(
+      /^<div class="relative h-full w-full" style="transform:scaleX\(-1\)">/,
+    );
+    // Pencil lines sharp, image blurred, more the further back; companions lazy-load.
     for (const p of poses) expect(p[2]).toContain("sketch-fade");
+    expect(poses[1][2]).not.toContain("blur(");
+    expect(poses[1][4]).toContain("filter:blur(2px)");
+    expect(poses[2][4]).toContain("filter:blur(5px)");
+    expect(poses[1][0]).toContain('loading="lazy"');
     // Images wipe in one after the other.
     const delays = poses.map((p) => Number(p[4].match(/--sketch-delay:(\d+)ms/)?.[1]));
     expect(delays[1]).toBeGreaterThan(delays[0]);
     expect(delays[2]).toBeGreaterThan(delays[1]);
-    // Static trio: front centred, the two sides mirrored either side of it.
-    const x = poses.map((p) => Number(p[1].match(/translate3d\((-?[\d.]+)px/)?.[1]));
-    expect(x[0]).toBe(0);
-    expect(x[1]).toBe(-x[2]);
-    expect(x[1]).not.toBe(0);
   });
 
   test("RobotReveal: no motion after the intro (no ring loop)", () => {
