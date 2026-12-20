@@ -13,6 +13,8 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { SketchButton } from "@/components/sketch/SketchButton";
+import { ALERT_ERROR, INPUT, TEXTAREA } from "@/lib/design/form";
 
 const BROWSERS = ["Chrome", "Edge", "Brave", "Vivaldi", "Opera", "Other"] as const;
 const OPERATING_SYSTEMS = ["Windows", "macOS", "Linux", "ChromeOS", "Other"] as const;
@@ -66,8 +68,9 @@ const schema = z
 
 type FormValues = z.infer<typeof schema>;
 
-const inputClass = "h-10 w-full border border-border bg-background px-3 text-sm";
-const textareaClass = "w-full border border-border bg-background px-3 py-2 text-sm";
+/** Inline link inside running text: brand colour, underlined so it does not rely on colour alone. */
+const INLINE_LINK =
+  "font-medium text-brand underline underline-offset-4 decoration-brand/40 hover:decoration-brand transition-colors";
 
 function buildBody(v: FormValues): string {
   const sections: string[] =
@@ -149,9 +152,11 @@ export function ReportForm({
 
   if (status === "sent") {
     return (
-      <div className="border border-border p-8 space-y-2">
-        <p className="font-mono text-sm font-bold">{t("report.form.success.title")}</p>
-        <p className="text-sm text-muted-foreground">
+      <div role="status" className="space-y-2">
+        <p className="text-base font-semibold tracking-[-0.01em]">
+          {t("report.form.success.title")}
+        </p>
+        <p className="text-sm text-muted-foreground leading-relaxed">
           {t("report.form.success.body").replace("{email}", form.getValues("email"))}
         </p>
       </div>
@@ -160,7 +165,7 @@ export function ReportForm({
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 max-w-xl">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <input
           type="text"
           tabIndex={-1}
@@ -177,7 +182,7 @@ export function ReportForm({
             <FormItem>
               <FormLabel>{t("report.form.type")}</FormLabel>
               <FormControl>
-                <select {...field} className={inputClass}>
+                <select {...field} className={INPUT}>
                   <option value="bug">{t("report.form.type.bug")}</option>
                   <option value="feature">{t("report.form.type.feature")}</option>
                 </select>
@@ -197,7 +202,7 @@ export function ReportForm({
                 <input
                   {...field}
                   placeholder={t("report.form.title.placeholder")}
-                  className={inputClass}
+                  className={INPUT}
                 />
               </FormControl>
               <FormMessage />
@@ -217,7 +222,7 @@ export function ReportForm({
                     <input
                       {...field}
                       placeholder={t("report.form.tmsVersion.placeholder")}
-                      className={inputClass}
+                      className={INPUT}
                     />
                   </FormControl>
                   <FormMessage />
@@ -232,7 +237,7 @@ export function ReportForm({
                 <FormItem>
                   <FormLabel>{t("report.form.browser")}</FormLabel>
                   <FormControl>
-                    <select {...field} className={inputClass}>
+                    <select {...field} className={INPUT}>
                       <option value="">{t("report.form.select")}</option>
                       {BROWSERS.map((b) => (
                         <option key={b} value={b}>
@@ -256,7 +261,7 @@ export function ReportForm({
                     <input
                       {...field}
                       placeholder={t("report.form.browserVersion.placeholder")}
-                      className={inputClass}
+                      className={INPUT}
                     />
                   </FormControl>
                   <FormMessage />
@@ -271,7 +276,7 @@ export function ReportForm({
                 <FormItem>
                   <FormLabel>{t("report.form.os")}</FormLabel>
                   <FormControl>
-                    <select {...field} className={inputClass}>
+                    <select {...field} className={INPUT}>
                       <option value="">{t("report.form.select")}</option>
                       {OPERATING_SYSTEMS.map((o) => (
                         <option key={o} value={o}>
@@ -296,7 +301,7 @@ export function ReportForm({
                       {...field}
                       placeholder={t("report.form.whatHappened.placeholder")}
                       rows={5}
-                      className={textareaClass}
+                      className={TEXTAREA}
                     />
                   </FormControl>
                   <FormMessage />
@@ -315,7 +320,7 @@ export function ReportForm({
                       {...field}
                       placeholder={t("report.form.steps.placeholder")}
                       rows={5}
-                      className={textareaClass}
+                      className={TEXTAREA}
                     />
                   </FormControl>
                   <FormMessage />
@@ -334,7 +339,7 @@ export function ReportForm({
                       {...field}
                       placeholder={t("report.form.expected.placeholder")}
                       rows={3}
-                      className={textareaClass}
+                      className={TEXTAREA}
                     />
                   </FormControl>
                   <FormMessage />
@@ -342,13 +347,13 @@ export function ReportForm({
               )}
             />
 
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {t("report.form.diagnosticHint")}{" "}
               <a
                 href={DIAGNOSTIC_GUIDE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-foreground"
+                className={INLINE_LINK}
               >
                 {t("report.form.diagnosticHint.link")}
               </a>
@@ -357,7 +362,7 @@ export function ReportForm({
                 href={LOGDROP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline hover:text-foreground"
+                className={INLINE_LINK}
               >
                 {t("report.form.diagnosticHint.logdropLink")}
               </a>{" "}
@@ -379,7 +384,7 @@ export function ReportForm({
                       {...field}
                       placeholder={t("report.form.problem.placeholder")}
                       rows={5}
-                      className={textareaClass}
+                      className={TEXTAREA}
                     />
                   </FormControl>
                   <FormMessage />
@@ -398,7 +403,7 @@ export function ReportForm({
                       {...field}
                       placeholder={t("report.form.solution.placeholder")}
                       rows={5}
-                      className={textareaClass}
+                      className={TEXTAREA}
                     />
                   </FormControl>
                   <FormMessage />
@@ -417,7 +422,7 @@ export function ReportForm({
                       {...field}
                       placeholder={t("report.form.alternatives.placeholder")}
                       rows={3}
-                      className={textareaClass}
+                      className={TEXTAREA}
                     />
                   </FormControl>
                   <FormMessage />
@@ -438,7 +443,7 @@ export function ReportForm({
                   {...field}
                   type="email"
                   placeholder={t("report.form.email.placeholder")}
-                  className={inputClass}
+                  className={INPUT}
                 />
               </FormControl>
               <FormMessage />
@@ -446,15 +451,17 @@ export function ReportForm({
           )}
         />
 
-        {status === "error" && <p className="text-sm text-destructive">{t("report.form.error")}</p>}
+        {status === "error" && (
+          <p role="alert" className={ALERT_ERROR}>
+            {t("report.form.error")}
+          </p>
+        )}
 
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="h-11 px-6 bg-primary text-primary-foreground font-mono font-bold text-xs uppercase tracking-widest hover:bg-foreground transition-colors rounded-sm disabled:opacity-50"
-        >
-          {status === "sending" ? t("report.form.submitting") : t("report.form.submit")}
-        </button>
+        <div className="pt-2">
+          <SketchButton variant="primary" type="submit" disabled={status === "sending"}>
+            {status === "sending" ? t("report.form.submitting") : t("report.form.submit")}
+          </SketchButton>
+        </div>
       </form>
     </Form>
   );

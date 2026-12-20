@@ -47,6 +47,12 @@ export const RESTYLED_FILES: string[] = [
   "src/components/ReleaseNotes.tsx",
   "src/components/tool/ToolPage.tsx",
   "src/components/page/PageSections.tsx",
+  "src/components/LegalPage.tsx",
+  "src/components/ReportForm.tsx",
+  "src/routes/tms_.report.tsx",
+  "src/routes/tms_.report_.status.$issueNumber.tsx",
+  "src/lib/design/form.ts",
+  "src/lib/design/layout.ts",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";

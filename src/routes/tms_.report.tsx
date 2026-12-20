@@ -4,6 +4,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ReportForm } from "@/components/ReportForm";
 import { useI18n } from "@/lib/i18n";
 import { TMS_REPO } from "@/lib/tms-repo";
+import { ALERT_ERROR } from "@/lib/design/form";
+import { SITE_CONTAINER } from "@/lib/design/layout";
 
 export const Route = createFileRoute("/tms_/report")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -17,22 +19,34 @@ function TmsReportPage() {
   const { error } = useSearch({ from: "/tms_/report" });
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen overflow-x-clip text-foreground">
       <SiteNav />
-      <main className="max-w-2xl mx-auto px-6 py-12 space-y-8">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-mono font-extrabold tracking-tight">
+      <main className={`${SITE_CONTAINER} pt-12 md:pt-16 pb-16 md:pb-20`}>
+        <div className="max-w-2xl">
+          <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">
             {t("report.form.heading")}
           </h1>
-          <p className="text-muted-foreground">{t("report.form.intro")}</p>
+          <p className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-[60ch] text-pretty">
+            {t("report.form.intro")}
+          </p>
         </div>
-        {error === "expired" && (
-          <p className="text-sm text-destructive">{t("report.confirm.error.body")}</p>
-        )}
-        {error === "github" && (
-          <p className="text-sm text-destructive">{t("report.confirm.error.github")}</p>
-        )}
-        <ReportForm repo={TMS_REPO} productKey="tms" />
+
+        <div className="mt-10 max-w-2xl space-y-6">
+          {error === "expired" && (
+            <p role="alert" className={ALERT_ERROR}>
+              {t("report.confirm.error.body")}
+            </p>
+          )}
+          {error === "github" && (
+            <p role="alert" className={ALERT_ERROR}>
+              {t("report.confirm.error.github")}
+            </p>
+          )}
+          {/* A plain card: a drawn frame would only start once 40% of this tall form is in view */}
+          <div className="rounded-lg border border-border bg-card p-5 md:p-8">
+            <ReportForm repo={TMS_REPO} productKey="tms" />
+          </div>
+        </div>
       </main>
       <SiteFooter />
     </div>
