@@ -183,6 +183,10 @@ const en: Dict = {
   "notif.mark_all": "Mark all as read",
   "notif.read_more": "Read more →",
   "notif.loading": "Loading…",
+  "notif.error": "Couldn't load announcements.",
+  "lightbox.close": "Close",
+  "lightbox.prev": "Previous screenshot",
+  "lightbox.next": "Next screenshot",
 
   "blog.section": "Latest from the blog",
   "blog.cta.all": "All posts →",
@@ -450,6 +454,10 @@ const it: Dict = {
   "notif.mark_all": "Segna tutto come letto",
   "notif.read_more": "Leggi l'articolo →",
   "notif.loading": "Caricamento…",
+  "notif.error": "Impossibile caricare gli annunci.",
+  "lightbox.close": "Chiudi",
+  "lightbox.prev": "Screenshot precedente",
+  "lightbox.next": "Screenshot successivo",
 
   "blog.section": "Dal blog",
   "blog.cta.all": "Tutti gli articoli →",

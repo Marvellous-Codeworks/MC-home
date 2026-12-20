@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { NAV_ICON_BUTTON } from "@/lib/design/layout";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 interface LightboxSlide {
@@ -15,10 +16,15 @@ interface LightboxProps {
   onIndexChange: (index: number) => void;
 }
 
+/** Everything Tab can land on inside the dialog. */
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 /** The nav icon button, a touch larger over the dark overlay. */
 const CONTROL = cn(NAV_ICON_BUTTON, "h-11 w-11 [&_svg]:size-5 shadow-sm");
 
 export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProps) {
+  const { t } = useI18n();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -36,7 +42,7 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
       if (e.key === "ArrowRight") onIndexChange((index + 1) % slides.length);
       if (e.key === "Tab") {
         // Keep Tab inside the dialog (aria-modal).
-        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>("button");
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE);
         if (!focusable || focusable.length === 0) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
@@ -75,7 +81,7 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
         ref={closeRef}
         type="button"
         onClick={onClose}
-        aria-label="Close"
+        aria-label={t("lightbox.close")}
         className={cn(CONTROL, "absolute top-4 right-4 sm:top-6 sm:right-6")}
       >
         <X aria-hidden />
@@ -89,7 +95,7 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
               e.stopPropagation();
               onIndexChange((index - 1 + slides.length) % slides.length);
             }}
-            aria-label="Previous screenshot"
+            aria-label={t("lightbox.prev")}
             className={cn(CONTROL, "absolute left-2 sm:left-6 top-1/2 -translate-y-1/2")}
           >
             <ChevronLeft aria-hidden />
@@ -100,7 +106,7 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
               e.stopPropagation();
               onIndexChange((index + 1) % slides.length);
             }}
-            aria-label="Next screenshot"
+            aria-label={t("lightbox.next")}
             className={cn(CONTROL, "absolute right-2 sm:right-6 top-1/2 -translate-y-1/2")}
           >
             <ChevronRight aria-hidden />

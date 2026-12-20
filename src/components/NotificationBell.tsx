@@ -45,7 +45,11 @@ export function NotificationBell() {
   const readIds = readIdsStore.useValue();
   const [open, setOpen] = useState(false);
 
-  const { data: posts = [], isLoading } = useQuery<BlogNotification[]>({
+  const {
+    data: posts = [],
+    isLoading,
+    isError,
+  } = useQuery<BlogNotification[]>({
     queryKey: ["blog-notifications"],
     queryFn: () => fetchNotifs(),
     staleTime: STALE_MS,
@@ -106,6 +110,10 @@ export function NotificationBell() {
           {isLoading ? (
             <p role="status" className="px-4 py-8 text-sm text-muted-foreground text-center">
               {t("notif.loading")}
+            </p>
+          ) : isError ? (
+            <p role="alert" className="px-4 py-8 text-sm text-muted-foreground text-center">
+              {t("notif.error")}
             </p>
           ) : posts.length === 0 ? (
             <p className="px-4 py-8 text-sm text-muted-foreground text-center">
