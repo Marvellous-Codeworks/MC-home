@@ -2,20 +2,20 @@ import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ProductCard } from "@/components/ProductCard";
 import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
-import { BlogCarousel } from "@/components/BlogCarousel";
-import { HeroCarousel } from "@/components/HeroCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/design/SectionHeading";
-import { CTA_SECONDARY, LINK_BRAND } from "@/lib/design/cta";
+import { HomeHero } from "@/components/home/HomeHero";
+import { ProductShowcase } from "@/components/home/ProductShowcase";
+import { ToolCards } from "@/components/home/ToolCards";
+import { BlogGrid } from "@/components/home/BlogGrid";
+import { LINK_BRAND } from "@/lib/design/cta";
+import { aggregateProof } from "@/lib/home-proof";
 import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { useSmoothAnchorScroll } from "@/hooks/use-smooth-anchor-scroll";
 import { useI18n } from "@/lib/i18n";
-import logdropIcon from "@/assets/logdrop-icon.svg";
-import oauthProxyIcon from "@/assets/tms-oauth-proxy-icon.svg";
 
 import tgdChromeLight from "@/assets/tgd-chrome-light.png";
 import tgdChromeDark from "@/assets/tgd-chrome-dark.png";
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/")({
 
 /**
  * One rhythm for every home section: same padding, hairline aligned with the content.
- * `divider={false}` when the content brings its own hairlines: they sit where the divider would.
+ * `divider={false}` after a full-width band, whose own edge already separates the sections.
  */
 function HomeSection({
   id,
@@ -90,7 +90,7 @@ function HomeSection({
   return (
     <section id={id} className="scroll-mt-24 px-6">
       <div
-        className={`max-w-6xl mx-auto pb-20 md:pb-24 ${divider ? "border-t border-border pt-20 md:pt-24" : ""}`}
+        className={`max-w-6xl mx-auto py-20 md:py-24 ${divider ? "border-t border-border" : ""}`}
       >
         {children}
       </div>
@@ -134,76 +134,26 @@ function Index() {
     { title: t("tms.f2.t"), body: t("tms.f2.b") },
     { title: t("tms.f3.t"), body: t("tms.f3.b") },
   ];
-  const moreTools = [
-    {
-      href: "/logdrop",
-      icon: logdropIcon,
-      name: t("logdrop.name"),
-      description: t("logdrop.description"),
-    },
-    {
-      href: "/tms-oauth-proxy",
-      icon: oauthProxyIcon,
-      name: t("oauthproxy.name"),
-      description: t("oauthproxy.description"),
-    },
-  ];
+  const proof = aggregateProof([tmsStats.data, tgdStats.data], [tmsGithub.data, tgdGithub.data]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteNav extensionsHref="#extensions" toolsHref="#tools" />
 
-      <HeroCarousel />
+      <HomeHero
+        proof={proof}
+        usersLoading={(tmsStats.isLoading || tgdStats.isLoading) && proof.users == null}
+        starsLoading={(tmsGithub.isLoading || tgdGithub.isLoading) && proof.stars == null}
+      />
 
       <main>
-        {/* Blog carousel */}
-        <HomeSection>
-          <div className="mb-10">
-            <SectionHeading
-              title={t("blog.section")}
-              action={
-                <a href={BLOG_URL} className={LINK_BRAND}>
-                  {t("blog.cta.all")}
-                </a>
-              }
-            />
-          </div>
-          <BlogCarousel />
-        </HomeSection>
-
-        {/* Extensions */}
+        {/* Extensions: one row per product, text and gallery alternating */}
         <HomeSection id="extensions">
-          <div className="mb-10">
+          <div className="mb-12">
             <SectionHeading title={t("nav.extensions")} />
           </div>
-          <div className="grid lg:grid-cols-2 lg:[grid-template-rows:repeat(6,auto)] gap-6">
-            <ProductCard
-              name={t("tgd.name")}
-              description={t("tgd.description")}
-              features={tgdFeatures}
-              preview={
-                <ScreenshotCarousel
-                  slides={[
-                    { src: tgdChromeLight, alt: "The Great-er Tab Discarder — Chrome (light)" },
-                    { src: tgdChromeDark, alt: "The Great-er Tab Discarder — Chrome (dark)" },
-                    { src: tgdPopupLight, alt: "The Great-er Tab Discarder — Popup (light)" },
-                    { src: tgdPopupDark, alt: "The Great-er Tab Discarder — Popup (dark)" },
-                    { src: tgdOptionsLight, alt: "The Great-er Tab Discarder — Options (light)" },
-                    { src: tgdOptionsDark, alt: "The Great-er Tab Discarder — Options (dark)" },
-                  ]}
-                />
-              }
-              storeUrl={TGD_STORE_URL}
-              edgeUrl={TGD_EDGE_URL}
-              sourceUrl={`https://github.com/${TGD_REPO.owner}/${TGD_REPO.repo}`}
-              pageUrl="/tgd"
-              stats={tgdStats.data}
-              statsLoading={tgdStats.isLoading}
-              github={tgdGithub.data}
-              githubLoading={tgdGithub.isLoading}
-              delay={200}
-            />
-            <ProductCard
+          <div className="space-y-20 md:space-y-28">
+            <ProductShowcase
               name={t("tms.name")}
               description={t("tms.description")}
               features={tmsFeatures}
@@ -227,65 +177,74 @@ function Index() {
               statsLoading={tmsStats.isLoading}
               github={tmsGithub.data}
               githubLoading={tmsGithub.isLoading}
-              delay={300}
+            />
+            <ProductShowcase
+              reverse
+              name={t("tgd.name")}
+              description={t("tgd.description")}
+              features={tgdFeatures}
+              preview={
+                <ScreenshotCarousel
+                  slides={[
+                    { src: tgdChromeLight, alt: "The Great-er Tab Discarder — Chrome (light)" },
+                    { src: tgdChromeDark, alt: "The Great-er Tab Discarder — Chrome (dark)" },
+                    { src: tgdPopupLight, alt: "The Great-er Tab Discarder — Popup (light)" },
+                    { src: tgdPopupDark, alt: "The Great-er Tab Discarder — Popup (dark)" },
+                    { src: tgdOptionsLight, alt: "The Great-er Tab Discarder — Options (light)" },
+                    { src: tgdOptionsDark, alt: "The Great-er Tab Discarder — Options (dark)" },
+                  ]}
+                />
+              }
+              storeUrl={TGD_STORE_URL}
+              edgeUrl={TGD_EDGE_URL}
+              sourceUrl={`https://github.com/${TGD_REPO.owner}/${TGD_REPO.repo}`}
+              pageUrl="/tgd"
+              stats={tgdStats.data}
+              statsLoading={tgdStats.isLoading}
+              github={tgdGithub.data}
+              githubLoading={tgdGithub.isLoading}
             />
           </div>
         </HomeSection>
 
-        {/* Trust signals — extension-specific, keep it right under the extension showcase */}
-        <HomeSection divider={false}>
-          <div className="grid md:grid-cols-3 gap-10 md:gap-12">
+        {/* Principles: a quiet full-width band right under the products */}
+        <section className="bg-muted/40 px-6 py-20 md:py-24">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 md:gap-12">
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
               { n: "03", t: t("trust.03.t"), b: t("trust.03.b") },
-            ].map((p, i) => (
-              <div
-                key={p.n}
-                className="border-t border-border pt-6 animate-reveal"
-                style={{ animationDelay: `${400 + i * 50}ms` }}
-              >
+            ].map((p) => (
+              <div key={p.n}>
                 <span className="block text-sm text-muted-foreground tabular-nums">{p.n}</span>
                 <h3 className="mt-2 text-base font-semibold">{p.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.b}</p>
               </div>
             ))}
           </div>
-        </HomeSection>
+        </section>
 
         {/* Self-hostable tools */}
-        <HomeSection id="tools">
+        <HomeSection id="tools" divider={false}>
           <div className="mb-10">
             <SectionHeading title={t("nav.tools")} />
           </div>
-          <div className="space-y-6">
-            {moreTools.map((tool) => (
-              <div
-                key={tool.href}
-                className="rounded-lg border border-border p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
-              >
-                <div className="flex-1">
-                  <div className="flex items-center gap-3">
-                    <img src={tool.icon} alt="" className="h-9 w-9 shrink-0 rounded-[6px]" />
-                    <h3 className="text-xl font-semibold tracking-tight">
-                      <a href={tool.href} className="hover:text-brand transition-colors">
-                        {tool.name}
-                      </a>
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-prose">
-                    {tool.description}
-                  </p>
-                </div>
-                <a
-                  href={tool.href}
-                  className={`${CTA_SECONDARY} shrink-0 self-start md:self-center`}
-                >
-                  {t("product.learnMore")}
+          <ToolCards />
+        </HomeSection>
+
+        {/* Blog */}
+        <HomeSection>
+          <div className="mb-10">
+            <SectionHeading
+              title={t("blog.section")}
+              action={
+                <a href={BLOG_URL} className={LINK_BRAND}>
+                  {t("blog.cta.all")}
                 </a>
-              </div>
-            ))}
+              }
+            />
           </div>
+          <BlogGrid />
         </HomeSection>
       </main>
 

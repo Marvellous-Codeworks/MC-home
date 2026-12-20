@@ -13,10 +13,13 @@ export const RESTYLED_FILES: string[] = [
   "src/components/design/SectionHeading.tsx",
   "src/components/SiteNav.tsx",
   "src/components/SiteFooter.tsx",
-  "src/components/HeroCarousel.tsx",
-  "src/components/ProductCard.tsx",
-  "src/components/BlogCarousel.tsx",
   "src/routes/index.tsx",
+  "src/components/home/HomeHero.tsx",
+  "src/components/home/HeroPopup.tsx",
+  "src/components/home/ProductShowcase.tsx",
+  "src/components/home/ToolCards.tsx",
+  "src/components/home/BlogGrid.tsx",
+  "src/lib/home-proof.ts",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";
