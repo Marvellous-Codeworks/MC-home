@@ -1,7 +1,11 @@
-import { useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { sketchDelay, useDrawOnView } from "./useDrawOnView";
+import { vary } from "./variation";
 
-/** A red marker loop drawn around inline content. */
+/**
+ * A red marker loop drawn around inline content in one quick gesture: it starts at
+ * the top left, speeds up round the far side and runs past its own start.
+ */
 export function MarkerCircle({
   children,
   delay = 500,
@@ -12,9 +16,17 @@ export function MarkerCircle({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const seed = useId();
   useDrawOnView(ref);
   return (
-    <span ref={ref} className={`relative inline-block ${className}`} style={sketchDelay(delay)}>
+    <span
+      ref={ref}
+      className={`relative inline-block ${className}`}
+      style={sketchDelay(delay + vary(seed, 0, 80), {
+        ["--sketch-dur" as string]: `${vary(seed, 480, 600, 1)}ms`,
+        ["--sketch-ease" as string]: "cubic-bezier(0.55, 0, 0.35, 1)",
+      })}
+    >
       {children}
       <svg
         aria-hidden="true"
@@ -23,7 +35,7 @@ export function MarkerCircle({
         className="pointer-events-none absolute -left-4 -top-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] overflow-visible text-brand"
       >
         <path
-          d="M8 26 C 6 8, 90 4, 94 22 C 97 40, 20 48, 9 30"
+          d="M14 13 C 38 3, 90 5, 94 23 C 97 41, 28 49, 9 34 C 2 26, 8 12, 30 8"
           pathLength={1}
           className="sketch-stroke"
           fill="none"

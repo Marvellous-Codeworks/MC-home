@@ -1,5 +1,6 @@
-import { useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import { sketchDelay, useDrawOnView } from "./useDrawOnView";
+import { vary } from "./variation";
 
 type Arrow = "left" | "right" | "up" | "down" | "up-left";
 
@@ -11,27 +12,44 @@ const ARROWS: Record<Arrow, { box: string; w: number; h: number; d: string }> = 
   "up-left": { box: "0 0 40 28", w: 34, h: 24, d: "M38 24 C 24 24, 10 18, 6 4 M1 10 L6 3 L12 8" },
 };
 
-function PenArrow({ arrow }: { arrow: Arrow }) {
+const SHAFT_MS = 320;
+const HEAD_MS = 160;
+
+/** The shaft is drawn first, the head last, as with a real pen. */
+function PenArrow({ arrow, delay }: { arrow: Arrow; delay: number }) {
   const a = ARROWS[arrow];
+  const split = a.d.indexOf(" M");
+  const parts = [
+    { d: a.d.slice(0, split), start: delay, ms: SHAFT_MS },
+    { d: a.d.slice(split + 1), start: delay + SHAFT_MS + 60, ms: HEAD_MS },
+  ];
   return (
     <svg viewBox={a.box} width={a.w} height={a.h} className="shrink-0 overflow-visible">
-      <path
-        d={a.d}
-        pathLength={1}
-        className="sketch-stroke"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {parts.map((p, i) => (
+        <path
+          key={i}
+          d={p.d}
+          pathLength={1}
+          className="sketch-stroke"
+          style={sketchDelay(p.start, {
+            ["--sketch-dur" as string]: `${p.ms}ms`,
+            ["--sketch-ease" as string]: "cubic-bezier(0.35, 0, 0.25, 1)",
+          })}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
     </svg>
   );
 }
 
 /**
- * A ballpoint note in the margin, with an optional arrow. The arrow draws first,
- * then the words are written left to right. Decorative: hidden from assistive tech.
+ * A ballpoint note in the margin, with an optional arrow. The words are written
+ * first, in uneven bursts, then after a short pause the arrow is drawn, head last.
+ * Decorative: hidden from assistive tech.
  */
 export function PenNote({
   children,
@@ -50,7 +68,11 @@ export function PenNote({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const seed = useId();
   useDrawOnView(ref);
+  const writeStart = delay + vary(seed, 0, 120);
+  const writeMs = vary(seed, 720, 950, 1);
+  const arrowStart = writeStart + writeMs + vary(seed, 120, 220, 2);
   const before = arrow === "left" || arrow === "up" || arrow === "up-left";
   const vertical = arrow === "up" || arrow === "down";
   const display =
@@ -60,17 +82,16 @@ export function PenNote({
       aria-hidden="true"
       ref={ref}
       className={`pointer-events-none absolute z-10 ${display} ${vertical ? "flex-col" : ""} items-center gap-1 whitespace-nowrap font-hand text-2xl font-medium leading-none text-pen ${className}`}
-      style={sketchDelay(delay, { rotate: `${rotate}deg` })}
+      style={{ rotate: `${rotate}deg` }}
     >
-      {arrow && before && <PenArrow arrow={arrow} />}
-      <span className="sketch-write pr-1" style={sketchDelay(delay + (arrow && before ? 350 : 0))}>
+      {arrow && before && <PenArrow arrow={arrow} delay={arrowStart} />}
+      <span
+        className="sketch-write pr-1"
+        style={sketchDelay(writeStart, { ["--sketch-dur" as string]: `${writeMs}ms` })}
+      >
         {children}
       </span>
-      {arrow && !before && (
-        <span style={sketchDelay(delay + 450)}>
-          <PenArrow arrow={arrow} />
-        </span>
-      )}
+      {arrow && !before && <PenArrow arrow={arrow} delay={arrowStart} />}
     </span>
   );
 }

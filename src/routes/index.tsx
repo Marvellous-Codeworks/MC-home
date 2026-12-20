@@ -234,7 +234,7 @@ function Index() {
               <div key={p.n}>
                 <span className="flex items-center gap-2 text-sm text-muted-foreground tabular-nums">
                   {p.n}
-                  <PenCheck delay={i * 140} className="-mt-1" />
+                  <PenCheck delay={i * 120} className="-mt-1" />
                 </span>
                 <h3 className="mt-2 text-base font-semibold">{p.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.b}</p>

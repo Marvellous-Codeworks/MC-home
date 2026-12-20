@@ -5,6 +5,7 @@ import { Highlight } from "./Highlight";
 import { PenNote } from "./PenNote";
 import { PencilFrame } from "./PencilFrame";
 import { RobotReveal } from "./RobotSketch";
+import { seeded, vary } from "./variation";
 
 type Fake = { dataset: Record<string, string> };
 
@@ -83,5 +84,38 @@ describe("sketch primitives markup", () => {
       /<img[^>]*src="\/robot.webp"[^>]*alt=""|<img[^>]*alt=""[^>]*src="\/robot.webp"/,
     );
     expect(html.match(/<path/g)?.length ?? 0).toBeGreaterThan(50);
+  });
+
+  test("vary: deterministic per seed, within range, different across seeds", () => {
+    expect(vary("a", 100, 200)).toBe(vary("a", 100, 200));
+    const values = ["«r1»", "«r2»", "«r3»", "«r4»", 0, 1, 2].map((s) => vary(s, 100, 200));
+    for (const v of values) {
+      expect(v).toBeGreaterThanOrEqual(100);
+      expect(v).toBeLessThanOrEqual(200);
+    }
+    expect(new Set(values).size).toBeGreaterThan(3);
+    expect(seeded("a", 1)).not.toBe(seeded("a", 2));
+  });
+
+  test("PencilFrame draws four sides, one after another", () => {
+    const html = renderToStaticMarkup(<PencilFrame>x</PencilFrame>);
+    const delays = [...html.matchAll(/<line[^>]*--sketch-delay:(\d+)ms/g)].map((m) => Number(m[1]));
+    expect(delays).toHaveLength(4);
+    expect([...delays].sort((a, b) => a - b)).toEqual(delays);
+    expect(new Set(delays).size).toBe(4);
+  });
+
+  test("PenNote writes the words before drawing the arrow, head last", () => {
+    const html = renderToStaticMarkup(
+      <PenNote arrow="left" delay={0}>
+        note
+      </PenNote>,
+    );
+    const write = Number(html.match(/sketch-write[^>]*--sketch-delay:(\d+)ms/)?.[1]);
+    const [shaft, head] = [...html.matchAll(/<path[^>]*--sketch-delay:(\d+)ms/g)].map((m) =>
+      Number(m[1]),
+    );
+    expect(shaft).toBeGreaterThan(write + 700);
+    expect(head).toBeGreaterThan(shaft);
   });
 });

@@ -137,11 +137,21 @@
  * root gets data-drawn="true" (see useDrawOnView). With reduced motion the
  * initial states never apply, so everything shows in its final state.
  */
+/* Two marker passes: a quick narrow one, then a fuller lighter one over it. */
 .sketch-highlight {
-  background-image: linear-gradient(var(--highlighter), var(--highlighter));
+  background-image:
+    linear-gradient(var(--highlighter), var(--highlighter)),
+    linear-gradient(
+      color-mix(in oklab, var(--highlighter) 55%, transparent),
+      color-mix(in oklab, var(--highlighter) 55%, transparent)
+    );
   background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 0.45em;
+  background-position:
+    0 92%,
+    0 82%;
+  background-size:
+    100% 0.34em,
+    100% 0.48em;
   padding-inline: 0.08em;
   margin-inline: -0.08em;
   -webkit-box-decoration-break: clone;
@@ -173,8 +183,12 @@
     clip-path: inset(0 0 0 0);
   }
 
+  /*
+   * Strokes: each element sets its own --sketch-dur and --sketch-ease, so a pencil
+   * frame, a marker loop and a ballpoint tick do not all move alike.
+   */
   .sketch-stroke {
-    stroke-dasharray: 1;
+    stroke-dasharray: 1 2;
     stroke-dashoffset: 1;
     transition: stroke-dashoffset var(--sketch-dur, 850ms) var(--sketch-ease, var(--ease-studio))
       var(--sketch-delay, 0ms);
@@ -184,20 +198,79 @@
     stroke-dashoffset: 0;
   }
 
+  /* Dashed guides: fade in while they draw. */
+  .sketch-fade-in {
+    opacity: 0;
+    transition: opacity var(--sketch-dur, 900ms) ease-out var(--sketch-delay, 0ms);
+  }
+  [data-drawn="true"] .sketch-fade-in,
+  [data-drawn="true"].sketch-fade-in {
+    opacity: 1;
+  }
+
   .sketch-highlight {
-    background-size: 0% 0.45em;
-    transition: background-size 800ms var(--ease-studio) var(--sketch-delay, 0ms);
+    background-size:
+      0% 0.34em,
+      0% 0.48em;
   }
   [data-drawn="true"].sketch-highlight {
-    background-size: 100% 0.45em;
+    animation: sketch-marker var(--sketch-dur, 900ms) linear var(--sketch-delay, 0ms) both;
   }
 
   .sketch-write {
     clip-path: inset(0 100% 0 0);
-    transition: clip-path 750ms var(--ease-studio) var(--sketch-delay, 0ms);
   }
   [data-drawn="true"] .sketch-write,
   [data-drawn="true"].sketch-write {
+    animation: sketch-write var(--sketch-dur, 800ms) ease-out var(--sketch-delay, 0ms) both;
+  }
+}
+
+/* Fast first pass with a small overshoot, then the slower second pass. */
+@keyframes sketch-marker {
+  0% {
+    background-size:
+      0% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+  }
+  34% {
+    background-size:
+      103% 0.34em,
+      0% 0.48em;
+    animation-timing-function: ease-in-out;
+  }
+  42% {
+    background-size:
+      100% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+  100% {
+    background-size:
+      100% 0.34em,
+      100% 0.48em;
+  }
+}
+
+/* Handwriting: uneven bursts with short pauses between words, not a steady wipe. */
+@keyframes sketch-write {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  24% {
+    clip-path: inset(0 71% 0 0);
+  }
+  32% {
+    clip-path: inset(0 68% 0 0);
+  }
+  58% {
+    clip-path: inset(0 36% 0 0);
+  }
+  66% {
+    clip-path: inset(0 33% 0 0);
+  }
+  100% {
     clip-path: inset(0 0 0 0);
   }
 }

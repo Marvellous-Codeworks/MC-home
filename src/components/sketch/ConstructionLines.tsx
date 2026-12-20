@@ -9,11 +9,12 @@ const SHAPES = [
 ] as const;
 
 /**
- * Dashed pencil guides (head circle, axes, body ellipse) behind the mascot.
- * The dashes are revealed through a mask whose solid copies draw one after another.
+ * Dashed pencil guides (head circle, axes, body ellipse) behind the mascot, laid down
+ * slowly and lightly before the robot itself. The dashes fade in while they are
+ * revealed through a mask whose solid copies draw one after another.
  */
 export function ConstructionLines({
-  delay = 100,
+  delay = 0,
   className = "",
 }: {
   delay?: number;
@@ -27,7 +28,8 @@ export function ConstructionLines({
       ref={ref}
       aria-hidden="true"
       viewBox="0 0 200 200"
-      className={`pointer-events-none absolute overflow-visible text-pencil ${className}`}
+      className={`sketch-fade-in pointer-events-none absolute overflow-visible text-pencil ${className}`}
+      style={sketchDelay(delay, { ["--sketch-dur" as string]: "900ms" })}
     >
       <defs>
         <mask id={maskId} maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240">
@@ -38,7 +40,10 @@ export function ConstructionLines({
                 {...props}
                 pathLength={1}
                 className="sketch-stroke"
-                style={sketchDelay(delay + i * 120)}
+                style={sketchDelay(delay + i * 150, {
+                  ["--sketch-dur" as string]: "1000ms",
+                  ["--sketch-ease" as string]: "cubic-bezier(0.4, 0, 0.6, 1)",
+                })}
               />
             ))}
           </g>
@@ -50,7 +55,7 @@ export function ConstructionLines({
         stroke="currentColor"
         strokeWidth="0.8"
         strokeDasharray="3 3"
-        opacity="0.55"
+        opacity="0.45"
       >
         {SHAPES.map(({ el: El, props }, i) => (
           <El key={i} {...props} />
