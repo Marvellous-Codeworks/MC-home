@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SectionHeading } from "@/components/design/SectionHeading";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
+import { PinnedSheet } from "@/components/sketch/PinnedSheet";
 import { SITE_CONTAINER } from "@/lib/design/layout";
 import { useI18n } from "@/lib/i18n";
 
@@ -30,13 +31,9 @@ export function ScreenshotsSection({ slides }: { slides: { src: string; alt: str
       </div>
       <PencilFrame className="rounded-md bg-card">
         <div className="p-3 md:p-6">
-          <div className="relative rounded-sm border border-border bg-muted/40 p-2 md:p-3">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-foreground/5 bg-tape backdrop-blur-[1px]"
-            />
+          <PinnedSheet className="bg-muted/40 p-2 md:p-3">
             <ScreenshotGallery slides={slides} />
-          </div>
+          </PinnedSheet>
         </div>
       </PencilFrame>
     </PageSection>

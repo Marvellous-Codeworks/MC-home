@@ -7,6 +7,7 @@ import { LINK_BRAND } from "@/lib/design/cta";
 import { SketchButton } from "@/components/sketch/SketchButton";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
+import { PinnedSheet } from "@/components/sketch/PinnedSheet";
 
 export interface ProductFeature {
   title: string;
@@ -93,13 +94,7 @@ export function ProductShowcase({
 
           <div data-gallery className={`w-full ${reverse ? "lg:order-first" : ""}`}>
             {/* The screenshot as a sheet pinned inside the card */}
-            <div className="relative rounded-sm border border-border bg-muted/40 p-3">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-foreground/5 bg-tape backdrop-blur-[1px]"
-              />
-              {preview}
-            </div>
+            <PinnedSheet className="bg-muted/40 p-3">{preview}</PinnedSheet>
           </div>
         </div>
         {/* Stats footer: a tinted strip across the whole card */}

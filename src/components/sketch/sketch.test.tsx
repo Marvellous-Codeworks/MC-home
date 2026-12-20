@@ -7,6 +7,7 @@ import { startDrawing } from "./useDrawOnView";
 import { Highlight } from "./Highlight";
 import { PenNote } from "./PenNote";
 import { PencilFrame } from "./PencilFrame";
+import { PinnedSheet } from "./PinnedSheet";
 import { RobotReveal } from "./RobotSketch";
 import { SketchButton } from "./SketchButton";
 import { seeded, vary } from "./variation";
@@ -375,5 +376,15 @@ describe("wobbly geometry", () => {
     expect(top.startsWith("M")).toBe(true);
     const ys = [...top.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
     for (const y of ys) expect(Math.abs(y)).toBeLessThan(2);
+  });
+
+  test("PinnedSheet: one decorative tape strip above the sheet", () => {
+    const html = renderToStaticMarkup(<PinnedSheet className="bg-muted/40 p-3">x</PinnedSheet>);
+    expect(html.match(/bg-tape/g)?.length).toBe(1);
+    expect(html).toContain('aria-hidden="true"');
+    expect(html).toContain("z-10");
+    expect(html).toMatch(
+      /^<div class="relative rounded-sm border border-border bg-muted\/40 p-3">/,
+    );
   });
 });
