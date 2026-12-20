@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ToolPage } from "@/components/tool/ToolPage";
 import { getGithubStats } from "@/lib/github-stats.functions";
+import { UploadCloud, KeyRound, Timer, Bot } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import logdropIcon from "@/assets/logdrop-icon.svg";
 import logdropUploadFilled from "@/assets/logdrop-upload-filled.webp";
@@ -58,10 +59,10 @@ function LogdropPage() {
     github.data?.repoUrl ?? `https://github.com/${LOGDROP_REPO.owner}/${LOGDROP_REPO.repo}`;
 
   const features = [
-    { title: t("logdrop.f1.t"), body: t("logdrop.f1.b") },
-    { title: t("logdrop.f2.t"), body: t("logdrop.f2.b") },
-    { title: t("logdrop.f3.t"), body: t("logdrop.f3.b") },
-    { title: t("logdrop.f4.t"), body: t("logdrop.f4.b") },
+    { title: t("logdrop.f1.t"), body: t("logdrop.f1.b"), icon: UploadCloud },
+    { title: t("logdrop.f2.t"), body: t("logdrop.f2.b"), icon: KeyRound },
+    { title: t("logdrop.f3.t"), body: t("logdrop.f3.b"), icon: Timer },
+    { title: t("logdrop.f4.t"), body: t("logdrop.f4.b"), icon: Bot },
   ];
 
   return (

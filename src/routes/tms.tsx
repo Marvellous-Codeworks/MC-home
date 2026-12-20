@@ -5,6 +5,7 @@ import { ExtensionPage } from "@/components/extension/ExtensionPage";
 import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { getBlogPostsByTag } from "@/lib/blog-posts-by-tag.functions";
+import { SlidersHorizontal, RotateCcw, Zap } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { TMS_REPO, TMS_STORE_URL, githubRepoUrl } from "@/lib/links";
 import { TMS_SLIDES as SLIDES } from "@/lib/slides";
@@ -65,9 +66,9 @@ function TmsPage() {
       repoUrl={repoUrl}
       slides={SLIDES}
       features={[
-        { title: t("tms.f1.t"), body: t("tms.f1.b") },
-        { title: t("tms.f2.t"), body: t("tms.f2.b") },
-        { title: t("tms.f3.t"), body: t("tms.f3.b") },
+        { title: t("tms.f1.t"), body: t("tms.f1.b"), icon: SlidersHorizontal },
+        { title: t("tms.f2.t"), body: t("tms.f2.b"), icon: RotateCcw },
+        { title: t("tms.f3.t"), body: t("tms.f3.b"), icon: Zap },
       ]}
       blogName="TMS"
       blogPosts={blogPosts.data}

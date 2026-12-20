@@ -6,6 +6,7 @@ import { PageSection } from "@/components/page/PageSections";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { ToolPage } from "@/components/tool/ToolPage";
 import { getGithubStats } from "@/lib/github-stats.functions";
+import { KeyRound, RefreshCw, ArrowLeftRight, GitFork } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { SPLIT_SECTION } from "@/lib/design/layout";
 import proxyIcon from "@/assets/tms-oauth-proxy-icon.svg";
@@ -91,10 +92,10 @@ function OAuthProxyPage() {
     github.data?.repoUrl ?? `https://github.com/${PROXY_REPO.owner}/${PROXY_REPO.repo}`;
 
   const features = [
-    { title: t("oauthproxy.f1.t"), body: t("oauthproxy.f1.b") },
-    { title: t("oauthproxy.f2.t"), body: t("oauthproxy.f2.b") },
-    { title: t("oauthproxy.f3.t"), body: t("oauthproxy.f3.b") },
-    { title: t("oauthproxy.f4.t"), body: t("oauthproxy.f4.b") },
+    { title: t("oauthproxy.f1.t"), body: t("oauthproxy.f1.b"), icon: KeyRound },
+    { title: t("oauthproxy.f2.t"), body: t("oauthproxy.f2.b"), icon: RefreshCw },
+    { title: t("oauthproxy.f3.t"), body: t("oauthproxy.f3.b"), icon: ArrowLeftRight },
+    { title: t("oauthproxy.f4.t"), body: t("oauthproxy.f4.b"), icon: GitFork },
   ];
 
   return (

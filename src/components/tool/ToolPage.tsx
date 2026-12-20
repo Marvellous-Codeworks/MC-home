@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -5,7 +6,6 @@ import { ReleaseNotes } from "@/components/ReleaseNotes";
 import { BackLink } from "@/components/design/BackLink";
 import { SectionHeading } from "@/components/design/SectionHeading";
 import { Highlight } from "@/components/sketch/Highlight";
-import { PenCheck } from "@/components/sketch/PenCheck";
 import { PenNote } from "@/components/sketch/PenNote";
 import { SketchButton } from "@/components/sketch/SketchButton";
 import { PageSection } from "@/components/page/PageSections";
@@ -35,7 +35,8 @@ export interface ToolPageProps {
   slides?: ScreenshotSlide[];
   github?: GithubStats;
   githubLoading?: boolean;
-  features: { title: string; body: string }[];
+  /** Key features, each with its Lucide icon. */
+  features: { title: string; body: string; icon: LucideIcon }[];
   /** Sections between the stats and the features. */
   children?: ReactNode;
   /** Sections after the features, before the release notes. */
@@ -45,7 +46,7 @@ export interface ToolPageProps {
 /**
  * Detail page of one self-hostable tool, built like the extension pages: pitch and
  * links, GitHub stats in a tinted strip, page-specific sections, key features with
- * pen ticks, and the notes of the latest release.
+ * their icons, and the notes of the latest release.
  */
 export function ToolPage({
   icon,
@@ -122,17 +123,17 @@ export function ToolPage({
 
         {children}
 
-        {/* Key features, each ticked in pen */}
+        {/* Key features, each led by its icon in ink */}
         <PageSection>
           <div className="mb-8">
             <SectionHeading title={t("product.features")} />
           </div>
           <ul className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6">
-            {features.map((f, i) => (
-              <li key={f.title} className="border-t border-border pt-5">
-                <PenCheck delay={i * 150} />
-                <h3 className="mt-3 text-base font-semibold tracking-[-0.01em]">{f.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.body}</p>
+            {features.map(({ title, body, icon: Icon }) => (
+              <li key={title} className="border-t border-border pt-5">
+                <Icon aria-hidden="true" strokeWidth={1.75} className="size-5 text-foreground" />
+                <h3 className="mt-3 text-base font-semibold tracking-[-0.01em]">{title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{body}</p>
               </li>
             ))}
           </ul>

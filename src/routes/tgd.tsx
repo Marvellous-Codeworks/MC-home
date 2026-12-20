@@ -5,6 +5,7 @@ import { ExtensionPage } from "@/components/extension/ExtensionPage";
 import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { getBlogPostsByTag } from "@/lib/blog-posts-by-tag.functions";
+import { Cpu, Zap, Shield } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { TGD_EDGE_URL, TGD_REPO, TGD_STORE_URL, githubRepoUrl } from "@/lib/links";
 import { TGD_SLIDES as SLIDES } from "@/lib/slides";
@@ -66,9 +67,9 @@ function TgdPage() {
       repoUrl={repoUrl}
       slides={SLIDES}
       features={[
-        { title: t("tgd.f1.t"), body: t("tgd.f1.b") },
-        { title: t("tgd.f2.t"), body: t("tgd.f2.b") },
-        { title: t("tgd.f3.t"), body: t("tgd.f3.b") },
+        { title: t("tgd.f1.t"), body: t("tgd.f1.b"), icon: Cpu },
+        { title: t("tgd.f2.t"), body: t("tgd.f2.b"), icon: Zap },
+        { title: t("tgd.f3.t"), body: t("tgd.f3.b"), icon: Shield },
       ]}
       blogName="TGD"
       blogPosts={blogPosts.data}

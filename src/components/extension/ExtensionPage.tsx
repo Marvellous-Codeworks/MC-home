@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BackLink } from "@/components/design/BackLink";
@@ -6,7 +7,6 @@ import { PageSection } from "@/components/page/PageSections";
 import { ScreenshotMat } from "@/components/ScreenshotMat";
 import { Eyebrow } from "@/components/design/Eyebrow";
 import { Highlight } from "@/components/sketch/Highlight";
-import { PenCheck } from "@/components/sketch/PenCheck";
 import { PenNote } from "@/components/sketch/PenNote";
 import { SketchButton } from "@/components/sketch/SketchButton";
 import { StatsLine, type StatsLineProps } from "@/components/extension/StatsLine";
@@ -31,7 +31,8 @@ export interface ExtensionPageProps extends Omit<StatsLineProps, "store"> {
   edgeUrl?: string;
   repoUrl: string;
   slides: { src: string; alt: string }[];
-  features: { title: string; body: string }[];
+  /** Key features, each with its Lucide icon. */
+  features: { title: string; body: string; icon: LucideIcon }[];
   /** Short product name used in the blog heading. */
   blogName: string;
   blogPosts?: BlogPost[];
@@ -59,7 +60,7 @@ function LegalLinks({ links }: { links: ExtensionLink[] }) {
 
 /**
  * Detail page of one browser extension: pitch and store links beside the screenshots
- * pinned on a sheet, live stats, key features with pen ticks, and related blog posts.
+ * pinned on a sheet, live stats, key features with their icons, and related blog posts.
  */
 export function ExtensionPage({
   eyebrow,
@@ -142,17 +143,17 @@ export function ExtensionPage({
           </div>
         </header>
 
-        {/* Key features, each ticked in pen */}
+        {/* Key features, each led by its icon in ink */}
         <PageSection>
           <div className="mb-8">
             <SectionHeading title={t("product.features")} />
           </div>
           <ul className="grid md:grid-cols-3 gap-8 md:gap-6">
-            {features.map((f, i) => (
-              <li key={f.title} className="border-t border-border pt-5">
-                <PenCheck delay={i * 150} />
-                <h3 className="mt-3 text-base font-semibold tracking-[-0.01em]">{f.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.body}</p>
+            {features.map(({ title, body, icon: Icon }) => (
+              <li key={title} className="border-t border-border pt-5">
+                <Icon aria-hidden="true" strokeWidth={1.75} className="size-5 text-foreground" />
+                <h3 className="mt-3 text-base font-semibold tracking-[-0.01em]">{title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{body}</p>
               </li>
             ))}
           </ul>
