@@ -1,58 +1,86 @@
-import { Monitor, Moon, Sun, Globe } from "lucide-react";
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { Check, Languages, Monitor, Moon, Sun } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useTheme, type ThemeChoice } from "@/lib/theme";
 import { useI18n, type Locale } from "@/lib/i18n";
+import { NAV_ICON_BUTTON } from "@/lib/design/layout";
 
-const themeOptions: { value: ThemeChoice; Icon: typeof Sun; key: string }[] = [
-  { value: "light", Icon: Sun, key: "theme.light" },
-  { value: "dark", Icon: Moon, key: "theme.dark" },
-  { value: "system", Icon: Monitor, key: "theme.system" },
-];
+const THEME_ICONS: Record<ThemeChoice, typeof Sun> = { light: Sun, dark: Moon, system: Monitor };
+const NEXT_THEME: Record<ThemeChoice, ThemeChoice> = {
+  light: "dark",
+  dark: "system",
+  system: "light",
+};
 
-export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+/** One button showing the current theme; each click moves to the next: light, dark, system. */
+export function ThemeCycleButton({
+  theme,
+  onChange,
+}: {
+  theme: ThemeChoice;
+  onChange: (next: ThemeChoice) => void;
+}) {
   const { t } = useI18n();
-  return (
-    <div
-      role="group"
-      aria-label={t("theme.label")}
-      className="inline-flex items-center rounded-sm border border-border bg-card p-0.5"
-    >
-      {themeOptions.map(({ value, Icon, key }) => {
-        const active = theme === value;
-        return (
-          <button
-            key={value}
-            type="button"
-            onClick={() => setTheme(value)}
-            aria-pressed={active}
-            title={t(key)}
-            className={`inline-flex h-6 w-6 items-center justify-center rounded-sm transition-colors ${
-              active
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Icon className="h-3 w-3" aria-hidden />
-            <span className="sr-only">{t(key)}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-export function LanguageToggle() {
-  const { locale, setLocale, t } = useI18n();
-  const next: Locale = locale === "en" ? "it" : "en";
+  const Icon = THEME_ICONS[theme];
+  const next = NEXT_THEME[theme];
+  const label = `${t("theme.label")}: ${t(`theme.${theme}`)}. ${t("theme.switch", { theme: t(`theme.${next}`) })}`;
   return (
     <button
       type="button"
-      onClick={() => setLocale(next)}
-      title={t("lang.label")}
-      className="inline-flex items-center gap-1.5 h-7 px-2 rounded-sm border border-border bg-card font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+      onClick={() => onChange(next)}
+      aria-label={label}
+      title={label}
+      className={NAV_ICON_BUTTON}
     >
-      <Globe className="h-3 w-3" aria-hidden />
-      {locale}
+      <Icon aria-hidden />
     </button>
+  );
+}
+
+export function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+  return <ThemeCycleButton theme={theme} onChange={setTheme} />;
+}
+
+const LOCALES: Locale[] = ["en", "it"];
+
+/** Icon-only trigger; the menu lists each language by its own name, the active one checked. */
+export function LanguageToggle() {
+  const { locale, setLocale, t } = useI18n();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={t("lang.label")}
+        title={t("lang.label")}
+        className={NAV_ICON_BUTTON}
+      >
+        <Languages aria-hidden />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-36">
+        <DropdownMenuRadioGroup
+          value={locale}
+          onValueChange={(value) => setLocale(value as Locale)}
+        >
+          {LOCALES.map((code) => (
+            <DropdownMenuPrimitive.RadioItem
+              key={code}
+              value={code}
+              lang={code}
+              className="flex cursor-default select-none items-center justify-between gap-6 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground"
+            >
+              {t(`lang.${code}`)}
+              <DropdownMenuPrimitive.ItemIndicator>
+                <Check className="h-3.5 w-3.5" aria-hidden />
+              </DropdownMenuPrimitive.ItemIndicator>
+            </DropdownMenuPrimitive.RadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

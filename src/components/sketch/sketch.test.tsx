@@ -1,0 +1,244 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { startDrawing } from "./useDrawOnView";
+import { Highlight } from "./Highlight";
+import { PenNote } from "./PenNote";
+import { PencilFrame } from "./PencilFrame";
+import { RobotReveal } from "./RobotSketch";
+import { SketchButton } from "./SketchButton";
+import { seeded, vary } from "./variation";
+import { wobblyFrame, wobblyLine } from "./wobble";
+
+type Fake = { dataset: Record<string, string> };
+
+describe("startDrawing", () => {
+  test("reduced motion: drawn at once, no observer", () => {
+    const el: Fake = { dataset: {} };
+    let observed = false;
+    startDrawing(el, {
+      matchMedia: () => ({ matches: true }),
+      IntersectionObserver: class {
+        observe() {
+          observed = true;
+        }
+        disconnect() {}
+      },
+    });
+    expect(el.dataset.drawn).toBe("true");
+    expect(observed).toBe(false);
+  });
+
+  test("track: keeps observing and reports when the element leaves the view", () => {
+    const el: Fake = { dataset: {} };
+    let fire: (entries: { isIntersecting: boolean }[]) => void = () => {};
+    let disconnected = false;
+    startDrawing(
+      el,
+      {
+        matchMedia: () => ({ matches: false }),
+        IntersectionObserver: class {
+          constructor(cb: typeof fire) {
+            fire = cb;
+          }
+          observe() {}
+          disconnect() {
+            disconnected = true;
+          }
+        },
+      },
+      true,
+    );
+    fire([{ isIntersecting: true }]);
+    expect(el.dataset.drawn).toBe("true");
+    expect(el.dataset.inview).toBe("true");
+    fire([{ isIntersecting: false }]);
+    expect(el.dataset.inview).toBe("false");
+    expect(el.dataset.drawn).toBe("true");
+    expect(disconnected).toBe(false);
+  });
+
+  test("motion allowed: drawn only once the element is in view", () => {
+    const el: Fake = { dataset: {} };
+    let fire: (entries: { isIntersecting: boolean }[]) => void = () => {};
+    let disconnected = false;
+    startDrawing(el, {
+      matchMedia: () => ({ matches: false }),
+      IntersectionObserver: class {
+        constructor(cb: typeof fire) {
+          fire = cb;
+        }
+        observe() {}
+        disconnect() {
+          disconnected = true;
+        }
+      },
+    });
+    expect(el.dataset.drawn).toBeUndefined();
+    fire([{ isIntersecting: false }]);
+    expect(el.dataset.drawn).toBeUndefined();
+    fire([{ isIntersecting: true }]);
+    expect(el.dataset.drawn).toBe("true");
+    expect(disconnected).toBe(true);
+  });
+});
+
+describe("sketch primitives markup", () => {
+  test("Highlight keeps the text and paints the mark as a wrapping background", () => {
+    const html = renderToStaticMarkup(<Highlight>browser memory.</Highlight>);
+    expect(html).toContain(">browser memory.</span>");
+    expect(html).toContain("sketch-highlight");
+    expect(html).not.toContain("whitespace-nowrap");
+  });
+
+  test("PenNote is decorative", () => {
+    const html = renderToStaticMarkup(<PenNote arrow="left">start here</PenNote>);
+    expect(html.startsWith('<span aria-hidden="true"')).toBe(true);
+    expect(html).toContain("font-hand");
+  });
+
+  test("PencilFrame keeps children outside the drawn svg, with no raster filter", () => {
+    const html = renderToStaticMarkup(
+      <PencilFrame>
+        <p>crisp text</p>
+      </PencilFrame>,
+    );
+    const svg = html.slice(html.indexOf("<svg"), html.indexOf("</svg>") + 6);
+    expect(svg).not.toContain("filter");
+    expect(svg).toContain('vector-effect="non-scaling-stroke"');
+    expect(svg.match(/<path /g)).toHaveLength(4);
+    expect(svg).not.toContain("crisp text");
+    expect(html).toContain("<p>crisp text</p>");
+  });
+
+  test("RobotReveal: line art is decorative, the image still renders", () => {
+    const html = renderToStaticMarkup(<RobotReveal src="/robot.webp" />);
+    expect(html).toMatch(/<svg aria-hidden="true"[^>]*viewBox="0 0 840 840"/);
+    expect(html).toMatch(
+      /<img[^>]*src="\/robot.webp"[^>]*alt=""|<img[^>]*alt=""[^>]*src="\/robot.webp"/,
+    );
+    expect(html.match(/<path/g)?.length ?? 0).toBeGreaterThan(50);
+  });
+
+  test("vary: deterministic per seed, within range, different across seeds", () => {
+    expect(vary("a", 100, 200)).toBe(vary("a", 100, 200));
+    const values = ["«r1»", "«r2»", "«r3»", "«r4»", 0, 1, 2].map((s) => vary(s, 100, 200));
+    for (const v of values) {
+      expect(v).toBeGreaterThanOrEqual(100);
+      expect(v).toBeLessThanOrEqual(200);
+    }
+    expect(new Set(values).size).toBeGreaterThan(3);
+    expect(seeded("a", 1)).not.toBe(seeded("a", 2));
+  });
+
+  test("PencilFrame draws four sides, one after another", () => {
+    const html = renderToStaticMarkup(<PencilFrame>x</PencilFrame>);
+    const delays = [...html.matchAll(/<path[^>]*--sketch-delay:(\d+)ms/g)].map((m) => Number(m[1]));
+    expect(delays).toHaveLength(4);
+    expect([...delays].sort((a, b) => a - b)).toEqual(delays);
+    expect(new Set(delays).size).toBe(4);
+  });
+
+  test("PenNote writes the words before drawing the arrow, head last", () => {
+    const html = renderToStaticMarkup(
+      <PenNote arrow="left" delay={0}>
+        note
+      </PenNote>,
+    );
+    const write = Number(html.match(/sketch-write[^>]*--sketch-delay:(\d+)ms/)?.[1]);
+    const [shaft, head] = [...html.matchAll(/<path[^>]*--sketch-delay:(\d+)ms/g)].map((m) =>
+      Number(m[1]),
+    );
+    expect(shaft).toBeGreaterThan(write + 700);
+    expect(head).toBeGreaterThan(shaft);
+  });
+
+  test("without JavaScript nothing starts hidden: undrawn states need html.sketch-js", () => {
+    const root = join(import.meta.dir, "..", "..", "..");
+    const css = readFileSync(join(root, "src/styles.css"), "utf8");
+    const motion = css.slice(
+      css.indexOf("@media (prefers-reduced-motion: no-preference) {\n  /* Pencil"),
+    );
+    const block = motion.slice(0, motion.indexOf("\n}\n"));
+    const selectors = [...block.matchAll(/^ {2}([^\s/*@}][^{;]*)\{/gm)].flatMap((m) =>
+      m[1].split(",").map((x) => x.trim()),
+    );
+    expect(selectors.length).toBeGreaterThan(10);
+    for (const sel of selectors) expect(sel.startsWith(".sketch-js ")).toBe(true);
+    const shell = readFileSync(join(root, "src/routes/__root.tsx"), "utf8");
+    expect(shell).toContain("classList.add('sketch-js')");
+  });
+
+  test("SketchButton: primary and secondary share the same drawn frame", () => {
+    const primary = renderToStaticMarkup(
+      <SketchButton href="/tms" variant="primary">
+        Go
+      </SketchButton>,
+    );
+    const secondary = renderToStaticMarkup(<SketchButton href="/tgd">Go</SketchButton>);
+    for (const html of [primary, secondary]) {
+      expect(html).not.toContain("sketch-rough");
+      expect(html.match(/<path /g)).toHaveLength(4);
+      expect(html).toMatch(/<a href="[^"]*" class="[^"]*focus-visible:outline[^"]*">Go<\/a>/);
+    }
+    expect(primary).toContain("text-foreground");
+    expect(primary).toContain("bg-foreground");
+    expect(secondary).toContain("text-pencil");
+  });
+
+  test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {
+    const html = renderToStaticMarkup(<RobotReveal src="/robot.webp" />);
+    expect(html).toContain("sketch-erased");
+    expect(html).toMatch(/<mask id="sketch-erase-/);
+    expect(html).toMatch(
+      /aria-hidden="true" class="pointer-events-none absolute -inset-12 overflow-hidden"/,
+    );
+    const css = readFileSync(join(import.meta.dir, "..", "..", "styles.css"), "utf8");
+    // Outside the motion block the guides, eraser and crumbs start hidden (final state).
+    const base = css.slice(0, css.indexOf("@media (prefers-reduced-motion: no-preference)"));
+    expect(base).toMatch(/\.sketch-erased \{\s*opacity: 0;/);
+    expect(base).toMatch(/\.sketch-eraser,\s*\.sketch-crumb \{\s*display: none;/);
+  });
+
+  test("RobotReveal poses: all on the ring from the start, each sketched before its image", () => {
+    const lines = [{ group: "head" as const, d: ["M0 0 L10 10"] }];
+    const html = renderToStaticMarkup(
+      <RobotReveal
+        src="/a.webp"
+        poses={[
+          { src: "/b.webp", scale: 0.8, sketch: lines },
+          { src: "/c.webp", scale: 0.84, sketch: lines },
+        ]}
+      />,
+    );
+    const poses = [
+      ...html.matchAll(
+        /<div class="sketch-pose[^"]*" style="([^"]*)">(.*?)<img src="([^"]*)" alt="" aria-hidden="true"[^>]*style="([^"]*)"/g,
+      ),
+    ];
+    expect(poses.map((m) => m[3])).toEqual(["/a.webp", "/b.webp", "/c.webp"]);
+    expect(poses[0][1]).toContain("opacity:1");
+    // Sides already at their ring opacity: nothing pops in later.
+    for (const p of poses.slice(1))
+      expect(Number(p[1].match(/opacity:([\d.]+)/)?.[1])).toBeGreaterThan(0.3);
+    for (const p of poses) expect(p[2]).toContain("sketch-fade");
+    // Images wipe in one after the other.
+    const delays = poses.map((p) => Number(p[4].match(/--sketch-delay:(\d+)ms/)?.[1]));
+    expect(delays[1]).toBeGreaterThan(delays[0]);
+    expect(delays[2]).toBeGreaterThan(delays[1]);
+  });
+});
+
+describe("wobbly geometry", () => {
+  test("same seed, same path; ends near the corners; drift stays within a pixel or so", () => {
+    const sides = wobblyFrame(600, 300, "card");
+    expect(sides).toEqual(wobblyFrame(600, 300, "card"));
+    expect(sides).not.toEqual(wobblyFrame(600, 300, "other"));
+    expect(sides).toHaveLength(4);
+    const top = wobblyLine([0, 0], [600, 0], "edge");
+    expect(top.startsWith("M")).toBe(true);
+    const ys = [...top.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
+    for (const y of ys) expect(Math.abs(y)).toBeLessThan(2);
+  });
+});

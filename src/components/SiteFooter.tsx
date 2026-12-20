@@ -1,5 +1,6 @@
 import { useI18n } from "@/lib/i18n";
 import logo from "@/assets/marvellous-logo-opt.webp";
+import { SITE_CONTAINER } from "@/lib/design/layout";
 
 const DOCS_URL = "https://kb.marvellouscode.works/";
 const BLOG_URL = "https://kb.marvellouscode.works/blog";
@@ -17,14 +18,14 @@ function FooterCol({
 }) {
   return (
     <div className="space-y-4">
-      <h3 className="font-mono text-[10px] uppercase tracking-widest text-foreground">{title}</h3>
+      <h3 className="text-sm font-semibold tracking-[-0.01em] text-foreground">{title}</h3>
       <ul className="space-y-2">
         {links.map((l) => (
           <li key={l.label}>
             <a
               href={l.href}
               {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="text-xs text-muted-foreground hover:text-primary transition-colors"
+              className="text-sm text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-brand transition-colors"
             >
               {l.label}
             </a>
@@ -39,16 +40,16 @@ export function SiteFooter() {
   const { t } = useI18n();
 
   return (
-    <footer className="border-t border-border bg-card py-20 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+    <footer className="border-t border-border bg-card py-20">
+      <div
+        className={`${SITE_CONTAINER} flex flex-col md:flex-row justify-between items-start gap-12`}
+      >
         <div className="space-y-6">
           <div className="flex items-center gap-2">
             <img src={logo} alt="" className="h-4 w-auto" />
-            <span className="font-mono text-xs font-bold tracking-tighter uppercase">
-              Marvellous Codeworks
-            </span>
+            <span className="text-sm font-semibold tracking-[-0.01em]">Marvellous Codeworks</span>
           </div>
-          <p className="text-xs text-muted-foreground font-mono max-w-xs leading-relaxed">
+          <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
             {t("footer.tagline")}
           </p>
         </div>
@@ -89,13 +90,15 @@ export function SiteFooter() {
           />
         </div>
       </div>
-      <div className="max-w-7xl mx-auto mt-20 border-t border-border pt-8 space-y-4">
-        <span className="font-mono text-[10px] text-muted-foreground uppercase">
-          © {new Date().getFullYear()} Marvellous Codeworks
-        </span>
-        <p className="font-mono text-[10px] text-muted-foreground leading-relaxed max-w-4xl">
-          {t("footer.copyright")}
-        </p>
+      <div className={`${SITE_CONTAINER} mt-20`}>
+        <div className="border-t border-border pt-8 space-y-4">
+          <span className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} Marvellous Codeworks
+          </span>
+          <p className="text-xs text-muted-foreground leading-relaxed max-w-4xl">
+            {t("footer.copyright")}
+          </p>
+        </div>
       </div>
     </footer>
   );

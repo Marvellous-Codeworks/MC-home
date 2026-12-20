@@ -42,7 +42,10 @@ export function LegalPage({ content }: { content: LegalContent }) {
           {doc.sections.map((section, i) => (
             <section key={i} className="space-y-3">
               <h2 className="font-mono text-sm font-bold text-primary uppercase tracking-widest">
-                {String(i + 1).padStart(2, "0")} // {section.heading}
+                <span className="mr-3 text-sm text-muted-foreground tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {section.heading}
               </h2>
               <div className="space-y-2 text-sm text-muted-foreground leading-relaxed">
                 {section.body.map((line, j) =>

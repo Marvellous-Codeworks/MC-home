@@ -11,27 +11,30 @@ const en: Dict = {
   "nav.docs": "Docs",
   "nav.blog": "Blog",
   "nav.github": "GitHub",
-  "hero.title.a": "RECLAIM YOUR ",
-  "hero.title.b": "BROWSER",
-  "hero.title.c": " MEMORY.",
+  "nav.menu": "Menu",
+  "hero.title.a": "Reclaim your ",
+  "hero.title.b": "browser memory.",
+  "hero.title.c": "",
   "hero.carousel.label": "Marvellous Codeworks products",
   "hero.tab.ext.t": "Extensions",
   "hero.tab.ext.b": "Tab memory",
   "hero.tab.logdrop.b": "Private log drop-off",
   "hero.tab.proxy.b": "Secrets off the client",
-  "hero.ext.eyebrow": "Open source // Chromium extensions",
   "hero.ext.subtitle":
     "Suspend or discard the tabs you aren't using, and give your browser its memory back without losing your place.",
-  "hero.logdrop.eyebrow": "Open source // Self-hostable",
-  "hero.logdrop.title.a": "SHARE LOGS WITHOUT ",
-  "hero.logdrop.title.b": "GOING PUBLIC",
+  "home.proof.users": "users · Chrome Web Store",
+  "home.proof.stars": "stars · GitHub",
+  "home.proof.ratings": "ratings",
+  "hero.logdrop.eyebrow": "Open source · Self-hostable",
+  "hero.logdrop.title.a": "Share logs without ",
+  "hero.logdrop.title.b": "going public",
   "hero.logdrop.title.c": ".",
   "hero.logdrop.subtitle":
     "Anyone can upload text with no account. Only allow-listed maintainers can read it back, and every upload expires on its own.",
-  "hero.proxy.eyebrow": "Open source // Self-hostable",
-  "hero.proxy.title.a": "KEEP ",
-  "hero.proxy.title.b": "SECRETS",
-  "hero.proxy.title.c": " OUT OF EXTENSIONS.",
+  "hero.proxy.eyebrow": "Open source · Self-hostable",
+  "hero.proxy.title.a": "Keep ",
+  "hero.proxy.title.b": "secrets",
+  "hero.proxy.title.c": " out of extensions.",
   "hero.proxy.subtitle":
     "A tiny Cloudflare Worker that brokers Google OAuth token exchanges, so your browser extension never has to ship its secret.",
   "hero.proxy.flow.a.t": "Extension",
@@ -92,7 +95,7 @@ const en: Dict = {
   "oauthproxy.f4.t": "Fork and deploy.",
   "oauthproxy.f4.b":
     "Nothing is TMS-specific beyond its config: set your client ID, extension origin and secret, then deploy on the Cloudflare Workers free tier.",
-  "oauthproxy.security.heading": "// Security model",
+  "oauthproxy.security.heading": "Security model",
   "oauthproxy.security.p1":
     "The Worker keeps the client secret off users' machines, nothing more. Google remains the real security boundary: without a valid code or refresh token issued for this OAuth client, every request is rejected. The Origin check is a soft filter, not access control.",
   "oauthproxy.security.p2":
@@ -101,12 +104,12 @@ const en: Dict = {
     "The Marvellous Codeworks instance only serves The Marvellous Suspender. For your own extension, deploy your own.",
   "oauthproxy.cta.docs": "Documentation",
 
-  "card.cws": "// Chrome Web Store",
+  "card.cws": "Chrome Web Store",
   "card.users": "Users",
   "card.users.sub": "Active installs",
   "card.rating": "Rating",
   "card.rating.sub": "{n} ratings",
-  "card.gh": "// GitHub",
+  "card.gh": "GitHub",
   "card.unavailable": "Stats unavailable",
   "card.stars": "Stars",
   "card.stars.sub": "Community appreciation",
@@ -167,7 +170,13 @@ const en: Dict = {
   "theme.light": "Light",
   "theme.dark": "Dark",
   "theme.system": "System",
+  "theme.switch": "Switch to {theme}",
   "lang.label": "Language",
+  "lang.en": "English",
+  "lang.it": "Italiano",
+  "sketch.start": "start here",
+  "sketch.extensions": "both open source",
+  "sketch.tools": "you can self-host these",
 
   "notif.label": "Notifications",
   "notif.empty": "No announcements yet.",
@@ -175,7 +184,7 @@ const en: Dict = {
   "notif.read_more": "Read more →",
   "notif.loading": "Loading…",
 
-  "blog.section": "// Latest from the blog",
+  "blog.section": "Latest from the blog",
   "blog.cta.all": "All posts →",
   "blog.cta.read": "Read post →",
   "blog.loading": "Loading posts…",
@@ -183,12 +192,12 @@ const en: Dict = {
 
   "product.back.extensions": "← All extensions",
   "product.back.tools": "← All tools",
-  "product.features": "// Key Features",
+  "product.features": "Key Features",
   "product.learnMore": "Learn More",
-  "product.changelog": "// What's new in {version}",
+  "product.changelog": "What's new in {version}",
   "product.changelog.released": "Released {date}",
   "product.changelog.github": "View on GitHub",
-  "blog.section.about": "// Latest from the blog about {name}",
+  "blog.section.about": "Latest from the blog about {name}",
 
   "report.form.heading": "Report a bug or request a feature",
   "report.form.intro":
@@ -266,27 +275,30 @@ const it: Dict = {
   "nav.docs": "Documentazione",
   "nav.blog": "Blog",
   "nav.github": "GitHub",
-  "hero.title.a": "LIBERA LA ",
-  "hero.title.b": "MEMORIA",
-  "hero.title.c": " DEL TUO BROWSER.",
+  "nav.menu": "Menu",
+  "hero.title.a": "Libera la ",
+  "hero.title.b": "memoria del tuo browser.",
+  "hero.title.c": "",
   "hero.carousel.label": "Prodotti Marvellous Codeworks",
   "hero.tab.ext.t": "Estensioni",
   "hero.tab.ext.b": "Memoria delle schede",
   "hero.tab.logdrop.b": "Log privati, con scadenza",
   "hero.tab.proxy.b": "Secret fuori dal client",
-  "hero.ext.eyebrow": "Open source // Estensioni Chromium",
   "hero.ext.subtitle":
     "Sospendi o scarta le schede che non usi e restituisci memoria al browser, senza perdere il punto in cui eri.",
-  "hero.logdrop.eyebrow": "Open source // Autospitabile",
-  "hero.logdrop.title.a": "CONDIVIDI I LOG SENZA ",
-  "hero.logdrop.title.b": "RENDERLI PUBBLICI",
+  "home.proof.users": "utenti · Chrome Web Store",
+  "home.proof.stars": "stelle · GitHub",
+  "home.proof.ratings": "recensioni",
+  "hero.logdrop.eyebrow": "Open source · Autospitabile",
+  "hero.logdrop.title.a": "Condividi i log senza ",
+  "hero.logdrop.title.b": "renderli pubblici",
   "hero.logdrop.title.c": ".",
   "hero.logdrop.subtitle":
     "Chiunque può caricare testo senza account. Solo i manutentori autorizzati possono rileggerlo, e ogni caricamento scade da solo.",
-  "hero.proxy.eyebrow": "Open source // Autospitabile",
+  "hero.proxy.eyebrow": "Open source · Autospitabile",
   "hero.proxy.title.a": "I ",
-  "hero.proxy.title.b": "SECRET",
-  "hero.proxy.title.c": " FUORI DALL'ESTENSIONE.",
+  "hero.proxy.title.b": "secret",
+  "hero.proxy.title.c": " fuori dall'estensione.",
   "hero.proxy.subtitle":
     "Un piccolo Cloudflare Worker che gestisce lo scambio di token OAuth con Google, così la tua estensione non deve mai distribuire il secret.",
   "hero.proxy.flow.a.t": "Estensione",
@@ -349,7 +361,7 @@ const it: Dict = {
   "oauthproxy.f4.t": "Forka e pubblica.",
   "oauthproxy.f4.b":
     "Di specifico per TMS c'è solo la configurazione: imposta client ID, origin dell'estensione e secret, poi pubblica sul piano gratuito di Cloudflare Workers.",
-  "oauthproxy.security.heading": "// Modello di sicurezza",
+  "oauthproxy.security.heading": "Modello di sicurezza",
   "oauthproxy.security.p1":
     "Il Worker tiene il client secret lontano dai computer degli utenti, niente di più. Il vero confine di sicurezza resta Google: senza un code o un refresh token validi, emessi per questo client OAuth, ogni richiesta viene rifiutata. Il controllo sull'Origin è un filtro leggero, non un controllo degli accessi.",
   "oauthproxy.security.p2":
@@ -358,12 +370,12 @@ const it: Dict = {
     "L'istanza di Marvellous Codeworks serve solo The Marvellous Suspender. Per la tua estensione, pubblicane una tua.",
   "oauthproxy.cta.docs": "Documentazione",
 
-  "card.cws": "// Chrome Web Store",
+  "card.cws": "Chrome Web Store",
   "card.users": "Utenti",
   "card.users.sub": "Installazioni attive",
   "card.rating": "Valutazione",
   "card.rating.sub": "{n} recensioni",
-  "card.gh": "// GitHub",
+  "card.gh": "GitHub",
   "card.unavailable": "Statistiche non disponibili",
   "card.stars": "Stelle",
   "card.stars.sub": "Apprezzamento della community",
@@ -424,7 +436,13 @@ const it: Dict = {
   "theme.light": "Chiaro",
   "theme.dark": "Scuro",
   "theme.system": "Sistema",
+  "theme.switch": "Passa a {theme}",
   "lang.label": "Lingua",
+  "lang.en": "English",
+  "lang.it": "Italiano",
+  "sketch.start": "inizia da qui",
+  "sketch.extensions": "entrambe open source",
+  "sketch.tools": "puoi ospitarli tu",
 
   "notif.label": "Notifiche",
   "notif.empty": "Nessun annuncio per ora.",
@@ -432,7 +450,7 @@ const it: Dict = {
   "notif.read_more": "Leggi l'articolo →",
   "notif.loading": "Caricamento…",
 
-  "blog.section": "// Dal blog",
+  "blog.section": "Dal blog",
   "blog.cta.all": "Tutti gli articoli →",
   "blog.cta.read": "Leggi l'articolo →",
   "blog.loading": "Caricamento articoli…",
@@ -440,12 +458,12 @@ const it: Dict = {
 
   "product.back.extensions": "← Tutte le estensioni",
   "product.back.tools": "← Tutti gli strumenti",
-  "product.features": "// Caratteristiche principali",
+  "product.features": "Caratteristiche principali",
   "product.learnMore": "Scopri di più",
-  "product.changelog": "// Novità della {version}",
+  "product.changelog": "Novità della {version}",
   "product.changelog.released": "Pubblicata il {date}",
   "product.changelog.github": "Vedi su GitHub",
-  "blog.section.about": "// Dal blog su {name}",
+  "blog.section.about": "Dal blog su {name}",
 
   "report.form.heading": "Segnala un bug o richiedi una funzionalità",
   "report.form.intro":
@@ -519,7 +537,7 @@ const it: Dict = {
   "tms.legal.report": "Segnala un problema",
 };
 
-const dicts: Record<Locale, Dict> = { en, it };
+export const dicts: Record<Locale, Dict> = { en, it };
 
 interface I18nCtx {
   locale: Locale;

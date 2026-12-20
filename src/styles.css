@@ -10,8 +10,9 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -32,56 +33,103 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-warm: var(--brand-warm);
+  --color-paper: var(--paper);
+  --color-pencil: var(--pencil);
+  --color-pen: var(--pen);
+  --color-highlighter: var(--highlighter);
+  --color-sticky: var(--sticky);
+  --color-sticky-ink: var(--sticky-ink);
+  --color-eraser: var(--eraser);
+  --color-eraser-sleeve: var(--eraser-sleeve);
+  --color-tape: var(--tape);
+  --color-marker-invert: var(--marker-invert);
+  --color-marker-invert-fg: var(--marker-invert-fg);
 
   --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0.625rem;
 
-  /* Technical Blueprint — Light */
-  --background: oklch(0.98 0 0);
-  --foreground: oklch(0.15 0 0);
-  --muted: oklch(0.95 0 0);
-  --muted-foreground: oklch(0.15 0 0 / 0.5);
-  --card: oklch(0.96 0 0);
-  --card-foreground: oklch(0.15 0 0);
-  --popover: oklch(0.96 0 0);
-  --popover-foreground: oklch(0.15 0 0);
-  --primary: oklch(0.45 0.18 158);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.95 0 0);
-  --secondary-foreground: oklch(0.15 0 0);
-  --accent: oklch(0.95 0 0);
-  --accent-foreground: oklch(0.15 0 0);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.18 0.006 265);
+  --muted: oklch(0.97 0.002 265);
+  --muted-foreground: oklch(0.5 0.017 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.006 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.006 265);
+  --primary: oklch(0.18 0.006 265);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.002 265);
+  --secondary-foreground: oklch(0.18 0.006 265);
+  --accent: oklch(0.97 0.002 265);
+  --accent-foreground: oklch(0.18 0.006 265);
   --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0 0 0 / 0.08);
-  --input: oklch(0 0 0 / 0.1);
-  --ring: oklch(0.45 0.18 158);
+  --border: oklch(0.92 0.004 265);
+  --input: oklch(0.89 0.005 265);
+  --brand: oklch(0.5 0.17 25);
+  --brand-soft: oklch(0.96 0.02 25);
+  --brand-warm: oklch(0.97 0.04 85);
+  --ring: var(--brand);
+
+  /* Sketchbook layer: drawing paper, pencil, ballpoint, highlighter, sticky note */
+  --paper: oklch(0.993 0.002 100);
+  --pencil: oklch(0.42 0.01 265);
+  --pen: oklch(0.52 0.19 262);
+  --highlighter: oklch(0.9 0.16 95 / 0.75);
+  --sticky: oklch(0.95 0.09 100);
+  --sticky-ink: oklch(0.32 0.04 80);
+  --eraser: oklch(0.82 0.09 10);
+  --eraser-sleeve: oklch(0.98 0.005 100);
+  /* Masking tape over the screenshot mats */
+  --tape: oklch(0.18 0.006 265 / 0.1);
+  /* Inverted marker (MarkerText): washed ink band with paper-coloured text */
+  --marker-invert: oklch(0.2 0.006 265 / 0.94);
+  --marker-invert-fg: oklch(0.99 0.003 95);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .025 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 .dark {
-  /* Technical Blueprint — Dark */
-  --background: oklch(0.14 0 0);
-  --foreground: oklch(0.96 0 0);
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.96 0 0 / 0.55);
-  --card: oklch(0.17 0 0);
-  --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.17 0 0);
-  --popover-foreground: oklch(0.96 0 0);
-  --primary: oklch(0.72 0.18 158);
-  --primary-foreground: oklch(0.14 0 0);
-  --secondary: oklch(0.2 0 0);
-  --secondary-foreground: oklch(0.96 0 0);
-  --accent: oklch(0.22 0 0);
-  --accent-foreground: oklch(0.96 0 0);
+  --background: oklch(0.17 0.005 265);
+  --foreground: oklch(0.96 0.003 265);
+  --muted: oklch(0.23 0.006 265);
+  --muted-foreground: oklch(0.72 0.012 265);
+  --card: oklch(0.2 0.006 265);
+  --card-foreground: oklch(0.96 0.003 265);
+  --popover: oklch(0.2 0.006 265);
+  --popover-foreground: oklch(0.96 0.003 265);
+  --primary: oklch(0.96 0.003 265);
+  --primary-foreground: oklch(0.17 0.005 265);
+  --secondary: oklch(0.23 0.006 265);
+  --secondary-foreground: oklch(0.96 0.003 265);
+  --accent: oklch(0.23 0.006 265);
+  --accent-foreground: oklch(0.96 0.003 265);
   --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.14 0 0);
-  --border: oklch(1 0 0 / 0.1);
+  --destructive-foreground: oklch(0.17 0.005 265);
+  --border: oklch(1 0 0 / 0.09);
   --input: oklch(1 0 0 / 0.12);
-  --ring: oklch(0.72 0.18 158);
+  --brand: oklch(0.7 0.16 25);
+  --brand-soft: oklch(0.3 0.06 25);
+  --brand-warm: oklch(0.24 0.03 70);
+  --ring: var(--brand);
+
+  --paper: var(--background);
+  --pencil: oklch(0.75 0.01 265);
+  --pen: oklch(0.72 0.14 262);
+  --highlighter: oklch(0.75 0.15 95 / 0.35);
+  --sticky: oklch(0.82 0.08 100);
+  --sticky-ink: oklch(0.25 0.03 80);
+  --eraser: oklch(0.72 0.1 10);
+  --eraser-sleeve: oklch(0.9 0.005 100);
+  --tape: oklch(0.9 0.02 95 / 0.22);
+  --marker-invert: oklch(0.93 0.01 90 / 0.88);
+  --marker-invert-fg: oklch(0.17 0.005 265);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 @keyframes reveal-up {
@@ -101,16 +149,478 @@
   }
 }
 
-/* Hero carousel: the bar's animation is the rotation timer, see HeroCarousel.tsx */
-@keyframes hero-progress {
-  from {
-    transform: scaleX(0);
+/*
+ * Stuck section heading (StickyHeading): a full-width paper band with the page grain
+ * and a hairline below, behind the heading row. It reaches the viewport edges with a
+ * pseudo element; the page wrapper clips horizontal overflow (overflow-x: clip keeps
+ * sticky working). The grain is fixed to the viewport, so it matches the body's noise
+ * texture closely enough to read as the same sheet.
+ */
+.sticky-band {
+  isolation: isolate;
+}
+.sticky-band::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-color: var(--color-paper);
+  background-image: var(--grain);
+  background-attachment: fixed;
+  border-bottom: 1px solid var(--color-border);
+  opacity: 0;
+  pointer-events: none;
+}
+.sticky-band[data-stuck="true"]::before {
+  opacity: 1;
+}
+
+/*
+ * Code scrolling behind the principles band (CodeBackdrop): faint tinted source,
+ * dissolving toward the band's edges. Static unless JavaScript runs and motion is
+ * allowed (see the motion block below).
+ */
+.code-backdrop {
+  --code-a: 14%;
+  color: color-mix(in oklab, var(--color-foreground) var(--code-a), transparent);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, black 18%, black 82%, transparent),
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, black 18%, black 82%, transparent),
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-composite: intersect;
+}
+.dark .code-backdrop {
+  --code-a: 17%;
+}
+.code-kw {
+  color: color-mix(in oklab, var(--color-pen) calc(var(--code-a) * 1.5), transparent);
+}
+.code-str {
+  color: color-mix(in oklab, var(--color-brand) calc(var(--code-a) * 1.2), transparent);
+}
+.code-num {
+  color: color-mix(in oklab, var(--color-pen) var(--code-a), transparent);
+}
+.code-cm {
+  color: color-mix(in oklab, var(--color-muted-foreground) var(--code-a), transparent);
+  font-style: italic;
+}
+.code-line {
+  position: relative;
+  width: max-content;
+}
+
+/*
+ * Sketch layer (src/components/sketch). Elements start undrawn and draw once their
+ * root gets data-drawn="true" (see useDrawOnView). The undrawn initial states only
+ * apply under html.sketch-js (set by an inline script in the root head) and without
+ * reduced motion, so with no JavaScript or with reduced motion everything shows in
+ * its final state.
+ */
+/*
+ * Marker over whole lines of text (MarkerText): per line box, a solid paper layer,
+ * an inverted band (washed ink on light, washed white on dark, text in the opposite
+ * tone) and a softer stroke along the bottom, with slightly uneven chisel ends.
+ */
+.sketch-marker-text {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0.1em 0.3em;
+  border-radius: 0.2em 0.5em 0.3em 0.55em / 0.45em 0.3em 0.5em 0.35em;
+  color: var(--color-marker-invert-fg);
+  background-image:
+    linear-gradient(
+      color-mix(in oklab, var(--color-marker-invert-fg) 12%, transparent),
+      color-mix(in oklab, var(--color-marker-invert-fg) 12%, transparent)
+    ),
+    linear-gradient(var(--color-marker-invert), var(--color-marker-invert)),
+    linear-gradient(var(--color-paper), var(--color-paper));
+  background-repeat: no-repeat;
+  background-position:
+    0 100%,
+    0 var(--mark-y, 50%),
+    0 0;
+  background-size:
+    100% 0.3em,
+    100% 86%,
+    100% 100%;
+}
+
+/* Body copy on the band: the same tone a touch softer than titles. */
+.sketch-marker-text.sketch-marker-soft {
+  color: color-mix(in oklab, var(--color-marker-invert-fg) 90%, var(--color-marker-invert));
+}
+
+/* Two marker passes: a quick narrow one, then a fuller lighter one over it. */
+.sketch-highlight {
+  background-image:
+    linear-gradient(var(--highlighter), var(--highlighter)),
+    linear-gradient(
+      color-mix(in oklab, var(--highlighter) 55%, transparent),
+      color-mix(in oklab, var(--highlighter) 55%, transparent)
+    );
+  background-repeat: no-repeat;
+  background-position:
+    0 92%,
+    0 82%;
+  background-size:
+    100% 0.34em,
+    100% 0.48em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.sketch-fade {
+  opacity: 0;
+}
+
+/* Mascot poses on the ring (RobotReveal): placed from script, transforms only. */
+.sketch-pose {
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Intro-only pieces: guides that get erased, the eraser and its crumbs. */
+.sketch-erased {
+  opacity: 0;
+}
+.sketch-eraser,
+.sketch-crumb {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pencil layer that gives way to the real image (RobotReveal). */
+  .sketch-js .sketch-fade {
+    opacity: 1;
+    transition: opacity 650ms ease-out var(--sketch-delay, 0ms);
+  }
+  .sketch-js [data-drawn="true"] .sketch-fade {
+    opacity: 0;
+  }
+  .sketch-js .sketch-reveal {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      opacity 600ms ease-out var(--sketch-delay, 0ms),
+      clip-path 650ms cubic-bezier(0.45, 0, 0.25, 1) var(--sketch-delay, 0ms);
+  }
+  .sketch-js [data-drawn="true"] .sketch-reveal {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .sketch-js .sketch-eraser,
+  .sketch-js .sketch-crumb {
+    display: block;
+    opacity: 0;
+  }
+  .sketch-js [data-drawn="true"] .sketch-eraser {
+    animation: sketch-eraser-path var(--sketch-dur, 1850ms) linear var(--sketch-delay, 0ms) both;
+  }
+  .sketch-js [data-drawn="true"] .sketch-eraser-wobble {
+    animation: sketch-eraser-wobble 260ms ease-in-out var(--sketch-delay, 0ms) 7 alternate both;
+  }
+  .sketch-js [data-drawn="true"] .sketch-crumb {
+    animation: sketch-crumb 700ms ease-in var(--sketch-delay, 0ms) both;
+  }
+
+  /*
+   * Strokes: each element sets its own --sketch-dur and --sketch-ease, so a pencil
+   * frame, a marker loop and a ballpoint tick do not all move alike.
+   */
+  .sketch-js .sketch-stroke {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset var(--sketch-dur, 850ms) var(--sketch-ease, var(--ease-studio))
+      var(--sketch-delay, 0ms);
+  }
+  .sketch-js [data-drawn="true"] .sketch-stroke,
+  .sketch-js [data-drawn="true"].sketch-stroke {
+    stroke-dashoffset: 0;
+  }
+
+  /* Dashed guides: fade in while they draw. */
+  .sketch-js .sketch-fade-in {
+    opacity: 0;
+    transition: opacity var(--sketch-dur, 900ms) ease-out var(--sketch-delay, 0ms);
+  }
+  .sketch-js [data-drawn="true"] .sketch-fade-in,
+  .sketch-js [data-drawn="true"].sketch-fade-in {
+    opacity: 1;
+  }
+
+  .sketch-js .sketch-highlight {
+    background-size:
+      0% 0.34em,
+      0% 0.48em;
+  }
+  .sketch-js [data-drawn="true"].sketch-highlight {
+    animation: sketch-marker var(--sketch-dur, 900ms) linear var(--sketch-delay, 0ms) both;
+  }
+
+  .sketch-js .sketch-marker-text {
+    background-size:
+      0% 0.3em,
+      0% 86%,
+      0% 100%;
+  }
+  .sketch-js [data-drawn="true"].sketch-marker-text {
+    animation: sketch-marker-text var(--sketch-dur, 850ms) linear var(--sketch-delay, 0ms) both;
+  }
+
+  .sketch-js .sketch-write {
+    clip-path: inset(0 100% 0 0);
+  }
+  .sketch-js [data-drawn="true"] .sketch-write,
+  .sketch-js [data-drawn="true"].sketch-write {
+    animation: sketch-write var(--sketch-dur, 800ms) ease-out var(--sketch-delay, 0ms) both;
+  }
+}
+
+/*
+ * Idle motion: a few annotations keep moving a little once drawn (pen notes sway,
+ * their arrows nudge toward the target, the marker loop breathes).
+ * Transforms only, paused off screen (data-inview="false"), off with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-js [data-drawn="true"] .sketch-idle,
+  .sketch-js [data-drawn="true"].sketch-idle {
+    animation: var(--idle-name) var(--idle-dur, 3000ms) ease-in-out var(--idle-delay, 0ms) infinite;
+  }
+  .sketch-js [data-inview="false"] .sketch-idle,
+  .sketch-js [data-inview="false"].sketch-idle {
+    animation-play-state: paused;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-progress {
-    animation: hero-progress 7s linear;
+  .sketch-js .code-scroll {
+    animation: code-scroll var(--scroll-dur, 90000ms) linear infinite var(--scroll-dir, normal);
+    will-change: transform;
+  }
+  .sketch-js .code-backdrop[data-inview="false"] .code-scroll {
+    animation-play-state: paused;
+  }
+  .sketch-js .code-typing {
+    clip-path: inset(0 0 0 0);
+    animation: code-type var(--type-ms, 1500ms) steps(var(--chars, 30)) both;
+  }
+  .sketch-js .code-typing::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.2em;
+    height: 1.3em;
+    border-left: 2px solid color-mix(in oklab, var(--color-pen) 60%, transparent);
+    animation:
+      code-caret var(--type-ms, 1500ms) steps(var(--chars, 30)) both,
+      code-blink 0.9s steps(1) infinite;
+  }
+}
+
+@keyframes code-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes code-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes code-caret {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--chars, 30) * 1ch));
+  }
+}
+@keyframes code-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes sketch-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(var(--idle-tilt, 0.8deg));
+  }
+  75% {
+    transform: rotate(calc(var(--idle-tilt, 0.8deg) * -1));
+  }
+}
+
+@keyframes sketch-nudge {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--nudge-x, 0), var(--nudge-y, 0));
+  }
+}
+
+@keyframes sketch-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+/* The eraser follows ERASER_PATH (ConstructionLines), in % of the robot box. */
+@keyframes sketch-eraser-path {
+  0% {
+    transform: translate(108%, 110%);
+    opacity: 0;
+  }
+  10.8% {
+    transform: translate(96%, 98%);
+    opacity: 1;
+  }
+  19.8% {
+    transform: translate(6%, 89%);
+  }
+  28.7% {
+    transform: translate(95%, 75%);
+  }
+  37.7% {
+    transform: translate(5%, 63%);
+  }
+  46.7% {
+    transform: translate(96%, 52%);
+  }
+  55.7% {
+    transform: translate(6%, 41%);
+  }
+  64.6% {
+    transform: translate(95%, 29%);
+  }
+  73.4% {
+    transform: translate(7%, 17%);
+  }
+  82.1% {
+    transform: translate(94%, 5%);
+  }
+  86.5% {
+    transform: translate(50%, -2%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(30%, -20%);
+    opacity: 0;
+  }
+}
+
+@keyframes sketch-eraser-wobble {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes sketch-crumb {
+  0% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(3px, 16px);
+    opacity: 0;
+  }
+}
+
+/* Fast first pass with a small overshoot, then the slower second pass. */
+/* Paper and the full band go down together, then the bottom stroke follows. */
+@keyframes sketch-marker-text {
+  0% {
+    background-size:
+      0% 0.3em,
+      0% 86%,
+      0% 100%;
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+  }
+  55% {
+    background-size:
+      0% 0.3em,
+      100% 86%,
+      100% 100%;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+  100% {
+    background-size:
+      100% 0.3em,
+      100% 86%,
+      100% 100%;
+  }
+}
+
+@keyframes sketch-marker {
+  0% {
+    background-size:
+      0% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+  }
+  34% {
+    background-size:
+      103% 0.34em,
+      0% 0.48em;
+    animation-timing-function: ease-in-out;
+  }
+  42% {
+    background-size:
+      100% 0.34em,
+      0% 0.48em;
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+  100% {
+    background-size:
+      100% 0.34em,
+      100% 0.48em;
+  }
+}
+
+/* Handwriting: uneven bursts with short pauses between words, not a steady wipe. */
+@keyframes sketch-write {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  24% {
+    clip-path: inset(0 71% 0 0);
+  }
+  32% {
+    clip-path: inset(0 68% 0 0);
+  }
+  58% {
+    clip-path: inset(0 36% 0 0);
+  }
+  66% {
+    clip-path: inset(0 33% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -119,14 +629,54 @@
     border-color: var(--color-border);
   }
 
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--foreground);
+  }
+
   html {
-    background-color: var(--color-background);
+    background-color: var(--color-paper);
   }
 
   body {
-    background-color: var(--color-background);
+    background-color: var(--color-paper);
+    background-image: var(--grain);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Header brand prompt: the caret blinks in hard steps, like a terminal. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-caret {
+    animation: brand-blink 1.05s steps(1, end) infinite;
+  }
+}
+@keyframes brand-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Mobile nav panel: the page paper and grain, with a soft drop under the header. */
+.mobile-menu {
+  background-image: var(--grain);
+  box-shadow: 0 14px 24px -18px color-mix(in oklab, var(--color-foreground) 35%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu:not([hidden]) {
+    animation: mobile-menu-in 180ms ease-out;
+  }
+}
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-caret {
+    display: none;
   }
 }

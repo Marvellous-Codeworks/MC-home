@@ -1,18 +1,24 @@
+import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ProductCard } from "@/components/ProductCard";
 import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
-import { BlogCarousel } from "@/components/BlogCarousel";
-import { HeroCarousel } from "@/components/HeroCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SectionHeading } from "@/components/design/SectionHeading";
+import { StickyHeading } from "@/components/home/StickyHeading";
+import { HomeHero } from "@/components/home/HomeHero";
+import { ProductShowcase } from "@/components/home/ProductShowcase";
+import { ToolCards } from "@/components/home/ToolCards";
+import { BlogGrid } from "@/components/home/BlogGrid";
+import { CodeBackdrop } from "@/components/home/CodeBackdrop";
+import { LINK_BRAND } from "@/lib/design/cta";
+import { SITE_CONTAINER } from "@/lib/design/layout";
+import { aggregateProof } from "@/lib/home-proof";
 import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { useSmoothAnchorScroll } from "@/hooks/use-smooth-anchor-scroll";
 import { useI18n } from "@/lib/i18n";
-import logdropIcon from "@/assets/logdrop-icon.svg";
-import oauthProxyIcon from "@/assets/tms-oauth-proxy-icon.svg";
 
 import tgdChromeLight from "@/assets/tgd-chrome-light.png";
 import tgdChromeDark from "@/assets/tgd-chrome-dark.png";
@@ -28,6 +34,9 @@ import tmsSuspend from "@/assets/tms-suspend.webp";
 import tmsSession from "@/assets/tms-session.webp";
 import tmsAbout from "@/assets/tms-about.webp";
 import tmsKeyboard from "@/assets/tms-keyboard.webp";
+import { PenNote } from "@/components/sketch/PenNote";
+import { PenCheck } from "@/components/sketch/PenCheck";
+import { MarkerText } from "@/components/sketch/MarkerText";
 
 const TMS_STORE_URL =
   "https://chromewebstore.google.com/detail/the-marvellous-suspender/noogafoofpebimajpfpamcfhoaifemoa";
@@ -71,6 +80,26 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+/**
+ * One rhythm for every home section: same padding, hairline aligned with the content.
+ * `divider={false}` after a full-width band, whose own edge already separates the sections.
+ */
+function HomeSection({
+  id,
+  divider = true,
+  children,
+}: {
+  id?: string;
+  divider?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className={`scroll-mt-24 ${SITE_CONTAINER}`}>
+      <div className={`py-14 md:py-16 ${divider ? "border-t border-border" : ""}`}>{children}</div>
+    </section>
+  );
+}
+
 function Index() {
   const { t } = useI18n();
   useSmoothAnchorScroll();
@@ -107,83 +136,40 @@ function Index() {
     { title: t("tms.f2.t"), body: t("tms.f2.b") },
     { title: t("tms.f3.t"), body: t("tms.f3.b") },
   ];
-  const moreTools = [
-    {
-      href: "/logdrop",
-      icon: logdropIcon,
-      name: t("logdrop.name"),
-      description: t("logdrop.description"),
-    },
-    {
-      href: "/tms-oauth-proxy",
-      icon: oauthProxyIcon,
-      name: t("oauthproxy.name"),
-      description: t("oauthproxy.description"),
-    },
-  ];
+  const proof = aggregateProof([tmsStats.data, tgdStats.data], [tmsGithub.data, tgdGithub.data]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
+    <div className="min-h-screen overflow-x-clip text-foreground">
       <SiteNav extensionsHref="#extensions" toolsHref="#tools" />
 
-      <HeroCarousel />
+      <HomeHero
+        proof={proof}
+        extensionsLoading={tmsStats.isLoading || tgdStats.isLoading}
+        starsLoading={tmsGithub.isLoading || tgdGithub.isLoading}
+      />
 
       <main>
-        {/* Blog carousel */}
-        <section className="max-w-6xl mx-auto px-6 py-24 border-t border-border">
-          <div className="flex items-baseline justify-between gap-4 mb-10">
-            <h2 className="font-mono text-sm font-bold text-primary uppercase tracking-widest">
-              {t("blog.section")}
-            </h2>
-            <a
-              href={BLOG_URL}
-              className="font-mono text-[10px] text-muted-foreground hover:text-primary transition-colors"
-            >
-              {t("blog.cta.all")}
-            </a>
-          </div>
-          <BlogCarousel />
-        </section>
-
-        {/* Extensions */}
-        <section
-          id="extensions"
-          className="scroll-mt-24 max-w-6xl mx-auto px-6 pb-24 border-t border-border"
-        >
-          <div className="mb-10 pt-24">
-            <h2 className="font-mono text-sm font-bold text-primary uppercase tracking-widest">
-              {"// "}
-              {t("nav.extensions")}
-            </h2>
-          </div>
-          <div className="grid lg:grid-cols-2 lg:[grid-template-rows:repeat(6,auto)] gap-x-px bg-border border border-border overflow-hidden">
-            <ProductCard
-              name={t("tgd.name")}
-              description={t("tgd.description")}
-              features={tgdFeatures}
-              preview={
-                <ScreenshotCarousel
-                  slides={[
-                    { src: tgdChromeLight, alt: "The Great-er Tab Discarder — Chrome (light)" },
-                    { src: tgdChromeDark, alt: "The Great-er Tab Discarder — Chrome (dark)" },
-                    { src: tgdPopupLight, alt: "The Great-er Tab Discarder — Popup (light)" },
-                    { src: tgdPopupDark, alt: "The Great-er Tab Discarder — Popup (dark)" },
-                    { src: tgdOptionsLight, alt: "The Great-er Tab Discarder — Options (light)" },
-                    { src: tgdOptionsDark, alt: "The Great-er Tab Discarder — Options (dark)" },
-                  ]}
-                />
+        {/* Extensions: one row per product, text and gallery alternating */}
+        <HomeSection id="extensions" divider={false}>
+          <StickyHeading>
+            <SectionHeading
+              title={
+                <span className="relative">
+                  {t("nav.extensions")}
+                  <PenNote
+                    arrow="left"
+                    hideBelow="md"
+                    rotate={-3}
+                    className="left-full top-1/2 ml-3 -translate-y-1/2"
+                  >
+                    {t("sketch.extensions")}
+                  </PenNote>
+                </span>
               }
-              storeUrl={TGD_STORE_URL}
-              edgeUrl={TGD_EDGE_URL}
-              sourceUrl={`https://github.com/${TGD_REPO.owner}/${TGD_REPO.repo}`}
-              pageUrl="/tgd"
-              stats={tgdStats.data}
-              statsLoading={tgdStats.isLoading}
-              github={tgdGithub.data}
-              githubLoading={tgdGithub.isLoading}
-              delay={200}
             />
-            <ProductCard
+          </StickyHeading>
+          <div className="space-y-8 md:space-y-10">
+            <ProductShowcase
               name={t("tms.name")}
               description={t("tms.description")}
               features={tmsFeatures}
@@ -207,73 +193,99 @@ function Index() {
               statsLoading={tmsStats.isLoading}
               github={tmsGithub.data}
               githubLoading={tmsGithub.isLoading}
-              delay={300}
+            />
+            <ProductShowcase
+              reverse
+              name={t("tgd.name")}
+              description={t("tgd.description")}
+              features={tgdFeatures}
+              preview={
+                <ScreenshotCarousel
+                  slides={[
+                    { src: tgdChromeLight, alt: "The Great-er Tab Discarder — Chrome (light)" },
+                    { src: tgdChromeDark, alt: "The Great-er Tab Discarder — Chrome (dark)" },
+                    { src: tgdPopupLight, alt: "The Great-er Tab Discarder — Popup (light)" },
+                    { src: tgdPopupDark, alt: "The Great-er Tab Discarder — Popup (dark)" },
+                    { src: tgdOptionsLight, alt: "The Great-er Tab Discarder — Options (light)" },
+                    { src: tgdOptionsDark, alt: "The Great-er Tab Discarder — Options (dark)" },
+                  ]}
+                />
+              }
+              storeUrl={TGD_STORE_URL}
+              edgeUrl={TGD_EDGE_URL}
+              sourceUrl={`https://github.com/${TGD_REPO.owner}/${TGD_REPO.repo}`}
+              pageUrl="/tgd"
+              stats={tgdStats.data}
+              statsLoading={tgdStats.isLoading}
+              github={tgdGithub.data}
+              githubLoading={tgdGithub.isLoading}
             />
           </div>
-        </section>
+        </HomeSection>
 
-        {/* Trust signals — extension-specific, keep it right under the extension showcase */}
-        <section className="max-w-6xl mx-auto px-6 py-24 border-t border-border">
-          <div className="grid md:grid-cols-3 gap-12">
+        {/* Principles: texts on inverted marker bands, over a band of scrolling code */}
+        <section className="relative isolate overflow-hidden bg-muted/40 py-16 md:py-20">
+          <CodeBackdrop className="-z-10" />
+          <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-12`}>
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
               { n: "03", t: t("trust.03.t"), b: t("trust.03.b") },
             ].map((p, i) => (
-              <div
-                key={p.n}
-                className="animate-reveal"
-                style={{ animationDelay: `${400 + i * 50}ms` }}
-              >
-                <h3 className="font-mono text-xs font-bold text-primary uppercase tracking-widest mb-4">
-                  {p.n} // {p.t}
+              <div key={p.n} className="max-w-[26ch]">
+                <span className="flex items-center gap-2 text-sm tabular-nums">
+                  <MarkerText delay={i * 300}>{p.n}</MarkerText>
+                  <PenCheck delay={800 + i * 300} className="-mt-1" />
+                </span>
+                <h3 className="mt-2 text-base font-semibold">
+                  <MarkerText delay={i * 300 + 120}>{p.t}</MarkerText>
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.b}</p>
+                <p className="mt-2 text-sm leading-relaxed">
+                  <MarkerText delay={i * 300 + 260} className="sketch-marker-soft">
+                    {p.b}
+                  </MarkerText>
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Self-hostable tools */}
-        <section
-          id="tools"
-          className="scroll-mt-24 max-w-6xl mx-auto px-6 pb-24 border-t border-border"
-        >
-          <div className="mb-10 pt-24">
-            <h2 className="font-mono text-sm font-bold text-primary uppercase tracking-widest">
-              {"// "}
-              {t("nav.tools")}
-            </h2>
-          </div>
-          <div className="space-y-6">
-            {moreTools.map((tool) => (
-              <div
-                key={tool.href}
-                className="border border-border p-8 lg:p-12 flex flex-col md:flex-row md:items-center gap-8"
-              >
-                <div className="flex-1 space-y-3">
-                  <img src={tool.icon} alt="" className="h-10 w-10 rounded-[6px]" />
-                  <h3 className="text-2xl font-mono font-bold tracking-tight">
-                    <a href={tool.href} className="hover:text-primary transition-colors">
-                      {tool.name}
-                    </a>
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
-                    {tool.description}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-3 shrink-0 md:min-w-[200px]">
-                  <a
-                    href={tool.href}
-                    className="h-11 px-6 bg-primary text-primary-foreground font-mono font-bold text-xs uppercase tracking-widest flex items-center justify-center hover:bg-foreground transition-colors rounded-sm"
+        <HomeSection id="tools" divider={false}>
+          <StickyHeading>
+            <SectionHeading
+              title={
+                <span className="relative">
+                  {t("nav.tools")}
+                  <PenNote
+                    arrow="left"
+                    hideBelow="md"
+                    rotate={-3}
+                    className="left-full top-1/2 ml-3 -translate-y-1/2"
                   >
-                    {t("product.learnMore")}
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+                    {t("sketch.tools")}
+                  </PenNote>
+                </span>
+              }
+            />
+          </StickyHeading>
+          <ToolCards />
+        </HomeSection>
+
+        {/* Blog */}
+        <HomeSection>
+          <StickyHeading>
+            <SectionHeading
+              title={t("blog.section")}
+              action={
+                <a href={BLOG_URL} className={LINK_BRAND}>
+                  {t("blog.cta.all")}
+                </a>
+              }
+            />
+          </StickyHeading>
+          <BlogGrid />
+        </HomeSection>
       </main>
 
       <SiteFooter />

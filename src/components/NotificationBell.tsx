@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Bell } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { NAV_ICON_BUTTON } from "@/lib/design/layout";
 import { getBlogNotifications, type BlogNotification } from "@/lib/blog-notifications.functions";
 import { useI18n } from "@/lib/i18n";
 import { createLocalStorageStore } from "@/lib/local-storage-store";
@@ -66,13 +67,13 @@ export function NotificationBell() {
       <PopoverTrigger asChild>
         <button
           aria-label={unreadCount > 0 ? `${t("notif.label")} (${unreadCount})` : t("notif.label")}
-          className="relative flex items-center justify-center w-8 h-8 rounded-sm text-muted-foreground hover:text-primary hover:bg-accent transition-colors"
+          className={`${NAV_ICON_BUTTON} relative`}
         >
-          <Bell className="w-4 h-4" />
+          <Bell aria-hidden />
           {unreadCount > 0 && (
             <span
               aria-hidden="true"
-              className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 flex items-center justify-center rounded-full bg-primary text-primary-foreground font-mono text-[9px] font-bold leading-none"
+              className="absolute -top-1.5 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-semibold leading-none tabular-nums text-background ring-2 ring-paper"
             >
               {unreadCount}
             </span>
