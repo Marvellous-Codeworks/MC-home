@@ -41,6 +41,11 @@ export const RESTYLED_FILES: string[] = [
   "src/routes/tgd.tsx",
   "src/components/extension/StatsLine.tsx",
   "src/components/extension/ExtensionPage.tsx",
+  "src/routes/logdrop.tsx",
+  "src/routes/tms-oauth-proxy.tsx",
+  "src/components/ScreenshotGallery.tsx",
+  "src/components/ReleaseNotes.tsx",
+  "src/components/tool/ToolPage.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";
@@ -133,5 +138,22 @@ describe("design guard", () => {
       problems.push(...findViolations(CTA_FILE, readFileSync(join(ROOT, CTA_FILE), "utf8")));
     }
     expect(problems).toEqual([]);
+  });
+
+  test("oauth proxy keeps mono on code tokens", () => {
+    const sources = ["src/routes/tms-oauth-proxy.tsx", "src/components/HeroCarousel.tsx"]
+      .map((f) => join(ROOT, f))
+      .filter((path) => existsSync(path))
+      .map((path) => readFileSync(path, "utf8"));
+    const marked = sources.some((source) => {
+      const lines = source.split("\n");
+      return lines.some(
+        (line, i) =>
+          /(?<![\w-])font-mono(?![\w-])/.test(line) &&
+          (line.includes("design-allow-mono") ||
+            (lines[i - 1] ?? "").includes("design-allow-mono")),
+      );
+    });
+    expect(marked).toBe(true);
   });
 });

@@ -68,7 +68,7 @@ export function ScreenshotGallery({ slides }: ScreenshotGalleryProps) {
             />
             {rest.length > 5 && (
               <div className="absolute inset-0 bg-background/70 flex items-center justify-center">
-                <span className="font-mono text-xs font-bold text-foreground">
+                <span className="text-sm font-medium text-foreground tabular-nums">
                   +{rest.length - 4}
                 </span>
               </div>
