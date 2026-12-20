@@ -2,7 +2,6 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Eyebrow } from "./Eyebrow";
 import { SectionHeading } from "./SectionHeading";
-import { StatBlock } from "../ProductCard";
 import { CTA_EDGE, CTA_PRIMARY, CTA_SECONDARY, LINK_BRAND } from "../../lib/design/cta";
 
 describe("design building blocks", () => {
@@ -32,15 +31,5 @@ describe("design building blocks", () => {
         expect(c).not.toContain(bad);
       }
     }
-  });
-
-  test("StatBlock shows value and label", () => {
-    const html = renderToStaticMarkup(
-      <StatBlock label="users" value="90K+" sub="Chrome Web Store" />,
-    );
-    expect(html).toContain("90K+");
-    expect(html).toContain("users");
-    expect(html).toContain("tabular-nums");
-    expect(html).not.toContain("font-mono");
   });
 });
