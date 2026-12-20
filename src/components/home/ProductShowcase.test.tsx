@@ -7,7 +7,7 @@ const props = {
   name: "Ext",
   description: "Desc",
   features: [{ title: "F.", body: "Body" }],
-  preview: <span>shots</span>,
+  slides: [{ src: "/shot.png", alt: "Shot" }],
   storeUrl: "https://store",
   sourceUrl: "https://src",
 };
@@ -43,5 +43,13 @@ describe("ProductShowcase", () => {
     expect(html.slice(0, footer)).not.toContain("animate-pulse");
     // Separators are drawn by CSS, never as inline text a line could start with.
     expect(html).not.toContain(">·<");
+  });
+
+  test("screenshots sit on a taped mat, each slide a button that opens the lightbox", () => {
+    const html = render();
+    const gallery = html.slice(html.indexOf("data-gallery"));
+    expect(gallery).toContain("bg-tape");
+    expect(gallery).toContain('aria-label="Open Shot"');
+    expect(gallery).toContain("cursor-zoom-in");
   });
 });

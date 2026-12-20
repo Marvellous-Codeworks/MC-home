@@ -9,13 +9,15 @@ export interface ScreenshotSlide {
 
 interface ScreenshotCarouselProps {
   slides: ScreenshotSlide[];
+  /** When given, each slide is a button that calls it with the slide index (e.g. to zoom). */
+  onOpen?: (index: number) => void;
 }
 
 /**
  * Screenshots at one fixed 16/10 frame, shown whole (contain), with the controls
  * below the image so they never cover it.
  */
-export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
+export function ScreenshotCarousel({ slides, onOpen }: ScreenshotCarouselProps) {
   const { t } = useI18n();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [current, setCurrent] = useState(0);
@@ -38,8 +40,8 @@ export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
     <div className="w-full">
       <div ref={emblaRef} className="overflow-hidden rounded-[2px]">
         <div className="flex">
-          {slides.map((slide, i) => (
-            <div key={i} className="min-w-0 shrink-0 grow-0 basis-full aspect-[16/10]">
+          {slides.map((slide, i) => {
+            const img = (
               <img
                 src={slide.src}
                 alt={slide.alt}
@@ -47,8 +49,26 @@ export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
                 decoding={i === 0 ? undefined : "async"}
                 className="h-full w-full object-contain"
               />
-            </div>
-          ))}
+            );
+            return (
+              <div key={i} className="min-w-0 shrink-0 grow-0 basis-full aspect-[16/10]">
+                {onOpen ? (
+                  // Only the slide in view takes focus, so Tab never scrolls the strip under Embla.
+                  <button
+                    type="button"
+                    onClick={() => onOpen(i)}
+                    tabIndex={i === current ? 0 : -1}
+                    aria-label={t("gallery.open", { title: slide.alt })}
+                    className="block h-full w-full cursor-zoom-in rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
+                  >
+                    {img}
+                  </button>
+                ) : (
+                  img
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 

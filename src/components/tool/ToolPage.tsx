@@ -8,6 +8,8 @@ import { PenCheck } from "@/components/sketch/PenCheck";
 import { PenNote } from "@/components/sketch/PenNote";
 import { SketchButton } from "@/components/sketch/SketchButton";
 import { PageSection } from "@/components/page/PageSections";
+import { ScreenshotMat } from "@/components/ScreenshotMat";
+import type { ScreenshotSlide } from "@/components/ScreenshotCarousel";
 import { StatsLine } from "@/components/extension/StatsLine";
 import type { GithubStats } from "@/lib/github-stats.functions";
 import { SITE_CONTAINER } from "@/lib/design/layout";
@@ -28,10 +30,12 @@ export interface ToolPageProps {
   secondary: ToolLink[];
   /** Beside the pitch from lg up, under it on smaller screens. */
   aside?: ReactNode;
+  /** Screenshots pinned beside the pitch, in place of `aside`, at half the width. */
+  slides?: ScreenshotSlide[];
   github?: GithubStats;
   githubLoading?: boolean;
   features: { title: string; body: string }[];
-  /** Sections between the stats and the features (e.g. screenshots). */
+  /** Sections between the stats and the features. */
   children?: ReactNode;
   /** Sections after the features, before the release notes. */
   after?: ReactNode;
@@ -49,6 +53,7 @@ export function ToolPage({
   primary,
   secondary,
   aside,
+  slides,
   github,
   githubLoading,
   features,
@@ -56,13 +61,17 @@ export function ToolPage({
   after,
 }: ToolPageProps) {
   const { t } = useI18n();
+  const side = slides?.length ? <ScreenshotMat slides={slides} /> : aside;
+  const columns = slides?.length
+    ? "lg:grid-cols-2 lg:gap-12"
+    : "lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]";
 
   return (
     <div className="min-h-screen overflow-x-clip text-foreground">
       <SiteNav />
 
       <main>
-        <header className="pt-8 md:pt-10 pb-14 md:pb-16">
+        <header className="pt-8 md:pt-10 pb-10 md:pb-12">
           <div className={SITE_CONTAINER}>
             <a
               href="/#tools"
@@ -71,9 +80,7 @@ export function ToolPage({
               {t("product.back.tools")}
             </a>
 
-            <div
-              className={`mt-10 grid gap-12 ${aside ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-center" : ""}`}
-            >
+            <div className={`mt-8 grid gap-10 ${side ? `${columns} lg:items-center` : ""}`}>
               <div className="max-w-3xl">
                 <img src={icon} alt="" className="h-12 w-12 rounded-[7px]" />
                 <h1 className="mt-6 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">
@@ -107,7 +114,7 @@ export function ToolPage({
                 </div>
               </div>
 
-              {aside}
+              {side}
             </div>
 
             {/* GitHub stats in a tinted strip, as in the footer of the home extension cards */}

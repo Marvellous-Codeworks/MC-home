@@ -1,7 +1,8 @@
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/design/SectionHeading";
-import { PageSection, ScreenshotsSection } from "@/components/page/PageSections";
+import { PageSection } from "@/components/page/PageSections";
+import { ScreenshotMat } from "@/components/ScreenshotMat";
 import { Eyebrow } from "@/components/design/Eyebrow";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PenCheck } from "@/components/sketch/PenCheck";
@@ -50,8 +51,8 @@ function LegalLinks({ links, delay = 0 }: { links: ExtensionLink[]; delay?: numb
 }
 
 /**
- * Detail page of one browser extension: pitch and store links, live stats, screenshots
- * pinned on a sheet, key features with pen ticks, and related blog posts.
+ * Detail page of one browser extension: pitch and store links beside the screenshots
+ * pinned on a sheet, live stats, key features with pen ticks, and related blog posts.
  */
 export function ExtensionPage({
   eyebrow,
@@ -77,7 +78,7 @@ export function ExtensionPage({
       <SiteNav />
 
       <main>
-        <header className="pt-8 md:pt-10 pb-14 md:pb-16">
+        <header className="pt-8 md:pt-10 pb-10 md:pb-12">
           <div className={SITE_CONTAINER}>
             <a
               href="/#extensions"
@@ -86,47 +87,52 @@ export function ExtensionPage({
               {t("product.back.extensions")}
             </a>
 
-            <div className="mt-10 max-w-3xl">
-              <Eyebrow>{eyebrow}</Eyebrow>
-              <h1 className="mt-4 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">
-                <Highlight delay={350}>{name}</Highlight>
-              </h1>
-              <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-[60ch] text-pretty">
-                {description}
-              </p>
+            {/* Pitch on the left, the screenshots pinned beside it from lg up */}
+            <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-12">
+              <div>
+                <Eyebrow>{eyebrow}</Eyebrow>
+                <h1 className="mt-4 text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">
+                  <Highlight delay={350}>{name}</Highlight>
+                </h1>
+                <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-[60ch] text-pretty">
+                  {description}
+                </p>
 
-              <div className="relative mt-8 flex flex-wrap items-center gap-3 md:pb-9">
-                {/* The note hangs from the store button itself, whatever its label length */}
-                <span className="relative inline-flex">
-                  <SketchButton href={storeUrl} variant="primary" external delay={450}>
-                    {t("card.cta.store")}
+                <div className="relative mt-8 flex flex-wrap items-center gap-3 md:pb-9">
+                  {/* The note hangs from the store button itself, whatever its label length */}
+                  <span className="relative inline-flex">
+                    <SketchButton href={storeUrl} variant="primary" external delay={450}>
+                      {t("card.cta.store")}
+                    </SketchButton>
+                    <PenNote
+                      arrow="up-left"
+                      hideBelow="md"
+                      delay={900}
+                      rotate={-3}
+                      className="left-1/2 top-full mt-1"
+                    >
+                      {t("sketch.start")}
+                    </PenNote>
+                  </span>
+                  {edgeUrl && (
+                    <SketchButton href={edgeUrl} accent="edge" external delay={600}>
+                      {t("card.cta.edge")}
+                    </SketchButton>
+                  )}
+                  <SketchButton href={repoUrl} external delay={edgeUrl ? 750 : 600}>
+                    {t("card.cta.source")}
                   </SketchButton>
-                  <PenNote
-                    arrow="up-left"
-                    hideBelow="md"
-                    delay={900}
-                    rotate={-3}
-                    className="left-1/2 top-full mt-1"
-                  >
-                    {t("sketch.start")}
-                  </PenNote>
-                </span>
-                {edgeUrl && (
-                  <SketchButton href={edgeUrl} accent="edge" external delay={600}>
-                    {t("card.cta.edge")}
-                  </SketchButton>
+                </div>
+
+                {legal && legal.length > 0 && (
+                  <div className="mt-8">
+                    <LegalLinks links={legal} delay={700} />
+                  </div>
                 )}
-                <SketchButton href={repoUrl} external delay={edgeUrl ? 750 : 600}>
-                  {t("card.cta.source")}
-                </SketchButton>
               </div>
-            </div>
 
-            {legal && legal.length > 0 && (
-              <div className="mt-8">
-                <LegalLinks links={legal} delay={700} />
-              </div>
-            )}
+              <ScreenshotMat slides={slides} />
+            </div>
 
             {/* Live stats in a tinted strip, as in the footer of the home extension cards */}
             <div className="mt-10 rounded-md border border-border bg-muted/40 px-6 md:px-8 py-3">
@@ -139,8 +145,6 @@ export function ExtensionPage({
             </div>
           </div>
         </header>
-
-        <ScreenshotsSection slides={slides} />
 
         {/* Key features, each ticked in pen */}
         <PageSection>

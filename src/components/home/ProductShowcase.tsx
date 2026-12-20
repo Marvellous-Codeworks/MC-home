@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { ExtensionStats } from "@/lib/extension-stats.functions";
 import type { GithubStats } from "@/lib/github-stats.functions";
 import { StatsLine } from "@/components/extension/StatsLine";
@@ -7,7 +6,8 @@ import { LINK_BRAND } from "@/lib/design/cta";
 import { SketchButton } from "@/components/sketch/SketchButton";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
-import { PinnedSheet } from "@/components/sketch/PinnedSheet";
+import { ScreenshotMat } from "@/components/ScreenshotMat";
+import type { ScreenshotSlide } from "@/components/ScreenshotCarousel";
 
 export interface ProductFeature {
   title: string;
@@ -18,7 +18,7 @@ export interface ProductShowcaseProps {
   name: string;
   description: string;
   features: ProductFeature[];
-  preview: ReactNode;
+  slides: ScreenshotSlide[];
   storeUrl: string;
   edgeUrl?: string;
   sourceUrl: string;
@@ -36,7 +36,7 @@ export function ProductShowcase({
   name,
   description,
   features,
-  preview,
+  slides,
   storeUrl,
   edgeUrl,
   sourceUrl,
@@ -93,8 +93,8 @@ export function ProductShowcase({
           </div>
 
           <div data-gallery className={`w-full ${reverse ? "lg:order-first" : ""}`}>
-            {/* The screenshot as a sheet pinned inside the card */}
-            <PinnedSheet className="bg-muted/40 p-3">{preview}</PinnedSheet>
+            {/* The screenshots as a sheet pinned inside the card */}
+            <ScreenshotMat slides={slides} />
           </div>
         </div>
         {/* Stats footer: a tinted strip across the whole card */}

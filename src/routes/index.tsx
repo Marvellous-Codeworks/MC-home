@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/design/SectionHeading";
@@ -137,7 +136,7 @@ function Index() {
               name={t("tms.name")}
               description={t("tms.description")}
               features={tmsFeatures}
-              preview={<ScreenshotCarousel slides={TMS_HOME_SLIDES} />}
+              slides={TMS_HOME_SLIDES}
               storeUrl={TMS_STORE_URL}
               sourceUrl={githubRepoUrl(TMS_REPO)}
               pageUrl="/tms"
@@ -151,7 +150,7 @@ function Index() {
               name={t("tgd.name")}
               description={t("tgd.description")}
               features={tgdFeatures}
-              preview={<ScreenshotCarousel slides={TGD_SLIDES} />}
+              slides={TGD_SLIDES}
               storeUrl={TGD_STORE_URL}
               edgeUrl={TGD_EDGE_URL}
               sourceUrl={githubRepoUrl(TGD_REPO)}
