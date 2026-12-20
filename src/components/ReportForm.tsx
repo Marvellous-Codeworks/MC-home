@@ -176,7 +176,8 @@ export function ReportForm({
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      {/* Short fields pair up from md; long text, hints and the submit row span both columns */}
+      <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-6 md:grid-cols-2 md:gap-x-8">
         <input
           type="text"
           tabIndex={-1}
@@ -305,7 +306,7 @@ export function ReportForm({
               control={form.control}
               name="whatHappened"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="md:col-span-2">
                   <FormLabel>{t("report.form.whatHappened")}</FormLabel>
                   <FormControl>
                     <textarea
@@ -324,7 +325,7 @@ export function ReportForm({
               control={form.control}
               name="steps"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="md:col-span-2">
                   <FormLabel>{t("report.form.steps")}</FormLabel>
                   <FormControl>
                     <textarea
@@ -343,7 +344,7 @@ export function ReportForm({
               control={form.control}
               name="expected"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="md:col-span-2">
                   <FormLabel>{t("report.form.expected")}</FormLabel>
                   <FormControl>
                     <textarea
@@ -358,7 +359,7 @@ export function ReportForm({
               )}
             />
 
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="md:col-span-2 max-w-[80ch] text-sm text-muted-foreground leading-relaxed">
               {t("report.form.diagnosticHint")}{" "}
               <a
                 href={DIAGNOSTIC_GUIDE_URL}
@@ -388,7 +389,7 @@ export function ReportForm({
               control={form.control}
               name="problem"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="md:col-span-2">
                   <FormLabel>{t("report.form.problem")}</FormLabel>
                   <FormControl>
                     <textarea
@@ -407,7 +408,7 @@ export function ReportForm({
               control={form.control}
               name="solution"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="md:col-span-2">
                   <FormLabel>{t("report.form.solution")}</FormLabel>
                   <FormControl>
                     <textarea
@@ -426,7 +427,7 @@ export function ReportForm({
               control={form.control}
               name="alternatives"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="md:col-span-2">
                   <FormLabel>{t("report.form.alternatives")}</FormLabel>
                   <FormControl>
                     <textarea
@@ -463,12 +464,12 @@ export function ReportForm({
         />
 
         {status === "error" && (
-          <p role="alert" className={ALERT_ERROR}>
+          <p role="alert" className={`${ALERT_ERROR} md:col-span-2`}>
             {t("report.form.error")}
           </p>
         )}
 
-        <div className="pt-2">
+        <div className="md:col-span-2 pt-2">
           <SketchButton variant="primary" type="submit" disabled={status === "sending"}>
             {status === "sending" ? t("report.form.submitting") : t("report.form.submit")}
           </SketchButton>

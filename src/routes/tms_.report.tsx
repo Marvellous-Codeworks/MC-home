@@ -2,6 +2,7 @@ import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ReportForm } from "@/components/ReportForm";
+import { BackLink } from "@/components/design/BackLink";
 import { useI18n } from "@/lib/i18n";
 import { TMS_REPO } from "@/lib/links";
 import { ALERT_ERROR } from "@/lib/design/form";
@@ -23,8 +24,10 @@ function TmsReportPage() {
   return (
     <div className="min-h-screen overflow-x-clip text-foreground">
       <SiteNav />
-      <main className={`${SITE_CONTAINER} pt-12 md:pt-16 pb-16 md:pb-20`}>
-        <div className="max-w-2xl">
+      <main className={`${SITE_CONTAINER} pt-8 md:pt-10 pb-16 md:pb-20`}>
+        <BackLink href="/tms">{t("product.back.tms")}</BackLink>
+
+        <div className="mt-8 max-w-3xl">
           <h1 className="text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">
             {t("report.form.heading")}
           </h1>
@@ -33,14 +36,14 @@ function TmsReportPage() {
           </p>
         </div>
 
-        <div className="mt-10 max-w-2xl space-y-6">
+        <div className="mt-10 space-y-6">
           {error === "expired" && (
-            <p role="alert" className={ALERT_ERROR}>
+            <p role="alert" className={`${ALERT_ERROR} max-w-3xl`}>
               {t("report.confirm.error.body")}
             </p>
           )}
           {error === "github" && (
-            <p role="alert" className={ALERT_ERROR}>
+            <p role="alert" className={`${ALERT_ERROR} max-w-3xl`}>
               {t("report.confirm.error.github")}
             </p>
           )}
