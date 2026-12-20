@@ -1,3 +1,4 @@
+import { BrandInitials, BrandType } from "@/components/BrandType";
 import { NotificationBell } from "@/components/NotificationBell";
 import { LanguageToggle, ThemeToggle } from "@/components/Toggles";
 import { useI18n } from "@/lib/i18n";
@@ -21,10 +22,15 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-paper/80 backdrop-blur-md">
       <div className={`${SITE_CONTAINER} h-18 flex items-center justify-between gap-4`}>
-        <a href="/" className="flex items-center gap-3 min-w-0">
+        <a href="/" aria-label="Marvellous Codeworks" className="flex items-center gap-3 min-w-0">
           <img src={logo} alt="" className="h-6 w-auto" />
-          <span className="text-[15px] font-semibold tracking-[-0.01em] truncate">
-            Marvellous Codeworks
+          <span className="text-[15px] font-semibold tracking-[-0.01em]">
+            <span className="sm:hidden">
+              <BrandInitials />
+            </span>
+            <span className="max-sm:hidden">
+              <BrandType />
+            </span>
           </span>
         </a>
         <div className="flex items-center gap-5 sm:gap-8">

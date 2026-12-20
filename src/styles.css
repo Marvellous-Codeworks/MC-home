@@ -646,3 +646,15 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+/* Header brand prompt: the caret blinks in hard steps, like a terminal. */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-caret {
+    animation: brand-blink 1.05s steps(1, end) infinite;
+  }
+}
+@keyframes brand-blink {
+  50% {
+    opacity: 0;
+  }
+}
