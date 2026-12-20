@@ -171,6 +171,8 @@ const en: Dict = {
   "theme.dark": "Dark",
   "theme.system": "System",
   "lang.label": "Language",
+  "lang.en": "English",
+  "lang.it": "Italiano",
 
   "notif.label": "Notifications",
   "notif.empty": "No announcements yet.",
@@ -431,6 +433,8 @@ const it: Dict = {
   "theme.dark": "Scuro",
   "theme.system": "Sistema",
   "lang.label": "Lingua",
+  "lang.en": "English",
+  "lang.it": "Italiano",
 
   "notif.label": "Notifiche",
   "notif.empty": "Nessun annuncio per ora.",

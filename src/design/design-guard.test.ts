@@ -12,6 +12,7 @@ export const RESTYLED_FILES: string[] = [
   "src/components/design/Eyebrow.tsx",
   "src/components/design/SectionHeading.tsx",
   "src/components/SiteNav.tsx",
+  "src/components/Toggles.tsx",
   "src/components/SiteFooter.tsx",
   "src/routes/index.tsx",
   "src/components/home/HomeHero.tsx",
