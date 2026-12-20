@@ -45,6 +45,7 @@
   --color-eraser: var(--eraser);
   --color-eraser-sleeve: var(--eraser-sleeve);
   --color-tape: var(--tape);
+  --color-scribble: var(--scribble);
 
   --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -86,6 +87,8 @@
   --eraser-sleeve: oklch(0.98 0.005 100);
   /* Masking tape over the screenshot mats */
   --tape: oklch(0.18 0.006 265 / 0.1);
+  /* Paper-toned coloured pencil, shading behind text over busy backgrounds */
+  --scribble: oklch(0.995 0.008 85);
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .025 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -122,6 +125,7 @@
   --eraser: oklch(0.72 0.1 10);
   --eraser-sleeve: oklch(0.9 0.005 100);
   --tape: oklch(0.9 0.02 95 / 0.22);
+  --scribble: oklch(0.22 0.006 265);
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
