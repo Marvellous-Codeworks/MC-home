@@ -294,18 +294,16 @@ describe("sketch primitives markup", () => {
     expect(plain).not.toContain("opacity-50");
   });
 
-  test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {
+  test("RobotReveal: guides fade away, intro-only", () => {
     const html = renderToStaticMarkup(<RobotReveal src="/robot.webp" />);
-    expect(html).toContain("sketch-erased");
-    expect(html).toMatch(/<mask id="sketch-erase-/);
-    expect(html).toMatch(
-      /aria-hidden="true" class="pointer-events-none absolute -inset-12 overflow-hidden"/,
-    );
+    expect(html).toContain("sketch-intro-only");
+    expect(html).toContain("sketch-fade-out");
+    expect(html).not.toMatch(/eraser|<mask id="sketch-erase-/);
     const css = readFileSync(join(import.meta.dir, "..", "..", "styles.css"), "utf8");
-    // Outside the motion block the guides, eraser and crumbs start hidden (final state).
+    // Outside the motion block the guides start hidden (final state).
     const base = css.slice(0, css.indexOf("@media (prefers-reduced-motion: no-preference)"));
-    expect(base).toMatch(/\.sketch-erased \{\s*opacity: 0;/);
-    expect(base).toMatch(/\.sketch-eraser,\s*\.sketch-crumb \{\s*display: none;/);
+    expect(base).toMatch(/\.sketch-intro-only \{\s*opacity: 0;/);
+    expect(css).not.toMatch(/eraser|sketch-crumb/);
   });
 
   test("RobotReveal poses: all on the ring from the start, each sketched before its image", () => {

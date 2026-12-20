@@ -8,38 +8,33 @@ const SHAPES = [
   { el: "ellipse", props: { cx: 100, cy: 150, rx: 60, ry: 40 } },
 ] as const;
 
-/** Zig-zag the eraser scrubs along, bottom-right to top (guide coordinates). */
-export const ERASER_PATH =
-  "M192 196 L12 178 L190 150 L10 126 L192 104 L12 82 L190 58 L14 34 L188 10 L100 -4";
-
 /**
  * Dashed pencil guides (head circle, axes, body ellipse) behind the mascot, laid down
  * slowly and lightly before the robot itself. The dashes fade in while they are
  * revealed through a mask whose solid copies draw one after another.
- * With `erase`, a second mask rubs them out again along ERASER_PATH (see RobotReveal);
- * with reduced motion or without JavaScript they are then never shown at all.
+ * With `fadeOut`, they fade away again once their job is done (see RobotReveal); with
+ * reduced motion or without JavaScript they are then never shown at all.
  */
 export function ConstructionLines({
   delay = 0,
-  erase,
+  fadeOut,
   className = "",
 }: {
   delay?: number;
-  /** When to rub the guides out, and how long it takes (ms after coming into view). */
-  erase?: { at: number; ms: number };
+  /** When the guides fade away, and how long it takes (ms after coming into view). */
+  fadeOut?: { at: number; ms: number };
   className?: string;
 }) {
   const ref = useRef<SVGSVGElement>(null);
   useDrawOnView(ref);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const maskId = `sketch-guides-${uid}`;
-  const eraseId = `sketch-erase-${uid}`;
   return (
     <svg
       ref={ref}
       aria-hidden="true"
       viewBox="0 0 200 200"
-      className={`sketch-fade-in ${erase ? "sketch-erased" : ""} pointer-events-none absolute overflow-visible text-pencil ${className}`}
+      className={`sketch-fade-in ${fadeOut ? "sketch-intro-only" : ""} pointer-events-none absolute overflow-visible text-pencil ${className}`}
       style={sketchDelay(delay, { ["--sketch-dur" as string]: "900ms" })}
     >
       <defs>
@@ -59,27 +54,15 @@ export function ConstructionLines({
             ))}
           </g>
         </mask>
-        {erase && (
-          <mask id={eraseId} maskUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240">
-            <rect x="-20" y="-20" width="240" height="240" fill="white" />
-            <path
-              d={ERASER_PATH}
-              pathLength={1}
-              className="sketch-stroke"
-              fill="none"
-              stroke="black"
-              strokeWidth="50"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={sketchDelay(erase.at, {
-                ["--sketch-dur" as string]: `${erase.ms}ms`,
-                ["--sketch-ease" as string]: "linear",
-              })}
-            />
-          </mask>
-        )}
       </defs>
-      <g mask={erase ? `url(#${eraseId})` : undefined}>
+      <g
+        className={fadeOut ? "sketch-fade-out" : undefined}
+        style={
+          fadeOut
+            ? sketchDelay(fadeOut.at, { ["--sketch-dur" as string]: `${fadeOut.ms}ms` })
+            : undefined
+        }
+      >
         <g
           mask={`url(#${maskId})`}
           fill="none"
