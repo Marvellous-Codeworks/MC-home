@@ -1,9 +1,9 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { ConstructionLines } from "./ConstructionLines";
 import { ROBOT_SKETCH } from "./robot-sketch-paths";
+import { sketchDelay, useDrawOnView } from "./useDrawOnView";
 
 export type PoseSketch = typeof ROBOT_SKETCH;
-import { sketchDelay, useDrawOnView } from "./useDrawOnView";
 
 /** When each part of the robot starts drawing (ms after the hero enters view). */
 const GROUP_START = { head: 550, body: 850, arms: 1100, legs: 1350 } as const;
@@ -292,6 +292,9 @@ export function RobotReveal({
                   width={840}
                   height={840}
                   decoding="async"
+                  // Side poses wait until laid out, so a hidden ring (below lg) fetches
+                  // only the front image.
+                  loading={i === 0 ? undefined : "lazy"}
                   className="sketch-reveal relative h-full w-full"
                   style={sketchDelay(REVEAL_DELAY + offset)}
                 />

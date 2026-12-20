@@ -675,3 +675,8 @@
     transform: translateY(-6px);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .brand-caret {
+    display: none;
+  }
+}

@@ -78,7 +78,14 @@ export function MobileMenu({ primary, secondary }: MobileMenuProps) {
           href={link.href}
           {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
           aria-current={current ? "page" : undefined}
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setOpen(false);
+            // An in-page jump keeps this document: put focus back on the menu button
+            // rather than leaving it on a link that is about to be hidden.
+            if (!link.external && link.href.includes("#")) {
+              trigger.current?.focus({ preventScroll: true });
+            }
+          }}
           className="flex min-h-11 items-center rounded-md px-3 text-base font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           {link.label}

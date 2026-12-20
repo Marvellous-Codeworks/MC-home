@@ -80,6 +80,7 @@ export function CodeBackdrop({ className = "" }: { className?: string }) {
     if (!document.documentElement.classList.contains("sketch-js")) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let timer: ReturnType<typeof setTimeout>;
+    let untype: ReturnType<typeof setTimeout> | undefined;
     let n = 0;
     const tick = () => {
       n += 1;
@@ -101,7 +102,7 @@ export function CodeBackdrop({ className = "" }: { className?: string }) {
           line.style.setProperty("--chars", String(chars));
           line.style.setProperty("--type-ms", `${chars * CHAR_MS}ms`);
           line.classList.add("code-typing");
-          setTimeout(() => line.classList.remove("code-typing"), chars * CHAR_MS + 1600);
+          untype = setTimeout(() => line.classList.remove("code-typing"), chars * CHAR_MS + 1600);
         }
       }
       timer = setTimeout(
@@ -110,7 +111,10 @@ export function CodeBackdrop({ className = "" }: { className?: string }) {
       );
     };
     timer = setTimeout(tick, 2500);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(untype);
+    };
   }, []);
 
   return (

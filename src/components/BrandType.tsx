@@ -49,8 +49,8 @@ const Caret = () => (
  * "Marvellous Codeworks" as a terminal prompt: it shrinks to "MC" by backspacing
  * the letters after each initial, holds, then types them back in place, forever,
  * with a blinking caret. The full name is rendered on the server and first, so
- * markup matches; an invisible copy keeps its width so the nav never moves. Paused
- * while the tab is hidden; with reduced motion the full name just stays, no caret.
+ * markup matches; an invisible copy keeps its width so the nav never moves. Runs only
+ * from sm up, pauses while the tab is hidden; with reduced motion the full name just stays, no caret.
  * Decorative: the link around it carries the accessible name.
  */
 export function BrandType() {
@@ -58,21 +58,45 @@ export function BrandType() {
   const [animated, setAnimated] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const steps = loop();
-    let timer: ReturnType<typeof setTimeout>;
+    if (!window.matchMedia) return;
+    // Only where the full name shows (sm and up) and motion is welcome; both can
+    // change while the page is open, and a hidden tab pauses where it was.
+    const wide = window.matchMedia("(min-width: 40rem)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let steps = loop();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const stop = () => {
+      clearTimeout(timer);
+      timer = undefined;
+    };
     const next = () => {
-      if (document.visibilityState !== "visible") {
-        timer = setTimeout(next, 500);
-        return;
-      }
       const { value } = steps.next();
       setAnimated(true);
       setShown(value.shown);
       timer = setTimeout(next, value.wait);
     };
-    timer = setTimeout(next, 0);
-    return () => clearTimeout(timer);
+    const update = () => {
+      const allowed = wide.matches && !reduced.matches;
+      if (!allowed) {
+        stop();
+        steps = loop();
+        setAnimated(false);
+        setShown(FULL);
+      } else if (document.visibilityState !== "visible") stop();
+      else if (!timer) timer = setTimeout(next, 0);
+    };
+
+    update();
+    wide.addEventListener("change", update);
+    reduced.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      stop();
+      wide.removeEventListener("change", update);
+      reduced.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+    };
   }, []);
 
   return (

@@ -17,7 +17,6 @@ const NEXT_THEME: Record<ThemeChoice, ThemeChoice> = {
   system: "light",
 };
 
-/** Shared look of the nav icon buttons, so theme and language sit together as a pair. */
 /** One button showing the current theme; each click moves to the next: light, dark, system. */
 export function ThemeCycleButton({
   theme,

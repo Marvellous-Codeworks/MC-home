@@ -34,11 +34,13 @@ describe("ProductShowcase", () => {
 
   test("stats sit in a footer strip under the whole card, not in the text column", () => {
     const html = render({ statsLoading: true, githubLoading: true });
-    const article = html.indexOf("</article>");
     const footer = html.indexOf("<footer");
-    expect(footer).toBeGreaterThan(article);
+    const gallery = html.indexOf("data-gallery");
+    // The footer closes the card's article, after both columns.
+    expect(footer).toBeGreaterThan(gallery);
+    expect(html.indexOf("</footer></article>")).toBeGreaterThan(footer);
     expect(html.slice(footer)).toContain("animate-pulse");
-    expect(html.slice(0, article)).not.toContain("animate-pulse");
+    expect(html.slice(0, footer)).not.toContain("animate-pulse");
     // Separators are drawn by CSS, never as inline text a line could start with.
     expect(html).not.toContain(">·<");
   });

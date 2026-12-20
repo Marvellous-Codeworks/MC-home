@@ -1,15 +1,24 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { I18nProvider } from "../lib/i18n";
+import { ThemeProvider } from "../lib/theme";
+import { SiteNav } from "./SiteNav";
 import { BrandInitials, BrandType } from "./BrandType";
 import { MobileMenu } from "./MobileMenu";
 
 describe("header brand", () => {
   test("home link carries the full name as its accessible name", () => {
-    const src = readFileSync(join(import.meta.dir, "SiteNav.tsx"), "utf8");
-    expect(src).toMatch(/<a href="\/" aria-label="Marvellous Codeworks"/);
+    const html = renderToStaticMarkup(
+      <QueryClientProvider client={new QueryClient()}>
+        <ThemeProvider>
+          <I18nProvider>
+            <SiteNav />
+          </I18nProvider>
+        </ThemeProvider>
+      </QueryClientProvider>,
+    );
+    expect(html).toMatch(/<a href="\/" aria-label="Marvellous Codeworks"/);
   });
 
   test("server renders the full name, hidden from assistive tech", () => {
