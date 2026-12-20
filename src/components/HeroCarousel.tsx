@@ -4,7 +4,8 @@ import { useEmblaState } from "@/hooks/use-embla-state";
 import { useI18n } from "@/lib/i18n";
 import { CTA_PRIMARY, CTA_SECONDARY } from "@/lib/design/cta";
 import { Eyebrow } from "@/components/design/Eyebrow";
-import heroChrome from "@/assets/hero-chrome-opt.webp";
+import tgdPopupLight from "@/assets/tgd-popup-light.png";
+import tgdPopupDark from "@/assets/tgd-popup-dark.png";
 import logdropDashboard from "@/assets/logdrop-admin-dashboard.webp";
 
 const LOGDROP_DOCS_URL = "https://kb.marvellouscode.works/docs/logdrop/overview";
@@ -29,22 +30,30 @@ const FADE_ALL_EDGES = {
   WebkitMaskComposite: "source-in",
 } as const;
 
-/** Screenshot on the right of a slide, faded into the page. */
-function HeroImage({ src }: { src: string }) {
+/** The extension popup as a small floating card, one image per theme, gently faded out at the bottom. */
+function HeroPopup() {
+  const card = "w-[320px] h-auto rounded-lg border border-border shadow-xl shadow-foreground/5";
   return (
     <div
       aria-hidden
-      className="hidden lg:block absolute -top-20 -bottom-10 right-0 w-[62%] pointer-events-none z-0"
+      className="hidden lg:flex absolute inset-y-0 right-0 w-[62%] items-center justify-end pr-12 pointer-events-none z-0 opacity-75"
     >
-      <div className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-background via-background/60 to-transparent z-10" />
-      <div className="absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background to-transparent z-10" />
-      <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent z-10" />
-      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background to-transparent z-10" />
-      <img
-        src={src}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover object-left-top opacity-60"
-      />
+      <div style={{ maskImage: "linear-gradient(to bottom, black 55%, transparent)" }}>
+        <img
+          src={tgdPopupLight}
+          alt=""
+          width={342}
+          height={394}
+          className={`${card} dark:hidden`}
+        />
+        <img
+          src={tgdPopupDark}
+          alt=""
+          width={342}
+          height={394}
+          className={`${card} hidden dark:block`}
+        />
+      </div>
     </div>
   );
 }
@@ -116,7 +125,7 @@ export function HeroCarousel() {
       subtitle: t("hero.ext.subtitle"),
       primary: { label: t("tms.name"), href: "/tms" },
       secondary: { label: t("tgd.name"), href: "/tgd" },
-      visual: <HeroImage src={heroChrome} />,
+      visual: <HeroPopup />,
     },
     {
       id: "logdrop",
@@ -200,7 +209,7 @@ export function HeroCarousel() {
       </div>
 
       {/* Always visible, so the three products read at a glance */}
-      <div className="px-6 pb-16">
+      <div className="px-6 pb-20 md:pb-24">
         <div className="max-w-6xl mx-auto grid sm:grid-cols-3 rounded-lg border border-border bg-background overflow-hidden">
           {slides.map((slide, i) => {
             const active = i === selected;
