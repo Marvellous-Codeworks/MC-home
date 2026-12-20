@@ -61,7 +61,7 @@ export function LanguageToggle() {
       >
         <Languages aria-hidden />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-36">
+      <DropdownMenuContent align="end" className="paper-panel min-w-36 bg-paper">
         <DropdownMenuRadioGroup
           value={locale}
           onValueChange={(value) => setLocale(value as Locale)}
@@ -71,7 +71,7 @@ export function LanguageToggle() {
               key={code}
               value={code}
               lang={code}
-              className="flex cursor-default select-none items-center justify-between gap-6 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground"
+              className="flex cursor-default select-none items-center justify-between gap-6 rounded-sm px-2 py-1.5 text-sm text-muted-foreground outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[state=checked]:font-medium data-[state=checked]:text-foreground"
             >
               {t(`lang.${code}`)}
               <DropdownMenuPrimitive.ItemIndicator>

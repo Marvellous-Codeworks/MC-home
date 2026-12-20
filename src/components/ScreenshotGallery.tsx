@@ -27,7 +27,7 @@ export function ScreenshotGallery({ slides }: ScreenshotGalleryProps) {
           type="button"
           onClick={() => setLightboxIndex(0)}
           aria-label={`Open ${featured.alt}`}
-          className="col-span-2 row-span-2 overflow-hidden border border-border group/img cursor-zoom-in"
+          className="col-span-2 row-span-2 overflow-hidden border border-border group/img cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-card"
         >
           <img
             src={featured.src}
@@ -43,7 +43,7 @@ export function ScreenshotGallery({ slides }: ScreenshotGalleryProps) {
             key={i}
             onClick={() => setLightboxIndex(i + 1)}
             aria-label={`Open ${slide.alt}`}
-            className="overflow-hidden border border-border group/img cursor-zoom-in"
+            className="overflow-hidden border border-border group/img cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
             <img
               src={slide.src}
@@ -59,7 +59,7 @@ export function ScreenshotGallery({ slides }: ScreenshotGalleryProps) {
             type="button"
             onClick={() => setLightboxIndex(5)}
             aria-label={`Open ${rest[4].alt}`}
-            className="overflow-hidden border border-border relative group/img cursor-zoom-in"
+            className="overflow-hidden border border-border relative group/img cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
             <img
               src={rest[4].src}

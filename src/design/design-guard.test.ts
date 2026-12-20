@@ -53,6 +53,8 @@ export const RESTYLED_FILES: string[] = [
   "src/routes/tms_.report_.status.$issueNumber.tsx",
   "src/lib/design/form.ts",
   "src/lib/design/layout.ts",
+  "src/components/NotificationBell.tsx",
+  "src/components/Lightbox.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";

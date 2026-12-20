@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { NAV_ICON_BUTTON } from "@/lib/design/layout";
+import { cn } from "@/lib/utils";
 
 interface LightboxSlide {
   src: string;
@@ -13,15 +15,41 @@ interface LightboxProps {
   onIndexChange: (index: number) => void;
 }
 
+/** The nav icon button, a touch larger over the dark overlay. */
+const CONTROL = cn(NAV_ICON_BUTTON, "h-11 w-11 [&_svg]:size-5 shadow-sm");
+
 export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
+  // On open: focus Close; on close: give focus back to whatever opened the lightbox.
   useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
+    return () => opener?.focus?.();
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") onIndexChange((index - 1 + slides.length) % slides.length);
       if (e.key === "ArrowRight") onIndexChange((index + 1) % slides.length);
+      if (e.key === "Tab") {
+        // Keep Tab inside the dialog (aria-modal).
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>("button");
+        if (!focusable || focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        const inside = dialogRef.current?.contains(active) ?? false;
+        if (e.shiftKey && (active === first || !inside)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !inside)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     const prevOverflow = document.body.style.overflow;
@@ -36,10 +64,11 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={slide.alt}
-      className="fixed inset-0 z-50 bg-background/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 pb-16 sm:p-16"
       onClick={onClose}
     >
       <button
@@ -47,9 +76,9 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 h-10 w-10 flex items-center justify-center border border-border bg-background text-foreground hover:bg-accent transition-colors"
+        className={cn(CONTROL, "absolute top-4 right-4 sm:top-6 sm:right-6")}
       >
-        <X className="w-5 h-5" aria-hidden />
+        <X aria-hidden />
       </button>
 
       {slides.length > 1 && (
@@ -61,9 +90,9 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
               onIndexChange((index - 1 + slides.length) % slides.length);
             }}
             aria-label="Previous screenshot"
-            className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center border border-border bg-background text-foreground hover:bg-accent transition-colors"
+            className={cn(CONTROL, "absolute left-2 sm:left-6 top-1/2 -translate-y-1/2")}
           >
-            <ChevronLeft className="w-5 h-5" aria-hidden />
+            <ChevronLeft aria-hidden />
           </button>
           <button
             type="button"
@@ -72,9 +101,9 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
               onIndexChange((index + 1) % slides.length);
             }}
             aria-label="Next screenshot"
-            className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center border border-border bg-background text-foreground hover:bg-accent transition-colors"
+            className={cn(CONTROL, "absolute right-2 sm:right-6 top-1/2 -translate-y-1/2")}
           >
-            <ChevronRight className="w-5 h-5" aria-hidden />
+            <ChevronRight aria-hidden />
           </button>
         </>
       )}
@@ -83,13 +112,26 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
         src={slide.src}
         alt={slide.alt}
         onClick={(e) => e.stopPropagation()}
-        className="max-w-full max-h-full object-contain border border-border"
+        className="max-w-full max-h-full object-contain rounded-md shadow-2xl"
       />
 
       {slides.length > 1 && (
-        <span className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground bg-background/80 border border-border px-2 py-1">
-          {index + 1} / {slides.length}
-        </span>
+        <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 rounded-md border border-border bg-card px-3 py-1.5 shadow-sm">
+          <span aria-hidden="true" className="flex items-center gap-1">
+            {slides.map((_, i) => (
+              <span
+                key={i}
+                className={cn(
+                  "h-1 rounded-full transition-all",
+                  i === index ? "w-3 bg-brand" : "w-1 bg-foreground/25",
+                )}
+              />
+            ))}
+          </span>
+          <span className="text-xs font-medium tabular-nums text-muted-foreground">
+            {index + 1} / {slides.length}
+          </span>
+        </div>
       )}
     </div>
   );

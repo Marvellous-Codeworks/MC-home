@@ -659,6 +659,12 @@
   }
 }
 
+/* Header popovers (notifications, language): a sheet of the page paper with its grain. */
+.paper-panel {
+  background-image: var(--grain);
+  box-shadow: 0 18px 32px -20px color-mix(in oklab, var(--color-foreground) 40%, transparent);
+}
+
 /* Mobile nav panel: the page paper and grain, with a soft drop under the header. */
 .mobile-menu {
   background-image: var(--grain);

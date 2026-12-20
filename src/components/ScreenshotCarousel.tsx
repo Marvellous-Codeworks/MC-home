@@ -73,9 +73,7 @@ export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
               aria-hidden="true"
               className={
                 "h-1 rounded-full transition-all " +
-                (i === current
-                  ? "w-3 bg-foreground/70"
-                  : "w-1 bg-foreground/25 hover:bg-foreground/50")
+                (i === current ? "w-3 bg-brand" : "w-1 bg-foreground/25 hover:bg-foreground/50")
               }
             />
           </button>
