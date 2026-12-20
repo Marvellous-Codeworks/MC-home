@@ -3,7 +3,7 @@ import type { ExtensionStats } from "@/lib/extension-stats.functions";
 import type { GithubStats } from "@/lib/github-stats.functions";
 import { useI18n } from "@/lib/i18n";
 import { CTA_PRIMARY, CTA_SECONDARY, LINK_BRAND } from "@/lib/design/cta";
-import { formatCompact, formatThousands } from "@/lib/home-proof";
+import { formatCompact, formatThousands, formatUsersTotal } from "@/lib/home-proof";
 
 export interface ProductFeature {
   title: string;
@@ -45,11 +45,7 @@ function useTimeAgo() {
 }
 
 function formatUsers(label: string | null, n: number | null): string {
-  if (label) return `${label}+`;
-  if (!n) return "—";
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M+`;
-  if (n >= 1_000) return `${Math.round(n / 1_000)}K+`;
-  return `${n}`;
+  return label ? `${label}+` : formatUsersTotal(n);
 }
 
 interface MetaItem {
@@ -96,20 +92,18 @@ function StatsLine({
       ),
       tip: t("card.users.sub"),
     });
-    if (stats?.rating != null) {
-      items.push({
-        key: "rating",
-        node: (
-          <>
-            {v(`${stats.rating.toFixed(1)}★`)}
-            {stats.ratingCount != null
-              ? ` ${t("card.rating.sub", { n: formatThousands(stats.ratingCount) })}`
-              : null}
-          </>
-        ),
-        tip: t("card.rating"),
-      });
-    }
+    items.push({
+      key: "rating",
+      node: (
+        <>
+          {v(stats?.rating != null ? `${stats.rating.toFixed(1)}★` : "—")}
+          {stats?.ratingCount != null
+            ? ` ${t("card.rating.sub", { n: formatThousands(stats.ratingCount) })}`
+            : null}
+        </>
+      ),
+      tip: t("card.rating"),
+    });
   }
 
   if (githubLoading && !github) {
@@ -147,10 +141,16 @@ function StatsLine({
         ),
         tip: t("card.issues.tip"),
       });
+    const releaseAge = timeAgo(github.latestReleaseAt);
     if (github.latestRelease)
       items.push({
         key: "release",
-        node: v(github.latestRelease),
+        node: (
+          <>
+            {v(github.latestRelease)}
+            {releaseAge ? ` (${releaseAge})` : null}
+          </>
+        ),
         tip: t("card.release.tip"),
       });
     const pushed = timeAgo(github.pushedAt);

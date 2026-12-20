@@ -22,7 +22,8 @@ const render = (p: Partial<ProductShowcaseProps> = {}) =>
 describe("ProductShowcase", () => {
   test("reverse puts the gallery first from lg up", () => {
     const html = render({ reverse: true });
-    expect(html).toMatch(/data-gallery="true" class="[^"]*lg:order-first/);
+    const gallery = html.match(/<div\b[^>]*\bdata-gallery="true"[^>]*>/)?.[0] ?? "";
+    expect(gallery.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/)).toContain("lg:order-first");
   });
 
   test("default keeps the gallery after the text", () => {

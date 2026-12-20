@@ -6,7 +6,7 @@ import { HeroPopup } from "./HeroPopup";
 
 export interface HeroProofState {
   proof: Proof;
-  usersLoading: boolean;
+  extensionsLoading: boolean;
   starsLoading: boolean;
 }
 
@@ -26,7 +26,7 @@ function ProofItem({ value, label, loading }: { value: string; label: string; lo
 }
 
 /** Static home hero: the extensions pitch, the real popup, and the totals that back it. */
-export function HomeHero({ proof, usersLoading, starsLoading }: HeroProofState) {
+export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofState) {
   const { t } = useI18n();
   return (
     <header id="hero" className="px-6 pt-20 md:pt-24 pb-20 md:pb-24">
@@ -60,7 +60,7 @@ export function HomeHero({ proof, usersLoading, starsLoading }: HeroProofState) 
           <ProofItem
             value={formatUsersTotal(proof.users)}
             label={t("home.proof.users")}
-            loading={usersLoading}
+            loading={extensionsLoading}
           />
           <ProofItem
             value={formatCompact(proof.stars)}
@@ -70,7 +70,7 @@ export function HomeHero({ proof, usersLoading, starsLoading }: HeroProofState) 
           <ProofItem
             value={formatThousands(proof.ratings)}
             label={t("home.proof.ratings")}
-            loading={usersLoading}
+            loading={extensionsLoading}
           />
         </div>
       </div>

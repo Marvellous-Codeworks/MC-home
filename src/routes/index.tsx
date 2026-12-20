@@ -142,8 +142,8 @@ function Index() {
 
       <HomeHero
         proof={proof}
-        usersLoading={(tmsStats.isLoading || tgdStats.isLoading) && proof.users == null}
-        starsLoading={(tmsGithub.isLoading || tgdGithub.isLoading) && proof.stars == null}
+        extensionsLoading={tmsStats.isLoading || tgdStats.isLoading}
+        starsLoading={tmsGithub.isLoading || tgdGithub.isLoading}
       />
 
       <main>
