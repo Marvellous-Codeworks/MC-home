@@ -268,11 +268,9 @@
   opacity: 0;
 }
 
-/* Mascot poses on the ring (RobotReveal): placed from script, transforms only. */
+/* Mascot poses (RobotReveal): placed with a static transform round this origin. */
 .sketch-pose {
   transform-origin: 50% 60%;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
 }
 
 /* Intro-only pieces: guides that fade away once the mascot is drawn. */

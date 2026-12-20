@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useRef } from "react";
 import { ConstructionLines } from "./ConstructionLines";
 import { ROBOT_SKETCH } from "./robot-sketch-paths";
 import { sketchDelay, useDrawOnView } from "./useDrawOnView";
@@ -17,41 +17,21 @@ const REVEAL_DELAY = 1900;
 const GUIDES_OUT_START = 2600;
 const GUIDES_OUT_MS = 500;
 
-/** Side poses sketch and wipe in a little after the front one (ms per ring slot). */
+/** Side poses sketch and wipe in a little after the front one (ms per pose). */
 const POSE_STAGGER = 150;
-
-/** As soon as the guides are gone, the ring starts turning. */
-const CAROUSEL_START = GUIDES_OUT_START + GUIDES_OUT_MS;
-
-/**
- * Ring motion: one full turn every RING_TURN_MS at constant speed, never resting on a
- * pose (about 3.5 s per pose passing the front). It eases up to that speed over
- * RING_RAMP_MS so the hand-off from the intro is soft.
- */
-const RING_TURN_MS = 10500;
-const RING_RAMP_MS = 600;
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/** Ring angle after `t` ms of running time: a quadratic ramp, then linear. */
-function ringAngle(t: number) {
-  const speed = 360 / RING_TURN_MS;
-  const travelled = t < RING_RAMP_MS ? (t * t) / (2 * RING_RAMP_MS) : t - RING_RAMP_MS / 2;
-  // Right to left: the pose on the right comes to the front.
-  return -(speed * travelled) % 360;
-}
-
 /**
- * Where a pose sits on the ring at angle `deg` (0 = front, ±120 = sides, 180 = back):
+ * Where a pose stands at angle `deg` round the mascot (0 = front, ±120 = sides):
  * a horizontal ellipse seen slightly from above, smaller and dimmer toward the back.
+ * Positions snap to half pixels so the still images stay crisp.
  */
-function ringPlacement(deg: number, width = 440, rest = false) {
+function posePlacement(deg: number, width = 440) {
   const rad = (deg * Math.PI) / 180;
   const front = (1 + Math.cos(rad)) / 2;
   const scale = lerp(0.34, 1, front);
-  // The static first frame snaps to half pixels; while turning, positions stay exact
-  // so the motion glides instead of stepping.
-  const snap = (n: number) => (rest ? Math.round(n * 2) / 2 : n);
+  const snap = (n: number) => Math.round(n * 2) / 2;
   const x = snap(0.4 * width * Math.sin(rad));
   const y = snap(0.12 * width * (1 - front));
   return {
@@ -59,97 +39,6 @@ function ringPlacement(deg: number, width = 440, rest = false) {
     opacity: lerp(0.3, 1, front).toFixed(3),
     zIndex: String(Math.round(front * 10)),
   };
-}
-
-/**
- * Turns the pose ring once the intro is over: only with JavaScript (html.sketch-js),
- * without reduced motion, and paused while off screen or in a hidden tab.
- * One angle drives every pose, written straight to their styles each frame.
- */
-function usePoseRing(
-  box: RefObject<HTMLDivElement | null>,
-  items: RefObject<(HTMLDivElement | null)[]>,
-  count: number,
-) {
-  const kick = useRef<() => void>(() => {});
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el || count < 2 || typeof window === "undefined") return;
-    if (!document.documentElement.classList.contains("sketch-js")) return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-
-    const step = 360 / count;
-    let started = false;
-    let visible = true;
-    let t = 0;
-    let raf = 0;
-    let last = 0;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-
-    const running = () => started && visible && document.visibilityState === "visible";
-
-    const apply = () => {
-      const width = el.offsetWidth || 440;
-      const angle = ringAngle(t);
-      items.current.forEach((item, i) => {
-        if (!item) return;
-        const p = ringPlacement(angle + i * step, width);
-        item.style.transform = p.transform;
-        item.style.opacity = p.opacity;
-        item.style.zIndex = p.zIndex;
-      });
-    };
-
-    const frame = (now: number) => {
-      if (!running()) {
-        raf = 0;
-        return;
-      }
-      // Running time only: a pause resumes from the same angle, and a long frame
-      // (tab switch, hiccup) is capped so the ring never jumps.
-      t += Math.min(now - last, 100);
-      last = now;
-      apply();
-      raf = requestAnimationFrame(frame);
-    };
-
-    kick.current = () => {
-      if (raf || !running()) return;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible && !timer && !started) {
-          const imgs = [...el.querySelectorAll("img")];
-          const ready = Promise.all(imgs.map((img) => img.decode().catch(() => {})));
-          timer = setTimeout(
-            () =>
-              void ready.then(() => {
-                started = true;
-                kick.current();
-              }),
-            CAROUSEL_START,
-          );
-        }
-        kick.current();
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(el);
-    const onVisibility = () => kick.current();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-      clearTimeout(timer);
-      cancelAnimationFrame(raf);
-      kick.current = () => {};
-    };
-  }, [box, items, count]);
 }
 
 /** Pencil line art of one pose, drawn part by part from `offset` ms, then faded out. */
@@ -189,13 +78,12 @@ function PoseLines({ sketch, offset }: { sketch: PoseSketch; offset: number }) {
 /**
  * The mascot as it is being sketched: guides, then pencil line art traced from the
  * images themselves (see scripts/trace-robot.py), then the real images wipe in over
- * it while the pencil fades out, and the guides fade away. All the poses
- * stand on their ring from the start (front large, sides smaller and dimmer) and are
- * sketched together, the sides a beat after the front, so nothing appears later; once
- * the guides are gone, the ring turns right to left at a steady pace, never stopping on a pose.
- * With reduced motion (or no JavaScript) the images show at once, at rest on the
- * ring, and neither the sketch nor the guides are ever visible. Keeps the
- * box size of the plain image (no layout shift).
+ * it while the pencil fades out, and the guides fade away. All the poses stand in
+ * their final places from the start (front large and centred, the sides smaller and
+ * dimmer beside it) and are sketched together, the sides a beat after the front, so
+ * nothing appears later or moves afterwards. With reduced motion (or no JavaScript)
+ * the images show at once in the same arrangement, and neither the sketch nor the
+ * guides are ever visible. Keeps the box size of the plain image (no layout shift).
  */
 export function RobotReveal({
   src,
@@ -206,15 +94,13 @@ export function RobotReveal({
   src: string;
   /** Line art of the main pose (defaults to the cheering mascot). */
   sketch?: PoseSketch;
-  /** Further poses on the ring, each with its line art and a scale that evens out its framing. */
+  /** Further poses beside the front one, each with its line art and a scale that evens out its framing. */
   poses?: { src: string; scale: number; sketch?: PoseSketch }[];
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useDrawOnView(ref, true);
   const all = [{ src, scale: 1, sketch: sketch ?? ROBOT_SKETCH }, ...poses];
-  const items = useRef<(HTMLDivElement | null)[]>([]);
-  usePoseRing(ref, items, all.length);
   return (
     <div ref={ref} className={`relative ${className}`}>
       <ConstructionLines
@@ -227,11 +113,8 @@ export function RobotReveal({
           return (
             <div
               key={pose.src}
-              ref={(node) => {
-                items.current[i] = node;
-              }}
               className={`sketch-pose ${i === 0 ? "relative" : "absolute inset-0"} h-full w-full`}
-              style={ringPlacement((i * 360) / all.length, 440, true)}
+              style={posePlacement((i * 360) / all.length)}
             >
               <div
                 className="relative h-full w-full"
@@ -249,7 +132,7 @@ export function RobotReveal({
                   width={840}
                   height={840}
                   decoding="async"
-                  // Side poses wait until laid out, so a hidden ring (below lg) fetches
+                  // Side poses wait until laid out, so a hidden mascot (below lg) fetches
                   // only the front image.
                   loading={i === 0 ? undefined : "lazy"}
                   className="sketch-reveal relative h-full w-full"

@@ -337,7 +337,7 @@ describe("sketch primitives markup", () => {
     expect(css).not.toMatch(/eraser|sketch-crumb/);
   });
 
-  test("RobotReveal poses: all on the ring from the start, each sketched before its image", () => {
+  test("RobotReveal poses: in their final places from the start, each sketched before its image", () => {
     const lines = [{ group: "head" as const, d: ["M0 0 L10 10"] }];
     const html = renderToStaticMarkup(
       <RobotReveal
@@ -355,7 +355,7 @@ describe("sketch primitives markup", () => {
     ];
     expect(poses.map((m) => m[3])).toEqual(["/a.webp", "/b.webp", "/c.webp"]);
     expect(poses[0][1]).toContain("opacity:1");
-    // Sides already at their ring opacity: nothing pops in later.
+    // Sides already at their final opacity: nothing pops in later.
     for (const p of poses.slice(1))
       expect(Number(p[1].match(/opacity:([\d.]+)/)?.[1])).toBeGreaterThan(0.3);
     for (const p of poses) expect(p[2]).toContain("sketch-fade");
@@ -363,6 +363,18 @@ describe("sketch primitives markup", () => {
     const delays = poses.map((p) => Number(p[4].match(/--sketch-delay:(\d+)ms/)?.[1]));
     expect(delays[1]).toBeGreaterThan(delays[0]);
     expect(delays[2]).toBeGreaterThan(delays[1]);
+    // Static trio: front centred, the two sides mirrored either side of it.
+    const x = poses.map((p) => Number(p[1].match(/translate3d\((-?[\d.]+)px/)?.[1]));
+    expect(x[0]).toBe(0);
+    expect(x[1]).toBe(-x[2]);
+    expect(x[1]).not.toBe(0);
+  });
+
+  test("RobotReveal: no motion after the intro (no ring loop)", () => {
+    const src = readFileSync(join(import.meta.dir, "RobotSketch.tsx"), "utf8");
+    expect(src).not.toMatch(/requestAnimationFrame|usePoseRing|setInterval/);
+    const css = readFileSync(join(import.meta.dir, "..", "..", "styles.css"), "utf8");
+    expect(css).not.toMatch(/\.sketch-pose \{[^}]*will-change/);
   });
 });
 

@@ -12,7 +12,7 @@ import mascot from "@/assets/suspendy-guy-success.webp";
 import mascotWaving from "@/assets/suspendy-guy.webp";
 import mascotZen from "@/assets/suspendy-guy-lotus.webp";
 
-/** The other poses on the ring, scaled to match the cheering one, with their line art. */
+/** The other poses beside the front one, scaled to match the cheering one, with their line art. */
 const MASCOT_POSES = [
   { src: mascotWaving, scale: 0.8, sketch: ROBOT_SKETCH_WAVING },
   { src: mascotZen, scale: 0.84, sketch: ROBOT_SKETCH_LOTUS },
