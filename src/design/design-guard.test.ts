@@ -79,6 +79,11 @@ describe("design guard", () => {
     expect(css).toContain("--radius: 0.625rem");
     expect(css).toContain('--font-sans: "Geist"');
     expect(css).toContain('--font-mono: "Geist Mono"');
+    expect(css).toContain('--font-hand: "Caveat"');
+    for (const token of ["paper", "pencil", "pen", "highlighter", "sticky", "sticky-ink"]) {
+      expect(css.match(new RegExp(`--${token}:`, "g"))?.length).toBe(2);
+      expect(css).toContain(`--color-${token}: var(--${token})`);
+    }
     expect(css).not.toContain("Inter");
     expect(css).not.toContain("JetBrains");
   });
@@ -87,6 +92,7 @@ describe("design guard", () => {
     const root = readFileSync(join(ROOT, "src/routes/__root.tsx"), "utf8");
     expect(root).toContain("family=Geist:wght@400;500;600");
     expect(root).toContain("family=Geist+Mono:wght@500");
+    expect(root).toContain("family=Caveat:wght@500;700");
     expect(root).not.toContain("family=Inter");
     expect(root).not.toContain("JetBrains");
   });
