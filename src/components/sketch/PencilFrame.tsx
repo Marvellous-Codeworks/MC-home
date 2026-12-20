@@ -31,11 +31,14 @@ function frameTimings(seed: string, delay: number) {
 export function PencilFrame({
   children,
   inline = false,
+  tone = "pencil",
   delay = 0,
   className = "",
 }: {
   children: ReactNode;
   inline?: boolean;
+  /** pencil: grey frame just outside the box; ink: dark frame on the box edge (filled buttons). */
+  tone?: "pencil" | "ink";
   delay?: number;
   className?: string;
 }) {
@@ -47,7 +50,11 @@ export function PencilFrame({
     <div ref={ref} className={`relative ${inline ? "inline-flex" : ""} ${className}`}>
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute -left-px -top-px h-[calc(100%+2px)] w-[calc(100%+2px)] overflow-visible text-pencil"
+        className={`pointer-events-none absolute overflow-visible ${
+          tone === "ink"
+            ? "inset-0 h-full w-full text-foreground"
+            : "-left-px -top-px h-[calc(100%+2px)] w-[calc(100%+2px)] text-pencil"
+        }`}
       >
         <g
           fill="none"

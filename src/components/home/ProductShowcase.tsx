@@ -229,7 +229,7 @@ export function ProductShowcase({
           </ul>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-4">
-            <SketchButton href={storeUrl} variant="primary" external>
+            <SketchButton href={storeUrl} variant="primary" external delay={250}>
               {t("card.cta.store")}
             </SketchButton>
             <SketchButton href={repoHref} external delay={400}>

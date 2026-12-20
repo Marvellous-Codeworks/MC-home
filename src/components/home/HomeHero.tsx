@@ -65,7 +65,7 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
               {t("hero.ext.subtitle")}
             </p>
             <div className="relative mt-8 flex flex-wrap items-center gap-3 md:pb-9">
-              <SketchButton href="/tms" variant="primary">
+              <SketchButton href="/tms" variant="primary" delay={450}>
                 {t("tms.name")}
               </SketchButton>
               <SketchButton href="/tgd" delay={600}>

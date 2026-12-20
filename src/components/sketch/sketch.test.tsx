@@ -167,18 +167,21 @@ describe("sketch primitives markup", () => {
     expect(shell).toContain("classList.add('sketch-js')");
   });
 
-  test("SketchButton: primary edge is a decorative svg, the label stays a crisp link", () => {
-    const html = renderToStaticMarkup(
+  test("SketchButton: primary and secondary share the same drawn frame", () => {
+    const primary = renderToStaticMarkup(
       <SketchButton href="/tms" variant="primary">
         Go
       </SketchButton>,
     );
-    expect(html).toMatch(/^<a href="\/tms"[^>]*focus-visible:outline/);
-    expect(html).toMatch(/<svg aria-hidden="true"/);
-    expect(html).toMatch(/<\/svg>Go<\/a>$/);
     const secondary = renderToStaticMarkup(<SketchButton href="/tgd">Go</SketchButton>);
-    expect(secondary).toContain("sketch-rough");
-    expect(secondary).toMatch(/<a href="\/tgd"[^>]*>Go<\/a>/);
+    for (const html of [primary, secondary]) {
+      expect(html).toContain("sketch-rough");
+      expect(html.match(/<line /g)).toHaveLength(4);
+      expect(html).toMatch(/<a href="[^"]*" class="[^"]*focus-visible:outline[^"]*">Go<\/a>/);
+    }
+    expect(primary).toContain("text-foreground");
+    expect(primary).toContain("bg-foreground");
+    expect(secondary).toContain("text-pencil");
   });
 
   test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {

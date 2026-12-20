@@ -8,8 +8,11 @@ export const CTA_SKETCH = `${BASE} bg-transparent hover:bg-muted`;
 /** Keyboard focus for the sketched CTAs, whose visible edge is drawn in svg. */
 const SKETCH_FOCUS =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
-/** Primary drawn in ink: the fill is a wobbly svg shape behind the label (SketchButton). */
-export const CTA_SKETCH_PRIMARY = `${BASE} relative isolate bg-transparent text-background ${SKETCH_FOCUS}`;
+/**
+ * Primary inside an ink PencilFrame (SketchButton): solid ink fill inset 1px with a
+ * transparent border, so it sits just inside the drawn stroke.
+ */
+export const CTA_SKETCH_PRIMARY = `h-11 px-5 rounded-[2px] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors border border-transparent bg-clip-padding bg-foreground text-background hover:bg-foreground/85 ${SKETCH_FOCUS}`;
 /** CTA_SKETCH plus the focus ring, for use inside SketchButton. */
 export const CTA_SKETCH_FRAMED = `${CTA_SKETCH} ${SKETCH_FOCUS}`;
 /** Smaller sketched secondary, for cards. */
