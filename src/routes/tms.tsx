@@ -72,6 +72,7 @@ function TmsPage() {
       ]}
       blogName="TMS"
       blogPosts={blogPosts.data}
+      report={{ href: "/tms/report", label: t("tms.legal.report") }}
       legal={[
         { href: "/tms/report", label: t("tms.legal.report") },
         { href: "/tms/privacy", label: t("tms.legal.privacy") },

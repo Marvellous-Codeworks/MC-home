@@ -36,8 +36,10 @@ export interface ExtensionPageProps extends Omit<StatsLineProps, "store"> {
   /** Short product name used in the blog heading. */
   blogName: string;
   blogPosts?: BlogPost[];
-  /** Report / privacy / terms pages, linked once at the end of the page. */
+  /** Report / privacy / terms pages, linked at the end of the page. */
   legal?: ExtensionLink[];
+  /** Issue report page, also offered as a secondary button in the hero. */
+  report?: ExtensionLink;
 }
 
 /** Report / privacy / terms as quiet text links, so they do not compete with the store CTA. */
@@ -74,6 +76,7 @@ export function ExtensionPage({
   blogName,
   blogPosts = [],
   legal,
+  report,
   stats,
   statsLoading,
   github,
@@ -125,6 +128,11 @@ export function ExtensionPage({
                   <SketchButton href={repoUrl} external delay={edgeUrl ? 750 : 600}>
                     {t("card.cta.source")}
                   </SketchButton>
+                  {report && (
+                    <SketchButton href={report.href} delay={edgeUrl ? 900 : 750}>
+                      {report.label}
+                    </SketchButton>
+                  )}
                 </div>
               </div>
 
