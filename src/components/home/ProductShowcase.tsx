@@ -4,6 +4,8 @@ import type { GithubStats } from "@/lib/github-stats.functions";
 import { useI18n } from "@/lib/i18n";
 import { CTA_PRIMARY, CTA_SECONDARY, LINK_BRAND } from "@/lib/design/cta";
 import { formatCompact, formatThousands, formatUsersTotal } from "@/lib/home-proof";
+import { Highlight } from "@/components/sketch/Highlight";
+import { PencilFrame } from "@/components/sketch/PencilFrame";
 
 export interface ProductFeature {
   title: string;
@@ -214,9 +216,11 @@ export function ProductShowcase({
         <p className="mt-3 text-muted-foreground leading-relaxed max-w-prose">{description}</p>
 
         <ul className="mt-6">
-          {features.map((f) => (
+          {features.map((f, i) => (
             <li key={f.title} className="border-t border-border py-3 text-sm leading-relaxed">
-              <strong className="font-medium text-foreground">{f.title}</strong>{" "}
+              <strong className="font-medium text-foreground">
+                {i === 0 ? <Highlight delay={300}>{f.title}</Highlight> : f.title}
+              </strong>{" "}
               <span className="text-muted-foreground">{f.body}</span>
             </li>
           ))}
@@ -226,9 +230,16 @@ export function ProductShowcase({
           <a href={storeUrl} target="_blank" rel="noreferrer" className={CTA_PRIMARY}>
             {t("card.cta.store")}
           </a>
-          <a href={repoHref} target="_blank" rel="noreferrer" className={CTA_SECONDARY}>
-            {t("card.cta.source")}
-          </a>
+          <PencilFrame inline delay={400}>
+            <a
+              href={repoHref}
+              target="_blank"
+              rel="noreferrer"
+              className={`${CTA_SECONDARY} border-transparent! bg-transparent!`}
+            >
+              {t("card.cta.source")}
+            </a>
+          </PencilFrame>
           {edgeUrl && (
             <a href={edgeUrl} target="_blank" rel="noreferrer" className={`${LINK_BRAND} ml-2`}>
               {t("card.cta.edge")} <span aria-hidden="true">→</span>
@@ -244,11 +255,12 @@ export function ProductShowcase({
         />
       </div>
 
-      <div
-        data-gallery
-        className={`w-full aspect-video bg-muted/40 border border-border rounded-lg overflow-hidden ${reverse ? "lg:order-first" : ""}`}
-      >
-        {preview}
+      <div data-gallery className={`w-full ${reverse ? "lg:order-first" : ""}`}>
+        <PencilFrame delay={200}>
+          <div className="w-full aspect-video bg-muted/40 rounded-md overflow-hidden">
+            {preview}
+          </div>
+        </PencilFrame>
       </div>
     </article>
   );

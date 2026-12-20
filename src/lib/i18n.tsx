@@ -173,6 +173,11 @@ const en: Dict = {
   "lang.label": "Language",
   "lang.en": "English",
   "lang.it": "Italiano",
+  "sketch.start": "start here",
+  "sketch.mascot": "Suspendy",
+  "sketch.sticky": "free RAM = happy robot",
+  "sketch.extensions": "both open source",
+  "sketch.tools": "you can self-host these",
 
   "notif.label": "Notifications",
   "notif.empty": "No announcements yet.",
@@ -435,6 +440,11 @@ const it: Dict = {
   "lang.label": "Lingua",
   "lang.en": "English",
   "lang.it": "Italiano",
+  "sketch.start": "inizia da qui",
+  "sketch.mascot": "Suspendy",
+  "sketch.sticky": "RAM libera = robot felice",
+  "sketch.extensions": "entrambe open source",
+  "sketch.tools": "puoi ospitarli tu",
 
   "notif.label": "Notifiche",
   "notif.empty": "Nessun annuncio per ora.",

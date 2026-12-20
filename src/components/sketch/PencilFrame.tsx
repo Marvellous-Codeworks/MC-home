@@ -40,7 +40,7 @@ export function PencilFrame({
             style={{ width: "calc(100% - 4px)", height: "calc(100% - 4px)" }}
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.6"
             filter="url(#sketch-rough)"
           />
         ) : (
@@ -52,7 +52,7 @@ export function PencilFrame({
             pathLength={1}
             className="sketch-stroke"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.6"
             filter="url(#sketch-rough)"
           />
         )}

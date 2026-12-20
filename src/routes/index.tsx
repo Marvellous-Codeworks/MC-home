@@ -31,6 +31,8 @@ import tmsSuspend from "@/assets/tms-suspend.webp";
 import tmsSession from "@/assets/tms-session.webp";
 import tmsAbout from "@/assets/tms-about.webp";
 import tmsKeyboard from "@/assets/tms-keyboard.webp";
+import { PenNote } from "@/components/sketch/PenNote";
+import { PenCheck } from "@/components/sketch/PenCheck";
 
 const TMS_STORE_URL =
   "https://chromewebstore.google.com/detail/the-marvellous-suspender/noogafoofpebimajpfpamcfhoaifemoa";
@@ -137,7 +139,7 @@ function Index() {
   const proof = aggregateProof([tmsStats.data, tgdStats.data], [tmsGithub.data, tgdGithub.data]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <SiteNav extensionsHref="#extensions" toolsHref="#tools" />
 
       <HomeHero
@@ -150,7 +152,21 @@ function Index() {
         {/* Extensions: one row per product, text and gallery alternating */}
         <HomeSection id="extensions">
           <div className="mb-8">
-            <SectionHeading title={t("nav.extensions")} />
+            <SectionHeading
+              title={
+                <span className="relative">
+                  {t("nav.extensions")}
+                  <PenNote
+                    arrow="left"
+                    hideBelow="md"
+                    rotate={-3}
+                    className="left-full top-1/2 ml-3 -translate-y-1/2"
+                  >
+                    {t("sketch.extensions")}
+                  </PenNote>
+                </span>
+              }
+            />
           </div>
           <div className="space-y-12 md:space-y-16">
             <ProductShowcase
@@ -214,9 +230,12 @@ function Index() {
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
               { n: "03", t: t("trust.03.t"), b: t("trust.03.b") },
-            ].map((p) => (
+            ].map((p, i) => (
               <div key={p.n}>
-                <span className="block text-sm text-muted-foreground tabular-nums">{p.n}</span>
+                <span className="flex items-center gap-2 text-sm text-muted-foreground tabular-nums">
+                  {p.n}
+                  <PenCheck delay={i * 140} className="-mt-1" />
+                </span>
                 <h3 className="mt-2 text-base font-semibold">{p.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.b}</p>
               </div>
@@ -227,7 +246,21 @@ function Index() {
         {/* Self-hostable tools */}
         <HomeSection id="tools" divider={false}>
           <div className="mb-8">
-            <SectionHeading title={t("nav.tools")} />
+            <SectionHeading
+              title={
+                <span className="relative">
+                  {t("nav.tools")}
+                  <PenNote
+                    arrow="left"
+                    hideBelow="md"
+                    rotate={-3}
+                    className="left-full top-1/2 ml-3 -translate-y-1/2"
+                  >
+                    {t("sketch.tools")}
+                  </PenNote>
+                </span>
+              }
+            />
           </div>
           <ToolCards />
         </HomeSection>
