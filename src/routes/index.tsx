@@ -148,7 +148,7 @@ function Index() {
 
       <main>
         {/* Extensions: one row per product, text and gallery alternating */}
-        <HomeSection id="extensions">
+        <HomeSection id="extensions" divider={false}>
           <StickyHeading>
             <SectionHeading
               title={

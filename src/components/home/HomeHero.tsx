@@ -35,11 +35,14 @@ function ProofItem({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-2xl font-semibold tracking-[-0.02em] tabular-nums text-foreground">
+      <span className="flex h-9 items-center text-3xl font-semibold leading-none tracking-[-0.02em] tabular-nums text-foreground">
         {loading ? (
           <span className="inline-block h-7 w-16 bg-muted animate-pulse rounded-sm" />
         ) : circled ? (
           <MarkerCircle delay={1100}>{value}</MarkerCircle>
+        ) : value === "—" ? (
+          // Missing value (e.g. GitHub rate limit): keep a number's footprint.
+          <span className="inline-block min-w-[2ch] text-muted-foreground">{value}</span>
         ) : (
           value
         )}
@@ -49,7 +52,7 @@ function ProofItem({
   );
 }
 
-/** Static home hero: the extensions pitch, the mascot, and the totals that back it. */
+/** Static home hero: the extensions pitch with the totals that back it, and the mascot. */
 export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofState) {
   const { t } = useI18n();
   return (
@@ -82,30 +85,29 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
                 {t("sketch.start")}
               </PenNote>
             </div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-5">
+              <ProofItem
+                value={formatUsersTotal(proof.users)}
+                label={t("home.proof.users")}
+                loading={extensionsLoading}
+                circled
+              />
+              <ProofItem
+                value={formatCompact(proof.stars)}
+                label={t("home.proof.stars")}
+                loading={starsLoading}
+              />
+              <ProofItem
+                value={formatThousands(proof.ratings)}
+                label={t("home.proof.ratings")}
+                loading={extensionsLoading}
+              />
+            </div>
           </div>
           <div aria-hidden className="relative hidden lg:flex items-center justify-center">
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-warm opacity-50 blur-3xl dark:opacity-15" />
             <RobotReveal src={mascot} poses={MASCOT_POSES} className="h-[440px] w-[440px]" />
           </div>
-        </div>
-
-        <div className="mt-6 pt-6 border-t border-border flex flex-wrap gap-x-14 gap-y-6">
-          <ProofItem
-            value={formatUsersTotal(proof.users)}
-            label={t("home.proof.users")}
-            loading={extensionsLoading}
-            circled
-          />
-          <ProofItem
-            value={formatCompact(proof.stars)}
-            label={t("home.proof.stars")}
-            loading={starsLoading}
-          />
-          <ProofItem
-            value={formatThousands(proof.ratings)}
-            label={t("home.proof.ratings")}
-            loading={extensionsLoading}
-          />
         </div>
       </div>
     </header>
