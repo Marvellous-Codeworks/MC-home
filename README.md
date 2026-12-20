@@ -14,29 +14,29 @@ Documentation for every project lives in the knowledge base, at [kb.marvellousco
 
 ## Repository layout
 
-| Path | Content | URL |
-| --- | --- | --- |
-| `src/routes/` | File-based routes, see [`src/routes/README.md`](src/routes/README.md) | `/`, `/tgd`, `/tms`, `/logdrop`, `/tms-oauth-proxy` |
-| `src/routes/tms_.*` | TMS privacy, terms and report pages | `/tms/privacy`, `/tms/terms`, `/tms/report` |
-| `src/routes/api/` | Report endpoints | `/api/report/...` |
-| `src/components/` | Shared UI: navigation, footer, galleries, release notes, report form | |
-| `src/lib/` | Server functions (stats, releases, blog posts, reports) and translations (`i18n.tsx`) | |
-| `src/assets/` | Images | |
-| `public/` | Static files | `/...` |
+| Path                | Content                                                                               | URL                                                 |
+| ------------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `src/routes/`       | File-based routes, see [`src/routes/README.md`](src/routes/README.md)                 | `/`, `/tgd`, `/tms`, `/logdrop`, `/tms-oauth-proxy` |
+| `src/routes/tms_.*` | TMS privacy, terms and report pages                                                   | `/tms/privacy`, `/tms/terms`, `/tms/report`         |
+| `src/routes/api/`   | Report endpoints                                                                      | `/api/report/...`                                   |
+| `src/components/`   | Shared UI: navigation, footer, galleries, release notes, report form                  |                                                     |
+| `src/lib/`          | Server functions (stats, releases, blog posts, reports) and translations (`i18n.tsx`) |                                                     |
+| `src/assets/`       | Images                                                                                |                                                     |
+| `public/`           | Static files                                                                          | `/...`                                              |
 
 Do not edit `src/routeTree.gen.ts` by hand: it is generated from `src/routes/`.
 
 ## Stack
 
-| Layer | Technology |
-| --- | --- |
-| Framework | [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) |
-| UI | React 19, [shadcn/ui](https://ui.shadcn.com/) (Radix UI primitives), Tailwind CSS v4 |
-| Data fetching | TanStack Query, server functions |
-| Markdown | react-markdown + remark-gfm (GitHub release notes) |
-| Runtime | [Bun](https://bun.sh/) |
-| Build | Vite 8, Nitro |
-| Language | TypeScript |
+| Layer         | Technology                                                                                    |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| Framework     | [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) |
+| UI            | React 19, [shadcn/ui](https://ui.shadcn.com/) (Radix UI primitives), Tailwind CSS v4          |
+| Data fetching | TanStack Query, server functions                                                              |
+| Markdown      | react-markdown + remark-gfm (GitHub release notes)                                            |
+| Runtime       | [Bun](https://bun.sh/)                                                                        |
+| Build         | Vite 8, Nitro                                                                                 |
+| Language      | TypeScript                                                                                    |
 
 ## Local development
 
@@ -53,13 +53,26 @@ bun run format     # Prettier
 
 The site needs no configuration to start. For live stats and the report flow, copy `.env.example` to `.env.local`, which is git-ignored, and fill in the values:
 
-| Variable | Used for |
-| --- | --- |
-| `GITHUB_TOKEN` | GitHub stats on the project pages (read-only, optional) |
+| Variable              | Used for                                                          |
+| --------------------- | ----------------------------------------------------------------- |
+| `GITHUB_TOKEN`        | GitHub stats on the project pages (read-only, optional)           |
 | `GITHUB_ISSUES_TOKEN` | Opening issues from the report form (fine-grained, Issues: write) |
-| `RESEND_API_KEY` | Report confirmation emails |
-| `REPORT_TOKEN_SECRET` | Signing the confirmation link |
-| `SITE_URL` | Absolute links in emails |
+| `RESEND_API_KEY`      | Report confirmation emails                                        |
+| `REPORT_TOKEN_SECRET` | Signing the confirmation link                                     |
+| `SITE_URL`            | Absolute links in emails                                          |
+
+## Live data checks
+
+The project pages show data from outside sources: Chrome Web Store users and ratings, GitHub stars and releases, and the blog RSS feed. The live checks in [`tests/live/`](tests/live/data-sources.live.ts) make real requests to each source and parse the responses with the site's own code. If the Web Store markup or an API changes, the checks fail and name the source and the field that broke.
+
+A plain `bun test` skips them, so the regular tests stay offline. To run them:
+
+```bash
+bun run test:live
+GITHUB_TOKEN=$(gh auth token) bun run test:live   # if GitHub rate-limits you
+```
+
+The [Live data checks](.github/workflows/live-data.yml) workflow runs them every day at 06:17 UTC, on demand, and on pull requests that touch the data fetchers or the checks. When a scheduled run fails, it opens an issue labeled `live-data`, or comments on the one already open.
 
 ## Report flow
 
