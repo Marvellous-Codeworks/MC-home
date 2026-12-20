@@ -36,10 +36,15 @@ export function MobileMenu({ primary, secondary }: MobileMenuProps) {
   const panelId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  // Opened with the keyboard (Enter/Space give a click with detail 0) or a pointer.
+  const byKeyboard = useRef(false);
 
   useEffect(() => {
     if (!open) return;
-    panel.current?.querySelector("a")?.focus();
+    // Keyboard users land on the first link; after a tap the panel itself takes
+    // focus, so no ring shows but Tab still starts inside the menu.
+    if (byKeyboard.current) panel.current?.querySelector("a")?.focus();
+    else panel.current?.focus();
 
     const close = (refocus: boolean) => {
       setOpen(false);
@@ -90,7 +95,10 @@ export function MobileMenu({ primary, secondary }: MobileMenuProps) {
         aria-label={t("nav.menu")}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={(e) => {
+          byKeyboard.current = e.detail === 0;
+          setOpen((v) => !v);
+        }}
         className={`${NAV_ICON_BUTTON} lg:hidden`}
       >
         {open ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
@@ -99,7 +107,8 @@ export function MobileMenu({ primary, secondary }: MobileMenuProps) {
         ref={panel}
         id={panelId}
         hidden={!open}
-        className="mobile-menu absolute inset-x-0 top-full border-b border-border bg-paper lg:hidden"
+        tabIndex={-1}
+        className="mobile-menu outline-none absolute inset-x-0 top-full border-b border-border bg-paper lg:hidden"
       >
         <div className={`${SITE_CONTAINER} py-3`}>
           <ul className="flex flex-col gap-0.5">{primary.map(item)}</ul>

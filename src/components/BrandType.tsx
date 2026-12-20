@@ -82,7 +82,7 @@ export function BrandType() {
       <span className="col-start-1 row-start-1">
         M{FIRST.slice(0, shown.a)}
         {animated && shown.caret === "a" && <Caret />}
-        {shown.a === FIRST.length ? " " : ""}C{SECOND.slice(0, shown.b)}
+        {shown.a > 0 ? " " : ""}C{SECOND.slice(0, shown.b)}
         {animated && shown.caret === "b" && <Caret />}
       </span>
     </span>
