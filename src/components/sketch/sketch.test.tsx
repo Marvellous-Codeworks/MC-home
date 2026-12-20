@@ -28,6 +28,35 @@ describe("startDrawing", () => {
     expect(observed).toBe(false);
   });
 
+  test("track: keeps observing and reports when the element leaves the view", () => {
+    const el: Fake = { dataset: {} };
+    let fire: (entries: { isIntersecting: boolean }[]) => void = () => {};
+    let disconnected = false;
+    startDrawing(
+      el,
+      {
+        matchMedia: () => ({ matches: false }),
+        IntersectionObserver: class {
+          constructor(cb: typeof fire) {
+            fire = cb;
+          }
+          observe() {}
+          disconnect() {
+            disconnected = true;
+          }
+        },
+      },
+      true,
+    );
+    fire([{ isIntersecting: true }]);
+    expect(el.dataset.drawn).toBe("true");
+    expect(el.dataset.inview).toBe("true");
+    fire([{ isIntersecting: false }]);
+    expect(el.dataset.inview).toBe("false");
+    expect(el.dataset.drawn).toBe("true");
+    expect(disconnected).toBe(false);
+  });
+
   test("motion allowed: drawn only once the element is in view", () => {
     const el: Fake = { dataset: {} };
     let fire: (entries: { isIntersecting: boolean }[]) => void = () => {};

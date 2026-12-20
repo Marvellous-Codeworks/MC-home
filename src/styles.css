@@ -228,6 +228,65 @@
   }
 }
 
+/*
+ * Idle motion: a few annotations keep moving a little once drawn (pen notes sway,
+ * their arrows nudge toward the target, the marker loop breathes, the robot floats).
+ * Transforms only, paused off screen (data-inview="false"), off with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-js [data-drawn="true"] .sketch-idle,
+  .sketch-js [data-drawn="true"].sketch-idle {
+    animation: var(--idle-name) var(--idle-dur, 3000ms) ease-in-out var(--idle-delay, 0ms) infinite;
+  }
+  .sketch-js [data-inview="false"] .sketch-idle,
+  .sketch-js [data-inview="false"].sketch-idle {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes sketch-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(var(--idle-tilt, 0.8deg));
+  }
+  75% {
+    transform: rotate(calc(var(--idle-tilt, 0.8deg) * -1));
+  }
+}
+
+@keyframes sketch-nudge {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--nudge-x, 0), var(--nudge-y, 0));
+  }
+}
+
+@keyframes sketch-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes sketch-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
 /* Fast first pass with a small overshoot, then the slower second pass. */
 @keyframes sketch-marker {
   0% {

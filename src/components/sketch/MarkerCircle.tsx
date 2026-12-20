@@ -1,5 +1,5 @@
 import { useId, useRef, type ReactNode } from "react";
-import { sketchDelay, useDrawOnView } from "./useDrawOnView";
+import { idleMotion, sketchDelay, useDrawOnView } from "./useDrawOnView";
 import { vary } from "./variation";
 
 /**
@@ -17,7 +17,7 @@ export function MarkerCircle({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const seed = useId();
-  useDrawOnView(ref);
+  useDrawOnView(ref, true);
   return (
     <span
       ref={ref}
@@ -32,7 +32,8 @@ export function MarkerCircle({
         aria-hidden="true"
         viewBox="0 0 100 50"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute -left-4 -top-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] overflow-visible text-brand"
+        style={idleMotion("sketch-breathe", vary(seed, 3200, 4000, 2), delay + 900)}
+        className="sketch-idle pointer-events-none absolute -left-4 -top-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] overflow-visible text-brand"
       >
         <path
           d="M14 13 C 38 3, 90 5, 94 23 C 97 41, 28 49, 9 34 C 2 26, 8 12, 30 8"

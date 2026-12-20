@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { ConstructionLines } from "./ConstructionLines";
 import { ROBOT_SKETCH } from "./robot-sketch-paths";
-import { sketchDelay, useDrawOnView } from "./useDrawOnView";
+import { idleMotion, sketchDelay, useDrawOnView } from "./useDrawOnView";
 
 /** When each part of the robot starts drawing (ms after the hero enters view). */
 const GROUP_START = { head: 550, body: 850, arms: 1100, legs: 1350 } as const;
@@ -20,7 +20,7 @@ const REVEAL_DELAY = 1900;
  */
 export function RobotReveal({ src, className = "" }: { src: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  useDrawOnView(ref);
+  useDrawOnView(ref, true);
   return (
     <div ref={ref} className={`relative ${className}`}>
       <ConstructionLines className="inset-0 h-full w-full" />
@@ -57,8 +57,8 @@ export function RobotReveal({ src, className = "" }: { src: string; className?: 
         alt=""
         width={840}
         height={840}
-        className="sketch-reveal relative h-full w-full"
-        style={sketchDelay(REVEAL_DELAY)}
+        className="sketch-reveal sketch-idle relative h-full w-full"
+        style={idleMotion("sketch-float", 5600, REVEAL_DELAY + 900, sketchDelay(REVEAL_DELAY))}
       />
     </div>
   );

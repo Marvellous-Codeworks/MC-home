@@ -1,8 +1,17 @@
 import { useId, useRef, type ReactNode } from "react";
-import { sketchDelay, useDrawOnView } from "./useDrawOnView";
+import { idleMotion, sketchDelay, useDrawOnView } from "./useDrawOnView";
 import { vary } from "./variation";
 
 type Arrow = "left" | "right" | "up" | "down" | "up-left";
+
+/** Which way each arrow points, for the small idle nudge toward its target (px). */
+const NUDGE: Record<Arrow, [number, number]> = {
+  left: [-2.5, 0],
+  right: [2.5, 0],
+  up: [0, -2.5],
+  down: [0, 2.5],
+  "up-left": [-2, -2],
+};
 
 const ARROWS: Record<Arrow, { box: string; w: number; h: number; d: string }> = {
   left: { box: "0 0 48 24", w: 40, h: 20, d: "M46 15 C 34 6, 18 6, 4 12 M11 6 L4 12 L12 17" },
@@ -16,7 +25,7 @@ const SHAFT_MS = 320;
 const HEAD_MS = 160;
 
 /** The shaft is drawn first, the head last, as with a real pen. */
-function PenArrow({ arrow, delay }: { arrow: Arrow; delay: number }) {
+function PenArrow({ arrow, delay, seed }: { arrow: Arrow; delay: number; seed: string }) {
   const a = ARROWS[arrow];
   const split = a.d.indexOf(" M");
   const parts = [
@@ -24,7 +33,21 @@ function PenArrow({ arrow, delay }: { arrow: Arrow; delay: number }) {
     { d: a.d.slice(split + 1), start: delay + SHAFT_MS + 60, ms: HEAD_MS },
   ];
   return (
-    <svg viewBox={a.box} width={a.w} height={a.h} className="shrink-0 overflow-visible">
+    <svg
+      viewBox={a.box}
+      width={a.w}
+      height={a.h}
+      className="sketch-idle shrink-0 overflow-visible"
+      style={idleMotion(
+        "sketch-nudge",
+        vary(seed, 2400, 3200, 3),
+        delay + SHAFT_MS + HEAD_MS + 300 + vary(seed, 0, 900, 4),
+        {
+          ["--nudge-x" as string]: `${NUDGE[arrow][0]}px`,
+          ["--nudge-y" as string]: `${NUDGE[arrow][1]}px`,
+        },
+      )}
+    >
       {parts.map((p, i) => (
         <path
           key={i}
@@ -69,7 +92,7 @@ export function PenNote({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const seed = useId();
-  useDrawOnView(ref);
+  useDrawOnView(ref, true);
   const writeStart = delay + vary(seed, 0, 120);
   const writeMs = vary(seed, 720, 950, 1);
   const arrowStart = writeStart + writeMs + vary(seed, 120, 220, 2);
@@ -81,17 +104,25 @@ export function PenNote({
     <span
       aria-hidden="true"
       ref={ref}
-      className={`pointer-events-none absolute z-10 ${display} ${vertical ? "flex-col" : ""} items-center gap-1 whitespace-nowrap font-hand text-2xl font-medium leading-none text-pen ${className}`}
-      style={{ rotate: `${rotate}deg` }}
+      className={`sketch-idle pointer-events-none absolute z-10 ${display} ${vertical ? "flex-col" : ""} items-center gap-1 whitespace-nowrap font-hand text-2xl font-medium leading-none text-pen ${className}`}
+      style={idleMotion(
+        "sketch-sway",
+        vary(seed, 2600, 3400, 5),
+        writeStart + writeMs + vary(seed, 200, 1200, 6),
+        {
+          rotate: `${rotate}deg`,
+          ["--idle-tilt" as string]: `${((vary(seed, 0, 1, 7) ? 1 : -1) * vary(seed, 6, 10, 8)) / 10}deg`,
+        },
+      )}
     >
-      {arrow && before && <PenArrow arrow={arrow} delay={arrowStart} />}
+      {arrow && before && <PenArrow arrow={arrow} delay={arrowStart} seed={seed} />}
       <span
         className="sketch-write pr-1"
         style={sketchDelay(writeStart, { ["--sketch-dur" as string]: `${writeMs}ms` })}
       >
         {children}
       </span>
-      {arrow && !before && <PenArrow arrow={arrow} delay={arrowStart} />}
+      {arrow && !before && <PenArrow arrow={arrow} delay={arrowStart} seed={seed} />}
     </span>
   );
 }

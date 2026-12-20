@@ -21,9 +21,10 @@ export interface DrawEnv {
 /**
  * Marks `el` as drawn (`data-drawn="true"`) the first time it is 40% in view.
  * With reduced motion, or without IntersectionObserver, it is drawn at once.
- * Returns a cleanup function.
+ * With `track`, it keeps watching and sets `data-inview` to "true" or "false",
+ * so idle motion can pause off screen. Returns a cleanup function.
  */
-export function startDrawing(el: Drawable, env: DrawEnv): () => void {
+export function startDrawing(el: Drawable, env: DrawEnv, track = false): () => void {
   const reduced = env.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   if (reduced || !env.IntersectionObserver) {
     el.dataset.drawn = "true";
@@ -31,9 +32,11 @@ export function startDrawing(el: Drawable, env: DrawEnv): () => void {
   }
   const observer = new env.IntersectionObserver(
     (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
+      const visible = entries.some((e) => e.isIntersecting);
+      if (track) el.dataset.inview = visible ? "true" : "false";
+      if (visible) {
         el.dataset.drawn = "true";
-        observer.disconnect();
+        if (!track) observer.disconnect();
       }
     },
     { threshold: 0.4 },
@@ -42,16 +45,37 @@ export function startDrawing(el: Drawable, env: DrawEnv): () => void {
   return () => observer.disconnect();
 }
 
-/** Draws the sketch element once it scrolls into view. Does nothing on the server. */
-export function useDrawOnView(ref: RefObject<HTMLElement | SVGElement | null>) {
+/**
+ * Draws the sketch element once it scrolls into view. With `track`, also keeps
+ * `data-inview` up to date for idle motion. Does nothing on the server.
+ */
+export function useDrawOnView(ref: RefObject<HTMLElement | SVGElement | null>, track = false) {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof window === "undefined") return;
-    return startDrawing(el as unknown as Drawable, window as unknown as DrawEnv);
-  }, [ref]);
+    return startDrawing(el as unknown as Drawable, window as unknown as DrawEnv, track);
+  }, [ref, track]);
 }
 
 /** Inline style carrying the animation delay used by the sketch CSS. */
 export function sketchDelay(ms: number, extra?: CSSProperties): CSSProperties {
   return { ...extra, ["--sketch-delay" as string]: `${ms}ms` } as CSSProperties;
+}
+
+/**
+ * Inline style for a looping idle motion (class `sketch-idle`): which keyframes,
+ * how long one loop takes, and when it starts (after the element has been drawn).
+ */
+export function idleMotion(
+  name: "sketch-sway" | "sketch-nudge" | "sketch-breathe" | "sketch-float",
+  durMs: number,
+  delayMs: number,
+  extra?: CSSProperties,
+): CSSProperties {
+  return {
+    ...extra,
+    ["--idle-name" as string]: name,
+    ["--idle-dur" as string]: `${durMs}ms`,
+    ["--idle-delay" as string]: `${delayMs}ms`,
+  } as CSSProperties;
 }
