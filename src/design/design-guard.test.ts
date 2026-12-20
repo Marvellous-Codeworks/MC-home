@@ -17,6 +17,7 @@ export const RESTYLED_FILES: string[] = [
   "src/routes/index.tsx",
   "src/components/home/HomeHero.tsx",
   "src/components/home/ProductShowcase.tsx",
+  "src/components/ScreenshotCarousel.tsx",
   "src/components/home/ToolCards.tsx",
   "src/components/home/BlogGrid.tsx",
   "src/lib/home-proof.ts",

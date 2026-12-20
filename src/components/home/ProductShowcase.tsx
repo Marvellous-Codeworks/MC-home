@@ -202,61 +202,66 @@ export function ProductShowcase({
   const repoHref = github?.repoUrl ?? sourceUrl;
 
   return (
-    <article className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-      <div>
-        <h3 className="text-2xl font-semibold tracking-[-0.02em]">
-          {pageUrl ? (
-            <a href={pageUrl} className="hover:underline underline-offset-4">
-              {name}
-            </a>
-          ) : (
-            name
-          )}
-        </h3>
-        <p className="mt-3 text-muted-foreground leading-relaxed max-w-prose">{description}</p>
+    <PencilFrame className="rounded-md bg-card">
+      <article className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start p-6 md:p-8">
+        <div>
+          <h3 className="text-2xl font-semibold tracking-[-0.02em]">
+            {pageUrl ? (
+              <a href={pageUrl} className="hover:underline underline-offset-4">
+                {name}
+              </a>
+            ) : (
+              name
+            )}
+          </h3>
+          <p className="mt-3 text-muted-foreground leading-relaxed max-w-prose">{description}</p>
 
-        <ul className="mt-6">
-          {features.map((f, i) => (
-            <li key={f.title} className="border-t border-border py-3 text-sm leading-relaxed">
-              <strong className="font-medium text-foreground">
-                {i === 0 ? <Highlight delay={300}>{f.title}</Highlight> : f.title}
-              </strong>{" "}
-              <span className="text-muted-foreground">{f.body}</span>
-            </li>
-          ))}
-        </ul>
+          <ul className="mt-6">
+            {features.map((f, i) => (
+              <li key={f.title} className="border-t border-border py-3 text-sm leading-relaxed">
+                <strong className="font-medium text-foreground">
+                  {i === 0 ? <Highlight delay={300}>{f.title}</Highlight> : f.title}
+                </strong>{" "}
+                <span className="text-muted-foreground">{f.body}</span>
+              </li>
+            ))}
+          </ul>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-4">
-          <a href={storeUrl} target="_blank" rel="noreferrer" className={CTA_PRIMARY}>
-            {t("card.cta.store")}
-          </a>
-          <PencilFrame inline delay={400}>
-            <a href={repoHref} target="_blank" rel="noreferrer" className={CTA_SKETCH}>
-              {t("card.cta.source")}
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-4">
+            <a href={storeUrl} target="_blank" rel="noreferrer" className={CTA_PRIMARY}>
+              {t("card.cta.store")}
             </a>
-          </PencilFrame>
-          {edgeUrl && (
-            <a href={edgeUrl} target="_blank" rel="noreferrer" className={`${LINK_BRAND} ml-2`}>
-              {t("card.cta.edge")} <span aria-hidden="true">→</span>
-            </a>
-          )}
+            <PencilFrame inline delay={400}>
+              <a href={repoHref} target="_blank" rel="noreferrer" className={CTA_SKETCH}>
+                {t("card.cta.source")}
+              </a>
+            </PencilFrame>
+            {edgeUrl && (
+              <a href={edgeUrl} target="_blank" rel="noreferrer" className={`${LINK_BRAND} ml-2`}>
+                {t("card.cta.edge")} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+
+          <StatsLine
+            stats={stats}
+            statsLoading={statsLoading}
+            github={github}
+            githubLoading={githubLoading}
+          />
         </div>
 
-        <StatsLine
-          stats={stats}
-          statsLoading={statsLoading}
-          github={github}
-          githubLoading={githubLoading}
-        />
-      </div>
-
-      <div data-gallery className={`w-full ${reverse ? "lg:order-first" : ""}`}>
-        <PencilFrame delay={200}>
-          <div className="w-full aspect-video bg-muted/40 rounded-md overflow-hidden">
+        <div data-gallery className={`w-full ${reverse ? "lg:order-first" : ""}`}>
+          {/* The screenshot as a sheet pinned inside the card */}
+          <div className="relative rounded-sm border border-border bg-muted/40 p-3">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-foreground/5 bg-foreground/10 backdrop-blur-[1px]"
+            />
             {preview}
           </div>
-        </PencilFrame>
-      </div>
-    </article>
+        </div>
+      </article>
+    </PencilFrame>
   );
 }

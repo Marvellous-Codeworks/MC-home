@@ -168,7 +168,7 @@ function Index() {
               }
             />
           </div>
-          <div className="space-y-12 md:space-y-16">
+          <div className="space-y-8 md:space-y-10">
             <ProductShowcase
               name={t("tms.name")}
               description={t("tms.description")}
