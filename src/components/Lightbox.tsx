@@ -32,7 +32,7 @@ export function Lightbox({ slides, index, onClose, onIndexChange }: LightboxProp
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    return () => opener?.focus?.();
+    return () => opener?.focus?.({ preventScroll: true });
   }, []);
 
   useEffect(() => {

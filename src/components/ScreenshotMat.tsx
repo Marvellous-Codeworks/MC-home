@@ -12,12 +12,14 @@ import { useI18n } from "@/lib/i18n";
 export function ScreenshotMat({ slides }: { slides: ScreenshotSlide[] }) {
   const { t } = useI18n();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  // The slide last seen in the lightbox, so the carousel shows it once the lightbox closes.
+  const [selected, setSelected] = useState<{ index: number } | undefined>(undefined);
 
   return (
     <>
       <PinnedSheet className="bg-muted/40 p-3">
         <div role="group" aria-label={t("product.screenshots")}>
-          <ScreenshotCarousel slides={slides} onOpen={setLightboxIndex} />
+          <ScreenshotCarousel slides={slides} onOpen={setLightboxIndex} selected={selected} />
         </div>
       </PinnedSheet>
 
@@ -25,7 +27,10 @@ export function ScreenshotMat({ slides }: { slides: ScreenshotSlide[] }) {
         <Lightbox
           slides={slides}
           index={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
+          onClose={() => {
+            setSelected({ index: lightboxIndex });
+            setLightboxIndex(null);
+          }}
           onIndexChange={setLightboxIndex}
         />
       )}

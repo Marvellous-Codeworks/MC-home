@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useI18n } from "@/lib/i18n";
 
@@ -11,13 +11,18 @@ interface ScreenshotCarouselProps {
   slides: ScreenshotSlide[];
   /** When given, each slide is a button that calls it with the slide index (e.g. to zoom). */
   onOpen?: (index: number) => void;
+  /**
+   * Slide to jump to and focus, each time a new object is passed (e.g. where the
+   * lightbox was closed, even if that is the same index as last time).
+   */
+  selected?: { index: number };
 }
 
 /**
  * Screenshots at one fixed 16/10 frame, shown whole (contain), with the controls
  * below the image so they never cover it.
  */
-export function ScreenshotCarousel({ slides, onOpen }: ScreenshotCarouselProps) {
+export function ScreenshotCarousel({ slides, onOpen, selected }: ScreenshotCarouselProps) {
   const { t } = useI18n();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [current, setCurrent] = useState(0);
@@ -31,6 +36,13 @@ export function ScreenshotCarousel({ slides, onOpen }: ScreenshotCarouselProps) 
       emblaApi.off("select", update);
     };
   }, [emblaApi]);
+
+  const slideRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    if (!emblaApi || !selected) return;
+    emblaApi.scrollTo(selected.index, true);
+    slideRefs.current[selected.index]?.focus({ preventScroll: true });
+  }, [emblaApi, selected]);
 
   const scrollTo = useCallback((i: number) => emblaApi?.scrollTo(i), [emblaApi]);
   const arrow =
@@ -55,6 +67,9 @@ export function ScreenshotCarousel({ slides, onOpen }: ScreenshotCarouselProps) 
                 {onOpen ? (
                   // Only the slide in view takes focus, so Tab never scrolls the strip under Embla.
                   <button
+                    ref={(el) => {
+                      slideRefs.current[i] = el;
+                    }}
                     type="button"
                     onClick={() => onOpen(i)}
                     tabIndex={i === current ? 0 : -1}
