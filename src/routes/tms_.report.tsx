@@ -3,7 +3,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ReportForm } from "@/components/ReportForm";
 import { useI18n } from "@/lib/i18n";
-import { TMS_REPO } from "@/lib/tms-repo";
+import { TMS_REPO } from "@/lib/links";
 import { ALERT_ERROR } from "@/lib/design/form";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { PinnedSheet } from "@/components/sketch/PinnedSheet";

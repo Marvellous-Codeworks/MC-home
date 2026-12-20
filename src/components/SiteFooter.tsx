@@ -1,9 +1,9 @@
 import { useI18n } from "@/lib/i18n";
 import logo from "@/assets/marvellous-logo-opt.webp";
 import { SITE_CONTAINER } from "@/lib/design/layout";
+import { BLOG_URL } from "@/lib/links";
 
 const DOCS_URL = "https://kb.marvellouscode.works/";
-const BLOG_URL = "https://kb.marvellouscode.works/blog";
 const BLOG_RSS_URL = "https://kb.marvellouscode.works/blog/rss.xml";
 const GITHUB_URL = "https://github.com/Marvellous-Codeworks";
 const TGD_DISCUSSIONS_URL = "https://github.com/rkodey/the-great-er-discarder-er/discussions";

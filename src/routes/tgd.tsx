@@ -6,29 +6,10 @@ import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { getBlogPostsByTag } from "@/lib/blog-posts-by-tag.functions";
 import { useI18n } from "@/lib/i18n";
+import { TGD_EDGE_URL, TGD_REPO, TGD_STORE_URL, githubRepoUrl } from "@/lib/links";
+import { TGD_SLIDES as SLIDES } from "@/lib/slides";
 
-import tgdChromeLight from "@/assets/tgd-chrome-light.png";
-import tgdChromeDark from "@/assets/tgd-chrome-dark.png";
-import tgdOptionsLight from "@/assets/tgd-options-light.png";
-import tgdOptionsDark from "@/assets/tgd-options-dark.png";
-import tgdPopupLight from "@/assets/tgd-popup-light.png";
-import tgdPopupDark from "@/assets/tgd-popup-dark.png";
-
-const TGD_STORE_URL =
-  "https://chromewebstore.google.com/detail/the-great-er-tab-discarder/plpkmjcnhhnpkblimgenmdhghfgghdpp";
-const TGD_EDGE_URL =
-  "https://microsoftedge.microsoft.com/addons/detail/the-greater-tab-discarder/lieejiddoadedggjdkgeellgeeibbnai";
-const TGD_REPO = { owner: "rkodey", repo: "the-great-er-discarder-er" } as const;
 const BLOG_TAG = "the great-er tab discarder";
-
-const SLIDES = [
-  { src: tgdChromeLight, alt: "The Great-er Tab Discarder — Chrome (light)" },
-  { src: tgdChromeDark, alt: "The Great-er Tab Discarder — Chrome (dark)" },
-  { src: tgdPopupLight, alt: "The Great-er Tab Discarder — Popup (light)" },
-  { src: tgdPopupDark, alt: "The Great-er Tab Discarder — Popup (dark)" },
-  { src: tgdOptionsLight, alt: "The Great-er Tab Discarder — Options (light)" },
-  { src: tgdOptionsDark, alt: "The Great-er Tab Discarder — Options (dark)" },
-];
 
 export const Route = createFileRoute("/tgd")({
   head: () => ({
@@ -73,7 +54,7 @@ function TgdPage() {
     staleTime: 1000 * 60 * 30,
   });
 
-  const repoUrl = github.data?.repoUrl ?? `https://github.com/${TGD_REPO.owner}/${TGD_REPO.repo}`;
+  const repoUrl = github.data?.repoUrl ?? githubRepoUrl(TGD_REPO);
 
   return (
     <ExtensionPage

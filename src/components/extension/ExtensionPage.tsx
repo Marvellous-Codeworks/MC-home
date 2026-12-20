@@ -12,8 +12,7 @@ import { LINK_BRAND } from "@/lib/design/cta";
 import { SITE_CONTAINER } from "@/lib/design/layout";
 import type { BlogPost } from "@/lib/blog-posts-by-tag.functions";
 import { useI18n } from "@/lib/i18n";
-
-const BLOG_URL = "https://kb.marvellouscode.works/blog";
+import { BLOG_URL } from "@/lib/links";
 
 export interface ExtensionLink {
   href: string;

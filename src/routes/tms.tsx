@@ -6,27 +6,10 @@ import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { getBlogPostsByTag } from "@/lib/blog-posts-by-tag.functions";
 import { useI18n } from "@/lib/i18n";
-import { TMS_REPO } from "@/lib/tms-repo";
+import { TMS_REPO, TMS_STORE_URL, githubRepoUrl } from "@/lib/links";
+import { TMS_SLIDES as SLIDES } from "@/lib/slides";
 
-import tmsGoogle from "@/assets/tms-google.webp";
-import tmsSettings from "@/assets/tms-settings.webp";
-import tmsSuspend from "@/assets/tms-suspend.webp";
-import tmsSession from "@/assets/tms-session.webp";
-import tmsAbout from "@/assets/tms-about.webp";
-import tmsKeyboard from "@/assets/tms-keyboard.webp";
-
-const TMS_STORE_URL =
-  "https://chromewebstore.google.com/detail/the-marvellous-suspender/noogafoofpebimajpfpamcfhoaifemoa";
 const BLOG_TAG = "the marvellous suspender";
-
-const SLIDES = [
-  { src: tmsGoogle, alt: "The Marvellous Suspender — Google (light)" },
-  { src: tmsSuspend, alt: "The Marvellous Suspender — Suspended tab" },
-  { src: tmsSettings, alt: "The Marvellous Suspender — Settings" },
-  { src: tmsSession, alt: "The Marvellous Suspender — Session management" },
-  { src: tmsAbout, alt: "The Marvellous Suspender — About" },
-  { src: tmsKeyboard, alt: "The Marvellous Suspender — Keyboard shortcuts" },
-];
 
 export const Route = createFileRoute("/tms")({
   head: () => ({
@@ -71,7 +54,7 @@ function TmsPage() {
     staleTime: 1000 * 60 * 30,
   });
 
-  const repoUrl = github.data?.repoUrl ?? `https://github.com/${TMS_REPO.owner}/${TMS_REPO.repo}`;
+  const repoUrl = github.data?.repoUrl ?? githubRepoUrl(TMS_REPO);
 
   return (
     <ExtensionPage

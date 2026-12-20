@@ -6,7 +6,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useI18n } from "@/lib/i18n";
 import { postReportComment } from "@/lib/report-comment.functions";
-import { TMS_REPO } from "@/lib/tms-repo";
+import { TMS_REPO } from "@/lib/links";
 import type { IssueComment, IssueSummary } from "@/lib/report-github";
 import { SectionHeading } from "@/components/design/SectionHeading";
 import { SketchButton } from "@/components/sketch/SketchButton";
