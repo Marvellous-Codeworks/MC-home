@@ -12,3 +12,10 @@ export const TAG =
 /** The same tag in neutral tones, for a state that needs no attention (closed). */
 export const TAG_NEUTRAL =
   "inline-flex items-center gap-1.5 rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground";
+
+/**
+ * Editorial split for a text section from lg up: heading (and its meta) in a left
+ * third, the text in the right two thirds, so the page width is used while lines
+ * stay readable.
+ */
+export const SPLIT_SECTION = "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12";
