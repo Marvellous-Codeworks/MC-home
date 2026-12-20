@@ -60,8 +60,10 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
             {t("nav.github")}
           </a>
           <NotificationBell />
-          <LanguageToggle />
-          <ThemeToggle />
+          <div className="flex items-center gap-1.5">
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </nav>
