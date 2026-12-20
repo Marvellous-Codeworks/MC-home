@@ -40,6 +40,8 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
           >
             {t("nav.tools")}
           </a>
+          {/* Products on the left of the rule, resources on the right */}
+          <span aria-hidden="true" className="hidden lg:block h-5 w-px bg-border" />
           <a
             href={DOCS_URL}
             className="hidden lg:inline text-sm font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-brand transition-colors"
@@ -60,8 +62,8 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
           >
             {t("nav.github")}
           </a>
-          <NotificationBell />
           <div className="flex items-center gap-1.5">
+            <NotificationBell />
             <LanguageToggle />
             <ThemeToggle />
           </div>

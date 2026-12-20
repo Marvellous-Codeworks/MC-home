@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTheme, type ThemeChoice } from "@/lib/theme";
 import { useI18n, type Locale } from "@/lib/i18n";
+import { NAV_ICON_BUTTON } from "@/lib/design/layout";
 
 const THEME_ICONS: Record<ThemeChoice, typeof Sun> = { light: Sun, dark: Moon, system: Monitor };
 const NEXT_THEME: Record<ThemeChoice, ThemeChoice> = {
@@ -17,9 +18,6 @@ const NEXT_THEME: Record<ThemeChoice, ThemeChoice> = {
 };
 
 /** Shared look of the nav icon buttons, so theme and language sit together as a pair. */
-const NAV_ICON_BUTTON =
-  "inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground hover:text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand";
-
 /** One button showing the current theme; each click moves to the next: light, dark, system. */
 export function ThemeCycleButton({
   theme,
