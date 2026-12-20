@@ -37,6 +37,10 @@ export const RESTYLED_FILES: string[] = [
   "src/components/sketch/variation.ts",
   "src/components/sketch/SketchButton.tsx",
   "src/components/home/StickyHeading.tsx",
+  "src/routes/tms.tsx",
+  "src/routes/tgd.tsx",
+  "src/components/extension/StatsLine.tsx",
+  "src/components/extension/ExtensionPage.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";
