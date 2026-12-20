@@ -20,11 +20,11 @@ const GUIDES_OUT_MS = 500;
 /** Companions sketch and wipe in one after another, a little after the front pose. */
 const POSE_STAGGER = 110;
 
-/** Layout unit: positions are given in px of a 440px box and scale with the box. */
+/** Layout unit: positions are given in units of a 440 box and scale with the real box. */
 const UNIT = 440;
 
 /**
- * A companion standing round the front pose, in px of the 440 box:
+ * A companion standing round the front pose, in units of a 440 box (see UNIT):
  * `size` is its share of the front pose's box, `x` the centre of its box, `ground`
  * where its feet (the bottom of its figure, `foot` share down its image) rest.
  * Smaller and slightly faded further back (`opacity`), stacked by `z`
