@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -8,7 +9,7 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/design/SectionHeading";
-import { CTA_PRIMARY, LINK_BRAND } from "@/lib/design/cta";
+import { CTA_SECONDARY, LINK_BRAND } from "@/lib/design/cta";
 import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { useSmoothAnchorScroll } from "@/hooks/use-smooth-anchor-scroll";
@@ -73,6 +74,30 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+/**
+ * One rhythm for every home section: same padding, hairline aligned with the content.
+ * `divider={false}` when the content brings its own hairlines: they sit where the divider would.
+ */
+function HomeSection({
+  id,
+  divider = true,
+  children,
+}: {
+  id?: string;
+  divider?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className="scroll-mt-24 px-6">
+      <div
+        className={`max-w-6xl mx-auto pb-20 md:pb-24 ${divider ? "border-t border-border pt-20 md:pt-24" : ""}`}
+      >
+        {children}
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   const { t } = useI18n();
   useSmoothAnchorScroll();
@@ -132,7 +157,7 @@ function Index() {
 
       <main>
         {/* Blog carousel */}
-        <section className="max-w-[75rem] mx-auto px-6 py-24 border-t border-border">
+        <HomeSection>
           <div className="mb-10">
             <SectionHeading
               title={t("blog.section")}
@@ -144,14 +169,11 @@ function Index() {
             />
           </div>
           <BlogCarousel />
-        </section>
+        </HomeSection>
 
         {/* Extensions */}
-        <section
-          id="extensions"
-          className="scroll-mt-24 max-w-[75rem] mx-auto px-6 pb-24 border-t border-border"
-        >
-          <div className="mb-10 pt-24">
+        <HomeSection id="extensions">
+          <div className="mb-10">
             <SectionHeading title={t("nav.extensions")} />
           </div>
           <div className="grid lg:grid-cols-2 lg:[grid-template-rows:repeat(6,auto)] gap-6">
@@ -208,11 +230,11 @@ function Index() {
               delay={300}
             />
           </div>
-        </section>
+        </HomeSection>
 
         {/* Trust signals — extension-specific, keep it right under the extension showcase */}
-        <section className="max-w-[75rem] mx-auto px-6 py-24 border-t border-border">
-          <div className="grid md:grid-cols-3 gap-12">
+        <HomeSection divider={false}>
+          <div className="grid md:grid-cols-3 gap-10 md:gap-12">
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
@@ -220,51 +242,51 @@ function Index() {
             ].map((p, i) => (
               <div
                 key={p.n}
-                className="animate-reveal"
+                className="border-t border-border pt-6 animate-reveal"
                 style={{ animationDelay: `${400 + i * 50}ms` }}
               >
-                <span className="block mb-2 text-sm text-muted-foreground tabular-nums">{p.n}</span>
-                <h3 className="text-base font-semibold mb-4">{p.t}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.b}</p>
+                <span className="block text-sm text-muted-foreground tabular-nums">{p.n}</span>
+                <h3 className="mt-2 text-base font-semibold">{p.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.b}</p>
               </div>
             ))}
           </div>
-        </section>
+        </HomeSection>
 
         {/* Self-hostable tools */}
-        <section
-          id="tools"
-          className="scroll-mt-24 max-w-[75rem] mx-auto px-6 pb-24 border-t border-border"
-        >
-          <div className="mb-10 pt-24">
+        <HomeSection id="tools">
+          <div className="mb-10">
             <SectionHeading title={t("nav.tools")} />
           </div>
           <div className="space-y-6">
             {moreTools.map((tool) => (
               <div
                 key={tool.href}
-                className="rounded-lg border border-border p-8 lg:p-10 flex flex-col md:flex-row md:items-center gap-8"
+                className="rounded-lg border border-border p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-10"
               >
-                <div className="flex-1 space-y-3">
-                  <img src={tool.icon} alt="" className="h-10 w-10 rounded-[6px]" />
-                  <h3 className="text-2xl font-semibold tracking-tight">
-                    <a href={tool.href} className="hover:text-brand transition-colors">
-                      {tool.name}
-                    </a>
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3">
+                    <img src={tool.icon} alt="" className="h-9 w-9 shrink-0 rounded-[6px]" />
+                    <h3 className="text-xl font-semibold tracking-tight">
+                      <a href={tool.href} className="hover:text-brand transition-colors">
+                        {tool.name}
+                      </a>
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-prose">
                     {tool.description}
                   </p>
                 </div>
-                <div className="flex flex-col gap-3 shrink-0 md:min-w-[200px]">
-                  <a href={tool.href} className={CTA_PRIMARY}>
-                    {t("product.learnMore")}
-                  </a>
-                </div>
+                <a
+                  href={tool.href}
+                  className={`${CTA_SECONDARY} shrink-0 self-start md:self-center`}
+                >
+                  {t("product.learnMore")}
+                </a>
               </div>
             ))}
           </div>
-        </section>
+        </HomeSection>
       </main>
 
       <SiteFooter />
