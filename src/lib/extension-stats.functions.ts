@@ -7,11 +7,27 @@ export interface ExtensionStats {
   ratingCount: number | null;
 }
 
+function parseUsers(label: string): number | null {
+  const m = label.match(/^([0-9][0-9,.]*)([KM]?)$/);
+  if (!m) return null;
+  const suffix = m[2];
+  // With a K/M suffix the dot is a decimal separator ("1.2M"); otherwise
+  // dots and commas are thousands separators ("100,000").
+  const base = suffix ? Number(m[1].replace(/,/g, ".")) : Number(m[1].replace(/[.,]/g, ""));
+  if (!Number.isFinite(base)) return null;
+  const mult = suffix === "M" ? 1_000_000 : suffix === "K" ? 1_000 : 1;
+  return Math.round(base * mult);
+}
+
 function parseStats(html: string): ExtensionStats {
-  // Total users, e.g. ">100,000 users<"
-  const usersMatch = html.match(/>([0-9][0-9,.]*)\s*users</);
-  const usersLabel = usersMatch ? usersMatch[1] : null;
-  const users = usersLabel ? Number(usersLabel.replace(/[.,]/g, "")) : null;
+  // Total users. Legacy markup: ">100,000 users<".
+  // Current markup splits value and label into sibling spans:
+  // "<span ...>90K</span><span ...>users</span>"
+  const usersMatch = html.match(
+    />\s*([0-9][0-9,.]*\s*[KkMm]?)\+?\s*(?:<[^>]*>\s*)*users?\s*</,
+  );
+  const usersLabel = usersMatch ? usersMatch[1].replace(/\s+/g, "").toUpperCase() : null;
+  const users = usersLabel ? parseUsers(usersLabel) : null;
 
   // First "X.Y out of 5 stars" is the extension's own rating
   const ratingMatch = html.match(/([0-9](?:\.[0-9])?)\s*out of\s*5\s*stars/i);
