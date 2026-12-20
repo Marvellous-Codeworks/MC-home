@@ -1,11 +1,10 @@
-import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/design/SectionHeading";
+import { PageSection } from "@/components/page/PageSections";
 import { StickyHeading } from "@/components/home/StickyHeading";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
@@ -19,37 +18,21 @@ import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { useSmoothAnchorScroll } from "@/hooks/use-smooth-anchor-scroll";
 import { useI18n } from "@/lib/i18n";
+import {
+  BLOG_RSS_URL,
+  BLOG_URL,
+  TGD_EDGE_URL,
+  TGD_REPO,
+  TGD_STORE_URL,
+  TMS_REPO,
+  TMS_STORE_URL,
+  githubRepoUrl,
+} from "@/lib/links";
+import { TGD_SLIDES, TMS_HOME_SLIDES } from "@/lib/slides";
 
-import tgdChromeLight from "@/assets/tgd-chrome-light.png";
-import tgdChromeDark from "@/assets/tgd-chrome-dark.png";
-import tgdOptionsLight from "@/assets/tgd-options-light.png";
-import tgdOptionsDark from "@/assets/tgd-options-dark.png";
-import tgdPopupLight from "@/assets/tgd-popup-light.png";
-import tgdPopupDark from "@/assets/tgd-popup-dark.png";
-
-import tmsGoogle from "@/assets/tms-google.webp";
-import tmsQuickActions from "@/assets/tms-quick-actions.webp";
-import tmsSettings from "@/assets/tms-settings.webp";
-import tmsSuspend from "@/assets/tms-suspend.webp";
-import tmsSession from "@/assets/tms-session.webp";
-import tmsAbout from "@/assets/tms-about.webp";
-import tmsKeyboard from "@/assets/tms-keyboard.webp";
 import { PenNote } from "@/components/sketch/PenNote";
 import { PenCheck } from "@/components/sketch/PenCheck";
 import { MarkerText } from "@/components/sketch/MarkerText";
-
-const TMS_STORE_URL =
-  "https://chromewebstore.google.com/detail/the-marvellous-suspender/noogafoofpebimajpfpamcfhoaifemoa";
-const TGD_STORE_URL =
-  "https://chromewebstore.google.com/detail/the-great-er-tab-discarder/plpkmjcnhhnpkblimgenmdhghfgghdpp";
-const TGD_EDGE_URL =
-  "https://microsoftedge.microsoft.com/addons/detail/the-greater-tab-discarder/lieejiddoadedggjdkgeellgeeibbnai";
-
-const TMS_REPO = { owner: "gioxx", repo: "MarvellousSuspender" } as const;
-const TGD_REPO = { owner: "rkodey", repo: "the-great-er-discarder-er" } as const;
-
-const BLOG_URL = "https://kb.marvellouscode.works/blog";
-const BLOG_RSS_URL = "https://kb.marvellouscode.works/blog/rss.xml";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,26 +62,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-/**
- * One rhythm for every home section: same padding, hairline aligned with the content.
- * `divider={false}` after a full-width band, whose own edge already separates the sections.
- */
-function HomeSection({
-  id,
-  divider = true,
-  children,
-}: {
-  id?: string;
-  divider?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className={`scroll-mt-24 ${SITE_CONTAINER}`}>
-      <div className={`py-14 md:py-16 ${divider ? "border-t border-border" : ""}`}>{children}</div>
-    </section>
-  );
-}
 
 function Index() {
   const { t } = useI18n();
@@ -150,7 +113,7 @@ function Index() {
 
       <main>
         {/* Extensions: one row per product, text and gallery alternating */}
-        <HomeSection id="extensions" divider={false}>
+        <PageSection id="extensions" divider={false}>
           <StickyHeading>
             <SectionHeading
               title={
@@ -173,21 +136,9 @@ function Index() {
               name={t("tms.name")}
               description={t("tms.description")}
               features={tmsFeatures}
-              preview={
-                <ScreenshotCarousel
-                  slides={[
-                    { src: tmsGoogle, alt: "The Marvellous Suspender — Google (light)" },
-                    { src: tmsQuickActions, alt: "The Marvellous Suspender — Quick actions" },
-                    { src: tmsSuspend, alt: "The Marvellous Suspender — Suspended tab" },
-                    { src: tmsSettings, alt: "The Marvellous Suspender — Settings" },
-                    { src: tmsSession, alt: "The Marvellous Suspender — Session management" },
-                    { src: tmsAbout, alt: "The Marvellous Suspender — About" },
-                    { src: tmsKeyboard, alt: "The Marvellous Suspender — Keyboard shortcuts" },
-                  ]}
-                />
-              }
+              slides={TMS_HOME_SLIDES}
               storeUrl={TMS_STORE_URL}
-              sourceUrl={`https://github.com/${TMS_REPO.owner}/${TMS_REPO.repo}`}
+              sourceUrl={githubRepoUrl(TMS_REPO)}
               pageUrl="/tms"
               stats={tmsStats.data}
               statsLoading={tmsStats.isLoading}
@@ -199,21 +150,10 @@ function Index() {
               name={t("tgd.name")}
               description={t("tgd.description")}
               features={tgdFeatures}
-              preview={
-                <ScreenshotCarousel
-                  slides={[
-                    { src: tgdChromeLight, alt: "The Great-er Tab Discarder — Chrome (light)" },
-                    { src: tgdChromeDark, alt: "The Great-er Tab Discarder — Chrome (dark)" },
-                    { src: tgdPopupLight, alt: "The Great-er Tab Discarder — Popup (light)" },
-                    { src: tgdPopupDark, alt: "The Great-er Tab Discarder — Popup (dark)" },
-                    { src: tgdOptionsLight, alt: "The Great-er Tab Discarder — Options (light)" },
-                    { src: tgdOptionsDark, alt: "The Great-er Tab Discarder — Options (dark)" },
-                  ]}
-                />
-              }
+              slides={TGD_SLIDES}
               storeUrl={TGD_STORE_URL}
               edgeUrl={TGD_EDGE_URL}
-              sourceUrl={`https://github.com/${TGD_REPO.owner}/${TGD_REPO.repo}`}
+              sourceUrl={githubRepoUrl(TGD_REPO)}
               pageUrl="/tgd"
               stats={tgdStats.data}
               statsLoading={tgdStats.isLoading}
@@ -221,7 +161,7 @@ function Index() {
               githubLoading={tgdGithub.isLoading}
             />
           </div>
-        </HomeSection>
+        </PageSection>
 
         {/* Principles: texts on inverted marker bands, over a band of scrolling code */}
         <section className="relative isolate overflow-hidden bg-muted/40 py-16 md:py-20">
@@ -251,7 +191,7 @@ function Index() {
         </section>
 
         {/* Self-hostable tools */}
-        <HomeSection id="tools" divider={false}>
+        <PageSection id="tools" divider={false}>
           <StickyHeading>
             <SectionHeading
               title={
@@ -270,10 +210,10 @@ function Index() {
             />
           </StickyHeading>
           <ToolCards />
-        </HomeSection>
+        </PageSection>
 
         {/* Blog */}
-        <HomeSection>
+        <PageSection>
           <StickyHeading>
             <SectionHeading
               title={t("blog.section")}
@@ -285,7 +225,7 @@ function Index() {
             />
           </StickyHeading>
           <BlogGrid />
-        </HomeSection>
+        </PageSection>
       </main>
 
       <SiteFooter />

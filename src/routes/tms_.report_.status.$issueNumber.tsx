@@ -6,8 +6,14 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useI18n } from "@/lib/i18n";
 import { postReportComment } from "@/lib/report-comment.functions";
-import { TMS_REPO } from "@/lib/tms-repo";
+import { TMS_REPO } from "@/lib/links";
 import type { IssueComment, IssueSummary } from "@/lib/report-github";
+import { BackLink } from "@/components/design/BackLink";
+import { SectionHeading } from "@/components/design/SectionHeading";
+import { SketchButton } from "@/components/sketch/SketchButton";
+import { LINK_BRAND } from "@/lib/design/cta";
+import { ALERT_ERROR, NOTICE_CARD, TEXTAREA } from "@/lib/design/form";
+import { SITE_CONTAINER, SPLIT_SECTION, TAG, TAG_NEUTRAL } from "@/lib/design/layout";
 const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
 
 export const Route = createFileRoute("/tms_/report_/status/$issueNumber")({
@@ -89,82 +95,105 @@ function TmsReportStatusPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen overflow-x-clip text-foreground">
       <SiteNav />
-      <main className="max-w-2xl mx-auto px-6 py-12 space-y-8">
-        {query.isLoading && <p className="text-sm text-muted-foreground">…</p>}
-        {query.isError && !query.data && (
-          <p className="text-sm text-destructive">{t("report.status.error")}</p>
-        )}
-        {query.data && (
-          <>
-            <div className="space-y-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                {query.data.issue.state === "open"
-                  ? t("report.status.badge.open")
-                  : t("report.status.badge.closed")}
-              </span>
-              <h1 className="text-2xl font-mono font-bold">{query.data.issue.title}</h1>
-              <a
-                href={query.data.issue.htmlUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="h-10 px-5 border border-border font-mono text-xs uppercase tracking-widest inline-flex items-center justify-center hover:bg-accent transition-colors rounded-sm"
-              >
-                {t("report.status.viewOnGithub")}
-              </a>
-            </div>
+      <main className={`${SITE_CONTAINER} pt-8 md:pt-10 pb-16 md:pb-20`}>
+        <BackLink href="/tms">{t("product.back.tms")}</BackLink>
 
-            <div className="space-y-4">
-              <h2 className="font-mono text-sm font-bold uppercase tracking-widest">
-                {t("report.status.comments.heading")}
-              </h2>
-              {query.data.comments.map((c) => (
-                <div key={c.id} className="border border-border p-4 text-sm">
-                  <div
-                    className="[&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-sm [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0"
-                    dangerouslySetInnerHTML={{ __html: c.bodyHtml }}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {isWithinWindow(query.data.issue) ? (
-              <div className="space-y-3">
-                <textarea
-                  value={draft}
-                  onChange={(e) => setDraft(e.target.value)}
-                  placeholder={t("report.status.comment.placeholder")}
-                  rows={4}
-                  className="w-full border border-border bg-background px-3 py-2 text-sm"
-                />
-                {error && (
-                  <p className="text-sm text-destructive">{t("report.status.comment.error")}</p>
+        <div className="mt-8">
+          {query.isLoading && (
+            <p role="status" className="text-sm text-muted-foreground">
+              <span aria-hidden="true">…</span>
+              <span className="sr-only">{t("notif.loading")}</span>
+            </p>
+          )}
+          {query.isError && !query.data && (
+            <p role="alert" className={`${ALERT_ERROR} max-w-2xl`}>
+              {t("report.status.error")}
+            </p>
+          )}
+          {query.data && (
+            /* Issue title and link beside the thread from lg up, so the page uses its width */
+            <div className={`${SPLIT_SECTION} lg:items-start`}>
+              <div className="lg:sticky lg:top-24">
+                {query.data.issue.state === "open" ? (
+                  <span className={TAG}>
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
+                    {t("report.status.badge.open")}
+                  </span>
+                ) : (
+                  <span className={TAG_NEUTRAL}>{t("report.status.badge.closed")}</span>
                 )}
-                <button
-                  onClick={submitComment}
-                  disabled={posting || draft.trim().length === 0}
-                  className="h-11 px-6 bg-primary text-primary-foreground font-mono font-bold text-xs uppercase tracking-widest hover:bg-foreground transition-colors rounded-sm disabled:opacity-50"
-                >
-                  {posting
-                    ? t("report.status.comment.submitting")
-                    : t("report.status.comment.submit")}
-                </button>
+                <h1 className="mt-4 text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-balance leading-tight">
+                  {query.data.issue.title}
+                </h1>
+                <div className="mt-6">
+                  <SketchButton href={query.data.issue.htmlUrl} external>
+                    {t("report.status.viewOnGithub")}
+                  </SketchButton>
+                </div>
               </div>
-            ) : (
-              <div className="border border-border p-6 space-y-2">
-                <p className="font-mono text-sm font-bold">{t("report.status.readonly.title")}</p>
-                <p className="text-sm text-muted-foreground">{t("report.status.readonly.body")}</p>
-                <a
-                  href="/tms/report"
-                  className="inline-block font-mono text-[10px] uppercase tracking-widest text-primary hover:underline"
-                >
-                  {t("report.status.readonly.cta")}
-                </a>
+
+              <div className="max-w-[70ch] space-y-10">
+                <section className="space-y-4 border-t border-border pt-10 lg:border-t-0 lg:pt-0">
+                  <SectionHeading title={t("report.status.comments.heading")} />
+                  {query.data.comments.map((c) => (
+                    <div
+                      key={c.id}
+                      className="rounded-lg border border-border bg-card p-4 md:p-5 text-sm leading-relaxed"
+                    >
+                      {/* GitHub-rendered markdown: links in brand, inline code in mono */}
+                      <div
+                        // design-allow-mono: only code elements of the comment body
+                        className="[&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-sm [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-brand/40 [&_a:hover]:decoration-brand [&_code]:font-mono [&_code]:text-[0.9em] [&_pre]:overflow-x-auto"
+                        dangerouslySetInnerHTML={{ __html: c.bodyHtml }}
+                      />
+                    </div>
+                  ))}
+                </section>
+
+                {isWithinWindow(query.data.issue) ? (
+                  <div className="space-y-4">
+                    <textarea
+                      value={draft}
+                      onChange={(e) => setDraft(e.target.value)}
+                      placeholder={t("report.status.comment.placeholder")}
+                      aria-label={t("report.status.comment.placeholder")}
+                      rows={4}
+                      className={TEXTAREA}
+                    />
+                    {error && (
+                      <p role="alert" className={ALERT_ERROR}>
+                        {t("report.status.comment.error")}
+                      </p>
+                    )}
+                    <SketchButton
+                      variant="primary"
+                      onClick={submitComment}
+                      disabled={posting || draft.trim().length === 0}
+                    >
+                      {posting
+                        ? t("report.status.comment.submitting")
+                        : t("report.status.comment.submit")}
+                    </SketchButton>
+                  </div>
+                ) : (
+                  <div className={`${NOTICE_CARD} space-y-2`}>
+                    <p className="text-base font-semibold tracking-[-0.01em]">
+                      {t("report.status.readonly.title")}
+                    </p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {t("report.status.readonly.body")}
+                    </p>
+                    <a href="/tms/report" className={`inline-block pt-2 ${LINK_BRAND}`}>
+                      {t("report.status.readonly.cta")}
+                    </a>
+                  </div>
+                )}
               </div>
-            )}
-          </>
-        )}
+            </div>
+          )}
+        </div>
       </main>
       <SiteFooter />
     </div>

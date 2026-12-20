@@ -1,43 +1,31 @@
 import { describe, expect, test } from "bun:test";
+import { Glob } from "bun";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..", "..");
 
-/** Files already restyled. Later tasks append their paths here. */
-export const RESTYLED_FILES: string[] = [
-  "src/styles.css",
-  "src/routes/__root.tsx",
+/**
+ * Guarded files: every .tsx component and route under src except the shadcn
+ * primitives in `src/components/ui/` and test files, plus the design-system .ts
+ * modules listed below.
+ */
+const GUARDED_TS: string[] = [
   "src/lib/design/cta.ts",
-  "src/components/BrandType.tsx",
-  "src/components/MobileMenu.tsx",
-  "src/components/home/CodeBackdrop.tsx",
-  "src/components/sketch/MarkerText.tsx",
-  "src/components/design/Eyebrow.tsx",
-  "src/components/design/SectionHeading.tsx",
-  "src/components/SiteNav.tsx",
-  "src/components/Toggles.tsx",
-  "src/components/SiteFooter.tsx",
-  "src/routes/index.tsx",
-  "src/components/home/HomeHero.tsx",
-  "src/components/home/ProductShowcase.tsx",
-  "src/components/ScreenshotCarousel.tsx",
-  "src/components/home/ToolCards.tsx",
-  "src/components/home/BlogGrid.tsx",
+  "src/lib/design/form.ts",
+  "src/lib/design/layout.ts",
   "src/lib/home-proof.ts",
   "src/components/sketch/useDrawOnView.ts",
   "src/components/sketch/wobble.ts",
-  "src/components/sketch/Highlight.tsx",
-  "src/components/sketch/PencilFrame.tsx",
-  "src/components/sketch/PenNote.tsx",
-  "src/components/sketch/MarkerCircle.tsx",
-  "src/components/sketch/ConstructionLines.tsx",
-  "src/components/sketch/PenCheck.tsx",
-  "src/components/sketch/RobotSketch.tsx",
   "src/components/sketch/variation.ts",
-  "src/components/sketch/SketchButton.tsx",
-  "src/components/home/StickyHeading.tsx",
 ];
+
+function guardedFiles(): string[] {
+  const tsx = [...new Glob("src/**/*.tsx").scanSync({ cwd: ROOT })]
+    .map((f) => f.split("\\").join("/"))
+    .filter((f) => !f.startsWith("src/components/ui/") && !/\.test\.tsx$/.test(f));
+  return [...tsx.sort(), ...GUARDED_TS];
+}
 
 const CTA_FILE = "src/lib/design/cta.ts";
 
@@ -97,7 +85,7 @@ describe("design guard", () => {
     expect(css).toContain('--font-sans: "Geist"');
     expect(css).toContain('--font-mono: "Geist Mono"');
     expect(css).toContain('--font-hand: "Caveat"');
-    for (const token of ["paper", "pencil", "pen", "highlighter", "sticky", "sticky-ink"]) {
+    for (const token of ["paper", "pencil", "pen", "highlighter"]) {
       expect(css.match(new RegExp(`--${token}:`, "g"))?.length).toBe(2);
       expect(css).toContain(`--color-${token}: var(--${token})`);
     }
@@ -114,10 +102,17 @@ describe("design guard", () => {
     expect(root).not.toContain("JetBrains");
   });
 
-  test("restyled tsx files use no blueprint classes", () => {
+  test("guard covers every component and route", () => {
+    const files = guardedFiles();
+    expect(files).toContain("src/routes/__root.tsx");
+    expect(files).toContain("src/components/NotificationBell.tsx");
+    expect(files.some((f) => f.startsWith("src/components/ui/"))).toBe(false);
+    expect(files.length).toBeGreaterThan(40);
+  });
+
+  test("components and routes use no blueprint classes", () => {
     const problems: string[] = [];
-    for (const file of RESTYLED_FILES) {
-      if (!/\.tsx?$/.test(file)) continue;
+    for (const file of guardedFiles()) {
       const path = join(ROOT, file);
       if (!existsSync(path)) {
         problems.push(`${file}: file not found`);
@@ -125,9 +120,20 @@ describe("design guard", () => {
       }
       problems.push(...findViolations(file, readFileSync(path, "utf8")));
     }
-    if (existsSync(join(ROOT, CTA_FILE))) {
-      problems.push(...findViolations(CTA_FILE, readFileSync(join(ROOT, CTA_FILE), "utf8")));
-    }
     expect(problems).toEqual([]);
+  });
+
+  test("oauth proxy keeps mono on code tokens", () => {
+    const sources = [readFileSync(join(ROOT, "src/routes/tms-oauth-proxy.tsx"), "utf8")];
+    const marked = sources.some((source) => {
+      const lines = source.split("\n");
+      return lines.some(
+        (line, i) =>
+          /(?<![\w-])font-mono(?![\w-])/.test(line) &&
+          (line.includes("design-allow-mono") ||
+            (lines[i - 1] ?? "").includes("design-allow-mono")),
+      );
+    });
+    expect(marked).toBe(true);
   });
 });

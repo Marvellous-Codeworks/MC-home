@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
+import { BLOG_RSS_URL } from "./links";
 
-const BLOG_RSS_URL = "https://kb.marvellouscode.works/blog/rss.xml";
 const MAX_POSTS = 3;
 
 export interface BlogPost {

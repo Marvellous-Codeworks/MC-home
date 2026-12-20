@@ -2,7 +2,12 @@ import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Eyebrow } from "./Eyebrow";
 import { SectionHeading } from "./SectionHeading";
-import { CTA_EDGE, CTA_PRIMARY, CTA_SECONDARY, LINK_BRAND } from "../../lib/design/cta";
+import {
+  CTA_SKETCH_FRAMED,
+  CTA_SKETCH_PRIMARY,
+  CTA_SKETCH_SM,
+  LINK_BRAND,
+} from "../../lib/design/cta";
 
 describe("design building blocks", () => {
   test("Eyebrow renders dot by default", () => {
@@ -24,9 +29,9 @@ describe("design building blocks", () => {
   });
 
   test("CTA classes follow spec", () => {
-    expect(CTA_PRIMARY).toContain("bg-primary");
-    expect(CTA_PRIMARY).toContain("rounded-md");
-    for (const c of [CTA_PRIMARY, CTA_SECONDARY, LINK_BRAND, CTA_EDGE]) {
+    expect(CTA_SKETCH_PRIMARY).toContain("bg-foreground");
+    expect(CTA_SKETCH_SM).toContain("rounded-md");
+    for (const c of [CTA_SKETCH_PRIMARY, CTA_SKETCH_FRAMED, CTA_SKETCH_SM, LINK_BRAND]) {
       for (const bad of ["uppercase", "font-mono", "rounded-full", "tracking-widest"]) {
         expect(c).not.toContain(bad);
       }

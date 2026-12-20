@@ -183,6 +183,19 @@ const en: Dict = {
   "notif.mark_all": "Mark all as read",
   "notif.read_more": "Read more →",
   "notif.loading": "Loading…",
+  "notif.error": "Couldn't load announcements.",
+  "lightbox.close": "Close",
+  "lightbox.prev": "Previous screenshot",
+  "lightbox.next": "Next screenshot",
+  "carousel.goto": "Go to screenshot {n}",
+  "gallery.open": "Open {title}",
+  "notfound.title": "Page not found",
+  "notfound.body": "The page you're looking for doesn't exist or has been moved.",
+  "notfound.home": "Go home",
+  "error.title": "This page didn't load",
+  "error.body": "Something went wrong on our end. You can try refreshing or head back home.",
+  "error.retry": "Try again",
+  "error.home": "Go home",
 
   "blog.section": "Latest from the blog",
   "blog.cta.all": "All posts →",
@@ -192,7 +205,10 @@ const en: Dict = {
 
   "product.back.extensions": "← All extensions",
   "product.back.tools": "← All tools",
+  "product.back.tms": "← The Marvellous Suspender",
+  "legal.toc.heading": "On this page",
   "product.features": "Key Features",
+  "product.screenshots": "Screenshots",
   "product.learnMore": "Learn More",
   "product.changelog": "What's new in {version}",
   "product.changelog.released": "Released {date}",
@@ -449,6 +465,19 @@ const it: Dict = {
   "notif.mark_all": "Segna tutto come letto",
   "notif.read_more": "Leggi l'articolo →",
   "notif.loading": "Caricamento…",
+  "notif.error": "Impossibile caricare gli annunci.",
+  "lightbox.close": "Chiudi",
+  "lightbox.prev": "Screenshot precedente",
+  "lightbox.next": "Screenshot successivo",
+  "carousel.goto": "Vai allo screenshot {n}",
+  "gallery.open": "Apri {title}",
+  "notfound.title": "Pagina non trovata",
+  "notfound.body": "La pagina che cerchi non esiste o è stata spostata.",
+  "notfound.home": "Torna alla home",
+  "error.title": "La pagina non si è caricata",
+  "error.body": "Qualcosa è andato storto da parte nostra. Prova a ricaricare o torna alla home.",
+  "error.retry": "Riprova",
+  "error.home": "Torna alla home",
 
   "blog.section": "Dal blog",
   "blog.cta.all": "Tutti gli articoli →",
@@ -458,7 +487,10 @@ const it: Dict = {
 
   "product.back.extensions": "← Tutte le estensioni",
   "product.back.tools": "← Tutti gli strumenti",
+  "product.back.tms": "← The Marvellous Suspender",
+  "legal.toc.heading": "In questa pagina",
   "product.features": "Caratteristiche principali",
+  "product.screenshots": "Screenshot",
   "product.learnMore": "Scopri di più",
   "product.changelog": "Novità della {version}",
   "product.changelog.released": "Pubblicata il {date}",
@@ -557,8 +589,16 @@ const localeStore = createLocalStorageStore<Locale>(
   "en",
 );
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const locale = localeStore.useValue();
+export function I18nProvider({
+  children,
+  locale: forced,
+}: {
+  children: ReactNode;
+  /** Fixed language, ignoring the saved one (tests). */
+  locale?: Locale;
+}) {
+  const stored = localeStore.useValue();
+  const locale = forced ?? stored;
 
   const value = useMemo<I18nCtx>(() => {
     const dict = dicts[locale];

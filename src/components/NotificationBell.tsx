@@ -4,8 +4,10 @@ import { useServerFn } from "@tanstack/react-start";
 import { Bell } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NAV_ICON_BUTTON } from "@/lib/design/layout";
+import { LINK_BRAND } from "@/lib/design/cta";
 import { getBlogNotifications, type BlogNotification } from "@/lib/blog-notifications.functions";
 import { useI18n } from "@/lib/i18n";
+import { formatDate } from "@/lib/format-date";
 import { createLocalStorageStore } from "@/lib/local-storage-store";
 
 const STORAGE_KEY = "mc.notif.read";
@@ -29,22 +31,17 @@ const readIdsStore = createLocalStorageStore<ReadonlySet<string>>(
   EMPTY_IDS,
 );
 
-function formatDate(dateStr: string): string {
-  try {
-    const d = new Date(dateStr);
-    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-  } catch {
-    return "";
-  }
-}
-
 export function NotificationBell() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const fetchNotifs = useServerFn(getBlogNotifications);
   const readIds = readIdsStore.useValue();
   const [open, setOpen] = useState(false);
 
-  const { data: posts = [], isLoading } = useQuery<BlogNotification[]>({
+  const {
+    data: posts = [],
+    isLoading,
+    isError,
+  } = useQuery<BlogNotification[]>({
     queryKey: ["blog-notifications"],
     queryFn: () => fetchNotifs(),
     staleTime: STALE_MS,
@@ -80,80 +77,86 @@ export function NotificationBell() {
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" sideOffset={8} className="w-96 sm:w-[26rem] p-0 overflow-hidden">
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-foreground">
+      <PopoverContent
+        align="end"
+        sideOffset={8}
+        collisionPadding={12}
+        className="paper-panel w-[min(26rem,calc(100vw-1.5rem))] p-0 overflow-hidden bg-paper"
+      >
+        <div className="flex items-center justify-between gap-4 px-4 py-3 border-b border-border">
+          <span className="text-sm font-semibold tracking-[-0.01em] text-foreground">
             {t("notif.label")}
           </span>
           {unreadCount > 0 && (
             <button
+              type="button"
               onClick={markAllRead}
-              className="font-mono text-[10px] text-muted-foreground hover:text-primary transition-colors"
+              className="-mx-1 rounded-sm px-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               {t("notif.mark_all")}
             </button>
           )}
         </div>
 
-        {/* Body */}
         <div className="divide-y divide-border max-h-[70vh] overflow-y-auto">
           {isLoading ? (
-            <p className="px-4 py-6 font-mono text-xs text-muted-foreground text-center">
+            <p role="status" className="px-4 py-8 text-sm text-muted-foreground text-center">
               {t("notif.loading")}
             </p>
+          ) : isError ? (
+            <p role="alert" className="px-4 py-8 text-sm text-muted-foreground text-center">
+              {t("notif.error")}
+            </p>
           ) : posts.length === 0 ? (
-            <p className="px-4 py-6 font-mono text-xs text-muted-foreground text-center">
+            <p className="px-4 py-8 text-sm text-muted-foreground text-center">
               {t("notif.empty")}
             </p>
           ) : (
             posts.map((post) => {
               const isUnread = !readIds.has(post.id);
+              const follow = () => {
+                markRead(post.id);
+                setOpen(false);
+              };
               return (
                 <div
                   key={post.id}
-                  className={`px-4 py-3 transition-colors ${isUnread ? "bg-primary/5" : ""}`}
+                  data-unread={isUnread || undefined}
+                  className={`flex items-start gap-3 px-4 py-3.5 ${isUnread ? "bg-muted/40" : ""}`}
                 >
-                  <div className="flex items-start gap-2">
-                    {isUnread && (
-                      <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary" />
+                  <span
+                    aria-hidden="true"
+                    className={`mt-[7px] size-1.5 shrink-0 rounded-full ${isUnread ? "bg-brand" : ""}`}
+                  />
+                  <div className="min-w-0">
+                    <a
+                      href={post.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={follow}
+                      className={`rounded-sm text-sm leading-snug line-clamp-2 text-foreground hover:text-brand transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand ${isUnread ? "font-semibold" : "font-medium"}`}
+                    >
+                      {post.title}
+                    </a>
+                    {post.date && (
+                      <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                        {formatDate(post.date, locale)}
+                      </p>
                     )}
-                    <div className={isUnread ? "" : "pl-3.5"}>
-                      <a
-                        href={post.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={() => {
-                          markRead(post.id);
-                          setOpen(false);
-                        }}
-                        className="font-mono text-[11px] font-semibold text-foreground hover:text-primary leading-snug line-clamp-2 transition-colors"
-                      >
-                        {post.title}
-                      </a>
-                      {post.date && (
-                        <p className="font-mono text-[9px] text-muted-foreground/70 mt-0.5">
-                          {formatDate(post.date)}
-                        </p>
-                      )}
-                      {post.excerpt && (
-                        <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed line-clamp-5">
-                          {post.excerpt}
-                        </p>
-                      )}
-                      <a
-                        href={post.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={() => {
-                          markRead(post.id);
-                          setOpen(false);
-                        }}
-                        className="inline-block mt-2 font-mono text-[10px] text-primary hover:underline"
-                      >
-                        {t("notif.read_more")}
-                      </a>
-                    </div>
+                    {post.excerpt && (
+                      <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                    )}
+                    <a
+                      href={post.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={follow}
+                      className={`inline-block mt-2 rounded-sm ${LINK_BRAND} outline-none focus-visible:ring-2 focus-visible:ring-brand`}
+                    >
+                      {t("notif.read_more")}
+                    </a>
                   </div>
                 </div>
               );

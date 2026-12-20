@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getIssueWithComments } from "@/lib/report-github";
 import { verifyReporterToken } from "@/lib/report-token";
-import { TMS_REPO } from "@/lib/tms-repo";
+import { TMS_REPO } from "@/lib/links";
 
 export const Route = createFileRoute("/api/report/status/$issueNumber")({
   server: {

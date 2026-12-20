@@ -4,18 +4,92 @@ import { formatCompact, formatThousands, formatUsersTotal, type Proof } from "@/
 import { Highlight } from "@/components/sketch/Highlight";
 import { PenNote } from "@/components/sketch/PenNote";
 import { MarkerCircle } from "@/components/sketch/MarkerCircle";
-import { RobotReveal } from "@/components/sketch/RobotSketch";
+import { RobotReveal, type Companion } from "@/components/sketch/RobotSketch";
 import { SketchButton } from "@/components/sketch/SketchButton";
-import { ROBOT_SKETCH_WAVING } from "@/components/sketch/robot-sketch-waving";
-import { ROBOT_SKETCH_LOTUS } from "@/components/sketch/robot-sketch-lotus";
+import { ROBOT_SKETCH_ALT } from "@/components/sketch/robot-sketch-alt";
+import { ROBOT_SKETCH_DOCTOR } from "@/components/sketch/robot-sketch-doctor";
+import { ROBOT_SKETCH_OOPS } from "@/components/sketch/robot-sketch-oops";
+import { ROBOT_SKETCH_SLEEPING } from "@/components/sketch/robot-sketch-sleeping";
+import { ROBOT_SKETCH_VACATION } from "@/components/sketch/robot-sketch-vacation";
 import mascot from "@/assets/suspendy-guy-success.webp";
-import mascotWaving from "@/assets/suspendy-guy.webp";
-import mascotZen from "@/assets/suspendy-guy-lotus.webp";
+import mascotAlt from "@/assets/suspendy-guy-alt.webp";
+import mascotDoctor from "@/assets/suspendy-guy-doctor.webp";
+import mascotOops from "@/assets/suspendy-guy-oops.webp";
+import mascotSleeping from "@/assets/suspendy-guy-sleeping.webp";
+import mascotVacation from "@/assets/suspendy-guy-vacation.webp";
 
-/** The other poses on the ring, scaled to match the cheering one, with their line art. */
-const MASCOT_POSES = [
-  { src: mascotWaving, scale: 0.8, sketch: ROBOT_SKETCH_WAVING },
-  { src: mascotZen, scale: 0.84, sketch: ROBOT_SKETCH_LOTUS },
+/**
+ * The mascot's crew round the front pose (units of a 440 box, scaled to the real one; see RobotReveal):
+ * each its own size and ground line, out of focus so the front pose holds the scene,
+ * blurrier and a touch fainter the further back they stand. Between lg and xl the
+ * hero is narrower: the cast is smaller and the companions furthest out stay hidden
+ * (`from`), so nobody reaches the copy.
+ */
+const MASCOT_CREW: Companion[] = [
+  // The doctor, just behind on the right, thermometer toward the hero.
+  {
+    src: mascotDoctor,
+    sketch: ROBOT_SKETCH_DOCTOR,
+    size: 0.66,
+    x: 405,
+    ground: 392,
+    foot: 0.968,
+    flip: true,
+    blur: 0.6,
+    z: 4,
+  },
+  // Asleep on a pillow at the hero's feet, on the left.
+  {
+    src: mascotSleeping,
+    sketch: ROBOT_SKETCH_SLEEPING,
+    size: 0.62,
+    x: 30,
+    ground: 400,
+    foot: 0.943,
+    blur: 0.9,
+    z: 3,
+  },
+  // Behind the sleeper, scratching its head at it.
+  {
+    src: mascotOops,
+    sketch: ROBOT_SKETCH_OOPS,
+    size: 0.36,
+    x: 112,
+    ground: 322,
+    foot: 0.995,
+    flip: true,
+    opacity: 0.9,
+    blur: 1.5,
+    from: 1280,
+    z: 1,
+  },
+  // On holiday further back on the left, drink raised toward the hero.
+  {
+    src: mascotVacation,
+    sketch: ROBOT_SKETCH_VACATION,
+    size: 0.54,
+    x: -30,
+    ground: 362,
+    foot: 0.952,
+    flip: true,
+    opacity: 0.95,
+    blur: 1.2,
+    from: 1100,
+    z: 2,
+  },
+  // Hands on hips, furthest back.
+  {
+    src: mascotAlt,
+    sketch: ROBOT_SKETCH_ALT,
+    size: 0.42,
+    x: 415,
+    ground: 262,
+    foot: 0.956,
+    opacity: 0.9,
+    blur: 1.5,
+    from: 1280,
+    z: 1,
+  },
 ];
 
 export interface HeroProofState {
@@ -58,10 +132,11 @@ function ProofItem({
 export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofState) {
   const { t } = useI18n();
   return (
-    <header id="hero" className="pt-8 md:pt-10 pb-14 md:pb-16">
+    <header id="hero" className="overflow-x-clip pt-8 md:pt-10 pb-14 md:pb-16">
       <div className={SITE_CONTAINER}>
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
-          <div>
+          {/* Copy above the mascot crew, which may reach behind it */}
+          <div className="relative z-10">
             <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">
               {t("hero.title.a")}
               <Highlight delay={350}>{t("hero.title.b")}</Highlight>
@@ -108,7 +183,12 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
           </div>
           <div aria-hidden className="relative hidden lg:flex items-center justify-center">
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-warm opacity-50 blur-3xl dark:opacity-15" />
-            <RobotReveal src={mascot} poses={MASCOT_POSES} className="h-[440px] w-[440px]" />
+            <RobotReveal
+              src={mascot}
+              companions={MASCOT_CREW}
+              companionsFrom={1024}
+              className="h-[360px] w-[360px] xl:h-[480px] xl:w-[480px]"
+            />
           </div>
         </div>
       </div>
