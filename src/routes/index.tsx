@@ -7,6 +7,8 @@ import { BlogCarousel } from "@/components/BlogCarousel";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SectionHeading } from "@/components/design/SectionHeading";
+import { CTA_PRIMARY, LINK_BRAND } from "@/lib/design/cta";
 import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { useSmoothAnchorScroll } from "@/hooks/use-smooth-anchor-scroll";
@@ -123,7 +125,7 @@ function Index() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
+    <div className="min-h-screen bg-background text-foreground">
       <SiteNav extensionsHref="#extensions" toolsHref="#tools" />
 
       <HeroCarousel />
@@ -131,16 +133,15 @@ function Index() {
       <main>
         {/* Blog carousel */}
         <section className="max-w-6xl mx-auto px-6 py-24 border-t border-border">
-          <div className="flex items-baseline justify-between gap-4 mb-10">
-            <h2 className="font-mono text-sm font-bold text-primary uppercase tracking-widest">
-              {t("blog.section")}
-            </h2>
-            <a
-              href={BLOG_URL}
-              className="font-mono text-[10px] text-muted-foreground hover:text-primary transition-colors"
-            >
-              {t("blog.cta.all")}
-            </a>
+          <div className="mb-10">
+            <SectionHeading
+              title={t("blog.section")}
+              action={
+                <a href={BLOG_URL} className={LINK_BRAND}>
+                  {t("blog.cta.all")}
+                </a>
+              }
+            />
           </div>
           <BlogCarousel />
         </section>
@@ -151,12 +152,9 @@ function Index() {
           className="scroll-mt-24 max-w-6xl mx-auto px-6 pb-24 border-t border-border"
         >
           <div className="mb-10 pt-24">
-            <h2 className="font-mono text-sm font-bold text-primary uppercase tracking-widest">
-              {"// "}
-              {t("nav.extensions")}
-            </h2>
+            <SectionHeading title={t("nav.extensions")} />
           </div>
-          <div className="grid lg:grid-cols-2 lg:[grid-template-rows:repeat(6,auto)] gap-x-px bg-border border border-border overflow-hidden">
+          <div className="grid lg:grid-cols-2 lg:[grid-template-rows:repeat(6,auto)] gap-6">
             <ProductCard
               name={t("tgd.name")}
               description={t("tgd.description")}
@@ -225,7 +223,7 @@ function Index() {
                 className="animate-reveal"
                 style={{ animationDelay: `${400 + i * 50}ms` }}
               >
-                <h3 className="font-mono text-xs font-bold text-primary uppercase tracking-widest mb-4">
+                <h3 className="text-base font-semibold mb-4">
                   {p.n} // {p.t}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.b}</p>
@@ -240,21 +238,18 @@ function Index() {
           className="scroll-mt-24 max-w-6xl mx-auto px-6 pb-24 border-t border-border"
         >
           <div className="mb-10 pt-24">
-            <h2 className="font-mono text-sm font-bold text-primary uppercase tracking-widest">
-              {"// "}
-              {t("nav.tools")}
-            </h2>
+            <SectionHeading title={t("nav.tools")} />
           </div>
           <div className="space-y-6">
             {moreTools.map((tool) => (
               <div
                 key={tool.href}
-                className="border border-border p-8 lg:p-12 flex flex-col md:flex-row md:items-center gap-8"
+                className="rounded-lg border border-border p-8 lg:p-10 flex flex-col md:flex-row md:items-center gap-8"
               >
                 <div className="flex-1 space-y-3">
                   <img src={tool.icon} alt="" className="h-10 w-10 rounded-[6px]" />
-                  <h3 className="text-2xl font-mono font-bold tracking-tight">
-                    <a href={tool.href} className="hover:text-primary transition-colors">
+                  <h3 className="text-2xl font-semibold tracking-tight">
+                    <a href={tool.href} className="hover:text-brand transition-colors">
                       {tool.name}
                     </a>
                   </h3>
@@ -263,10 +258,7 @@ function Index() {
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 shrink-0 md:min-w-[200px]">
-                  <a
-                    href={tool.href}
-                    className="h-11 px-6 bg-primary text-primary-foreground font-mono font-bold text-xs uppercase tracking-widest flex items-center justify-center hover:bg-foreground transition-colors rounded-sm"
-                  >
+                  <a href={tool.href} className={CTA_PRIMARY}>
                     {t("product.learnMore")}
                   </a>
                 </div>
