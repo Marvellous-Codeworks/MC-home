@@ -1,4 +1,5 @@
 import { useI18n } from "@/lib/i18n";
+import { SITE_CONTAINER } from "@/lib/design/layout";
 import { formatCompact, formatThousands, formatUsersTotal, type Proof } from "@/lib/home-proof";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PenNote } from "@/components/sketch/PenNote";
@@ -52,8 +53,8 @@ function ProofItem({
 export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofState) {
   const { t } = useI18n();
   return (
-    <header id="hero" className="px-6 pt-8 md:pt-10 pb-14 md:pb-16">
-      <div className="max-w-6xl mx-auto">
+    <header id="hero" className="pt-8 md:pt-10 pb-14 md:pb-16">
+      <div className={SITE_CONTAINER}>
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
           <div>
             <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">

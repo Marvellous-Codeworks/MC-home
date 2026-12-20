@@ -12,6 +12,7 @@ import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { ToolCards } from "@/components/home/ToolCards";
 import { BlogGrid } from "@/components/home/BlogGrid";
 import { LINK_BRAND } from "@/lib/design/cta";
+import { SITE_CONTAINER } from "@/lib/design/layout";
 import { aggregateProof } from "@/lib/home-proof";
 import { getExtensionStats } from "@/lib/extension-stats.functions";
 import { getGithubStats } from "@/lib/github-stats.functions";
@@ -91,12 +92,8 @@ function HomeSection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 px-6">
-      <div
-        className={`max-w-6xl mx-auto py-14 md:py-16 ${divider ? "border-t border-border" : ""}`}
-      >
-        {children}
-      </div>
+    <section id={id} className={`scroll-mt-24 ${SITE_CONTAINER}`}>
+      <div className={`py-14 md:py-16 ${divider ? "border-t border-border" : ""}`}>{children}</div>
     </section>
   );
 }
@@ -225,8 +222,8 @@ function Index() {
         </HomeSection>
 
         {/* Principles: a quiet full-width band right under the products */}
-        <section className="bg-muted/40 px-6 py-12">
-          <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 md:gap-12">
+        <section className="bg-muted/40 py-12">
+          <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-10 md:gap-12`}>
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
