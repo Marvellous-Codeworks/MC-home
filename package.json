@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "test:live": "bun test --timeout=30000 ./tests/live/data-sources.live.ts",
     "format": "prettier --write ."
   },
   "dependencies": {
