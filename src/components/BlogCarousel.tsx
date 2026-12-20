@@ -25,14 +25,14 @@ function BlogPostCard({ post, readLabel }: { post: BlogPost; readLabel: string }
       href={post.url}
       target="_blank"
       rel="noreferrer"
-      className="group flex flex-col gap-4 h-full p-8 bg-background border border-border hover:border-primary/40 transition-colors"
+      className="group flex flex-col gap-4 h-full p-6 rounded-lg bg-card border border-border hover:border-foreground/30 transition-colors"
     >
       {post.date && (
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {formatDate(post.date)}
         </span>
       )}
-      <h3 className="font-mono text-base font-bold leading-snug text-foreground group-hover:text-primary transition-colors line-clamp-3">
+      <h3 className="text-base font-semibold tracking-[-0.01em] leading-snug text-foreground line-clamp-3">
         {post.title}
       </h3>
       {post.excerpt && (
@@ -40,7 +40,7 @@ function BlogPostCard({ post, readLabel }: { post: BlogPost; readLabel: string }
           {post.excerpt}
         </p>
       )}
-      <span className="font-mono text-[10px] text-primary mt-auto">{readLabel}</span>
+      <span className="text-sm font-medium text-brand mt-auto group-hover:underline underline-offset-4">{readLabel}</span>
     </a>
   );
 }
@@ -65,11 +65,11 @@ export function BlogCarousel() {
   const { selected: current, snapCount, canScrollPrev, canScrollNext } = useEmblaState(emblaApi);
 
   if (isLoading) {
-    return <p className="font-mono text-xs text-muted-foreground py-8">{t("blog.loading")}</p>;
+    return <p className="text-sm text-muted-foreground py-8">{t("blog.loading")}</p>;
   }
 
   if (posts.length === 0) {
-    return <p className="font-mono text-xs text-muted-foreground py-8">{t("blog.empty")}</p>;
+    return <p className="text-sm text-muted-foreground py-8">{t("blog.empty")}</p>;
   }
 
   return (
@@ -96,7 +96,7 @@ export function BlogCarousel() {
             onClick={() => emblaApi?.scrollPrev()}
             disabled={!canScrollPrev}
             aria-label="Previous post"
-            className="h-7 w-7 flex items-center justify-center border border-border text-foreground disabled:opacity-30 hover:border-primary hover:text-primary transition-colors"
+            className="h-7 w-7 flex items-center justify-center rounded-md border border-border text-foreground disabled:opacity-30 hover:bg-muted transition-colors"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path
@@ -111,7 +111,7 @@ export function BlogCarousel() {
             onClick={() => emblaApi?.scrollNext()}
             disabled={!canScrollNext}
             aria-label="Next post"
-            className="h-7 w-7 flex items-center justify-center border border-border text-foreground disabled:opacity-30 hover:border-primary hover:text-primary transition-colors"
+            className="h-7 w-7 flex items-center justify-center rounded-md border border-border text-foreground disabled:opacity-30 hover:bg-muted transition-colors"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path
@@ -138,7 +138,7 @@ export function BlogCarousel() {
                 aria-hidden="true"
                 className={
                   "h-1 transition-all rounded-full " +
-                  (i === current ? "w-4 bg-primary" : "w-1 bg-foreground/30 hover:bg-foreground/60")
+                  (i === current ? "w-4 bg-brand" : "w-1 bg-border hover:bg-muted-foreground/50")
                 }
               />
             </button>

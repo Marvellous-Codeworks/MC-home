@@ -14,6 +14,8 @@ export const RESTYLED_FILES: string[] = [
   "src/components/SiteNav.tsx",
   "src/components/SiteFooter.tsx",
   "src/components/HeroCarousel.tsx",
+  "src/components/ProductCard.tsx",
+  "src/components/BlogCarousel.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";
