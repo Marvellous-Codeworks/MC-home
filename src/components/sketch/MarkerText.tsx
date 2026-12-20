@@ -3,8 +3,8 @@ import { sketchDelay, useDrawOnView } from "./useDrawOnView";
 import { vary } from "./variation";
 
 /**
- * Text gone over with a highlighter, line by line: every wrapped line gets its own
- * marker band (the background is cloned per line box) with a solid paper layer under
+ * Text on an inverted marker, line by line (ink band and paper text on light, washed
+ * white band and ink text on dark): every wrapped line gets its own band (the background is cloned per line box) with a solid paper layer under
  * it, so whatever is behind the text (the scrolling code) never shows through the
  * glyphs. Two passes, like the hero Highlight: a full band, then a quicker stroke
  * along the bottom. Seeded height offset and timing per instance; final state with

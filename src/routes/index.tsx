@@ -223,7 +223,7 @@ function Index() {
           </div>
         </HomeSection>
 
-        {/* Principles: texts gone over with a highlighter, over a band of scrolling code */}
+        {/* Principles: texts on inverted marker bands, over a band of scrolling code */}
         <section className="relative isolate overflow-hidden bg-muted/40 py-16 md:py-20">
           <CodeBackdrop className="-z-10" />
           <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-12`}>
@@ -233,15 +233,17 @@ function Index() {
               { n: "03", t: t("trust.03.t"), b: t("trust.03.b") },
             ].map((p, i) => (
               <div key={p.n} className="max-w-[26ch]">
-                <span className="flex items-center gap-2 text-sm text-muted-foreground dark:text-foreground tabular-nums">
+                <span className="flex items-center gap-2 text-sm tabular-nums">
                   <MarkerText delay={i * 300}>{p.n}</MarkerText>
                   <PenCheck delay={800 + i * 300} className="-mt-1" />
                 </span>
-                <h3 className="mt-2 text-base font-semibold text-foreground">
+                <h3 className="mt-2 text-base font-semibold">
                   <MarkerText delay={i * 300 + 120}>{p.t}</MarkerText>
                 </h3>
-                <p className="mt-2 text-sm text-muted-foreground dark:text-foreground leading-relaxed">
-                  <MarkerText delay={i * 300 + 260}>{p.b}</MarkerText>
+                <p className="mt-2 text-sm leading-relaxed">
+                  <MarkerText delay={i * 300 + 260} className="sketch-marker-soft">
+                    {p.b}
+                  </MarkerText>
                 </p>
               </div>
             ))}
