@@ -11,9 +11,9 @@ const en: Dict = {
   "nav.docs": "Docs",
   "nav.blog": "Blog",
   "nav.github": "GitHub",
-  "hero.title.a": "RECLAIM YOUR ",
-  "hero.title.b": "BROWSER",
-  "hero.title.c": " MEMORY.",
+  "hero.title.a": "Reclaim your ",
+  "hero.title.b": "browser",
+  "hero.title.c": " memory.",
   "hero.carousel.label": "Marvellous Codeworks products",
   "hero.tab.ext.t": "Extensions",
   "hero.tab.ext.b": "Tab memory",
@@ -23,15 +23,15 @@ const en: Dict = {
   "hero.ext.subtitle":
     "Suspend or discard the tabs you aren't using, and give your browser its memory back without losing your place.",
   "hero.logdrop.eyebrow": "Open source // Self-hostable",
-  "hero.logdrop.title.a": "SHARE LOGS WITHOUT ",
-  "hero.logdrop.title.b": "GOING PUBLIC",
+  "hero.logdrop.title.a": "Share logs without ",
+  "hero.logdrop.title.b": "going public",
   "hero.logdrop.title.c": ".",
   "hero.logdrop.subtitle":
     "Anyone can upload text with no account. Only allow-listed maintainers can read it back, and every upload expires on its own.",
   "hero.proxy.eyebrow": "Open source // Self-hostable",
-  "hero.proxy.title.a": "KEEP ",
-  "hero.proxy.title.b": "SECRETS",
-  "hero.proxy.title.c": " OUT OF EXTENSIONS.",
+  "hero.proxy.title.a": "Keep ",
+  "hero.proxy.title.b": "secrets",
+  "hero.proxy.title.c": " out of extensions.",
   "hero.proxy.subtitle":
     "A tiny Cloudflare Worker that brokers Google OAuth token exchanges, so your browser extension never has to ship its secret.",
   "hero.proxy.flow.a.t": "Extension",
@@ -266,9 +266,9 @@ const it: Dict = {
   "nav.docs": "Documentazione",
   "nav.blog": "Blog",
   "nav.github": "GitHub",
-  "hero.title.a": "LIBERA LA ",
-  "hero.title.b": "MEMORIA",
-  "hero.title.c": " DEL TUO BROWSER.",
+  "hero.title.a": "Libera la ",
+  "hero.title.b": "memoria",
+  "hero.title.c": " del tuo browser.",
   "hero.carousel.label": "Prodotti Marvellous Codeworks",
   "hero.tab.ext.t": "Estensioni",
   "hero.tab.ext.b": "Memoria delle schede",
@@ -278,15 +278,15 @@ const it: Dict = {
   "hero.ext.subtitle":
     "Sospendi o scarta le schede che non usi e restituisci memoria al browser, senza perdere il punto in cui eri.",
   "hero.logdrop.eyebrow": "Open source // Autospitabile",
-  "hero.logdrop.title.a": "CONDIVIDI I LOG SENZA ",
-  "hero.logdrop.title.b": "RENDERLI PUBBLICI",
+  "hero.logdrop.title.a": "Condividi i log senza ",
+  "hero.logdrop.title.b": "renderli pubblici",
   "hero.logdrop.title.c": ".",
   "hero.logdrop.subtitle":
     "Chiunque può caricare testo senza account. Solo i manutentori autorizzati possono rileggerlo, e ogni caricamento scade da solo.",
   "hero.proxy.eyebrow": "Open source // Autospitabile",
   "hero.proxy.title.a": "I ",
-  "hero.proxy.title.b": "SECRET",
-  "hero.proxy.title.c": " FUORI DALL'ESTENSIONE.",
+  "hero.proxy.title.b": "secret",
+  "hero.proxy.title.c": " fuori dall'estensione.",
   "hero.proxy.subtitle":
     "Un piccolo Cloudflare Worker che gestisce lo scambio di token OAuth con Google, così la tua estensione non deve mai distribuire il secret.",
   "hero.proxy.flow.a.t": "Estensione",
@@ -519,7 +519,7 @@ const it: Dict = {
   "tms.legal.report": "Segnala un problema",
 };
 
-const dicts: Record<Locale, Dict> = { en, it };
+export const dicts: Record<Locale, Dict> = { en, it };
 
 interface I18nCtx {
   locale: Locale;
