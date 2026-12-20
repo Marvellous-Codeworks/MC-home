@@ -5,6 +5,8 @@ import { useI18n } from "@/lib/i18n";
 import { formatCompact, formatThousands, formatUsersTotal } from "@/lib/home-proof";
 
 export interface StatsLineProps {
+  /** Show the store items (users, rating). Off for the tools, which are not in a store. */
+  store?: boolean;
   stats?: ExtensionStats;
   statsLoading?: boolean;
   github?: GithubStats;
@@ -43,7 +45,13 @@ const Skeleton = () => (
 );
 
 /** All stats in one muted row: values in ink, labels muted, items separated by a dot. */
-export function StatsLine({ stats, statsLoading, github, githubLoading }: StatsLineProps) {
+export function StatsLine({
+  store = true,
+  stats,
+  statsLoading,
+  github,
+  githubLoading,
+}: StatsLineProps) {
   const { t } = useI18n();
   const timeAgo = useTimeAgo();
   const v = (s: string) => <span className="font-medium text-foreground tabular-nums">{s}</span>;
@@ -59,7 +67,9 @@ export function StatsLine({ stats, statsLoading, github, githubLoading }: StatsL
       github.pushedAt == null);
 
   const items: MetaItem[] = [];
-  if (statsLoading && !stats) {
+  if (!store) {
+    // GitHub items only
+  } else if (statsLoading && !stats) {
     items.push({ key: "cws-loading", node: <Skeleton /> });
   } else {
     items.push({
