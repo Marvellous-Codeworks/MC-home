@@ -658,3 +658,20 @@
     opacity: 0;
   }
 }
+
+/* Mobile nav panel: the page paper and grain, with a soft drop under the header. */
+.mobile-menu {
+  background-image: var(--grain);
+  box-shadow: 0 14px 24px -18px color-mix(in oklab, var(--color-foreground) 35%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-menu:not([hidden]) {
+    animation: mobile-menu-in 180ms ease-out;
+  }
+}
+@keyframes mobile-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

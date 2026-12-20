@@ -1,4 +1,5 @@
 import { BrandInitials, BrandType } from "@/components/BrandType";
+import { MobileMenu } from "@/components/MobileMenu";
 import { NotificationBell } from "@/components/NotificationBell";
 import { LanguageToggle, ThemeToggle } from "@/components/Toggles";
 import { useI18n } from "@/lib/i18n";
@@ -72,6 +73,17 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
             <NotificationBell />
             <LanguageToggle />
             <ThemeToggle />
+            <MobileMenu
+              primary={[
+                { href: extensionsHref, label: t("nav.extensions") },
+                { href: toolsHref, label: t("nav.tools") },
+              ]}
+              secondary={[
+                { href: DOCS_URL, label: t("nav.docs") },
+                { href: BLOG_URL, label: t("nav.blog") },
+                { href: GITHUB_URL, label: t("nav.github"), external: true },
+              ]}
+            />
           </div>
         </div>
       </div>
