@@ -7,7 +7,7 @@ import { Highlight } from "@/components/sketch/Highlight";
 import { PenCheck } from "@/components/sketch/PenCheck";
 import { PenNote } from "@/components/sketch/PenNote";
 import { SketchButton } from "@/components/sketch/SketchButton";
-import { PageSection } from "@/components/extension/ExtensionPage";
+import { PageSection } from "@/components/page/PageSections";
 import { StatsLine } from "@/components/extension/StatsLine";
 import type { GithubStats } from "@/lib/github-stats.functions";
 import { SITE_CONTAINER } from "@/lib/design/layout";

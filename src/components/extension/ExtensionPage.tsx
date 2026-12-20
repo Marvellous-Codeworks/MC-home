@@ -1,11 +1,9 @@
-import type { ReactNode } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ScreenshotGallery } from "@/components/ScreenshotGallery";
 import { SectionHeading } from "@/components/design/SectionHeading";
+import { PageSection, ScreenshotsSection } from "@/components/page/PageSections";
 import { Eyebrow } from "@/components/design/Eyebrow";
 import { Highlight } from "@/components/sketch/Highlight";
-import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { PenCheck } from "@/components/sketch/PenCheck";
 import { PenNote } from "@/components/sketch/PenNote";
 import { SketchButton } from "@/components/sketch/SketchButton";
@@ -22,7 +20,7 @@ export interface ExtensionLink {
   label: string;
 }
 
-export interface ExtensionPageProps extends StatsLineProps {
+export interface ExtensionPageProps extends Omit<StatsLineProps, "store"> {
   /** Short category line above the title, written in pen. */
   eyebrow: string;
   name: string;
@@ -49,44 +47,6 @@ function formatDate(dateStr: string): string {
   } catch {
     return "";
   }
-}
-
-/** Same rhythm as the home sections: padding, and a hairline aligned with the content. */
-export function PageSection({
-  children,
-  divider = true,
-}: {
-  children: ReactNode;
-  divider?: boolean;
-}) {
-  return (
-    <section className={SITE_CONTAINER}>
-      <div className={`py-14 md:py-16 ${divider ? "border-t border-border" : ""}`}>{children}</div>
-    </section>
-  );
-}
-
-/** Screenshots: a sheet taped onto a pencil-framed card, as on the home extension cards. */
-export function ScreenshotsSection({ slides }: { slides: { src: string; alt: string }[] }) {
-  const { t } = useI18n();
-  return (
-    <PageSection>
-      <div className="mb-6">
-        <SectionHeading title={t("product.screenshots")} />
-      </div>
-      <PencilFrame className="rounded-md bg-card">
-        <div className="p-3 md:p-6">
-          <div className="relative rounded-sm border border-border bg-muted/40 p-2 md:p-3">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-foreground/5 bg-tape backdrop-blur-[1px]"
-            />
-            <ScreenshotGallery slides={slides} />
-          </div>
-        </div>
-      </PencilFrame>
-    </PageSection>
-  );
 }
 
 function LegalLinks({ links, delay = 0 }: { links: ExtensionLink[]; delay?: number }) {

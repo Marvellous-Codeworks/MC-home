@@ -67,32 +67,32 @@ export function StatsLine({
       github.pushedAt == null);
 
   const items: MetaItem[] = [];
-  if (!store) {
-    // GitHub items only
-  } else if (statsLoading && !stats) {
-    items.push({ key: "cws-loading", node: <Skeleton /> });
-  } else {
-    items.push({
-      key: "users",
-      node: (
-        <>
-          {v(formatUsers(stats?.usersLabel ?? null, stats?.users ?? null))} {t("card.users")}
-        </>
-      ),
-      tip: t("card.users.sub"),
-    });
-    items.push({
-      key: "rating",
-      node: (
-        <>
-          {v(stats?.rating != null ? `${stats.rating.toFixed(1)}★` : "—")}
-          {stats?.ratingCount != null
-            ? ` ${t("card.rating.sub", { n: formatThousands(stats.ratingCount) })}`
-            : null}
-        </>
-      ),
-      tip: t("card.rating"),
-    });
+  if (store) {
+    if (statsLoading && !stats) {
+      items.push({ key: "cws-loading", node: <Skeleton /> });
+    } else {
+      items.push({
+        key: "users",
+        node: (
+          <>
+            {v(formatUsers(stats?.usersLabel ?? null, stats?.users ?? null))} {t("card.users")}
+          </>
+        ),
+        tip: t("card.users.sub"),
+      });
+      items.push({
+        key: "rating",
+        node: (
+          <>
+            {v(stats?.rating != null ? `${stats.rating.toFixed(1)}★` : "—")}
+            {stats?.ratingCount != null
+              ? ` ${t("card.rating.sub", { n: formatThousands(stats.ratingCount) })}`
+              : null}
+          </>
+        ),
+        tip: t("card.rating"),
+      });
+    }
   }
 
   if (githubLoading && !github) {

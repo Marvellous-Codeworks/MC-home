@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ScreenshotsSection } from "@/components/extension/ExtensionPage";
+import { ScreenshotsSection } from "@/components/page/PageSections";
 import { ToolPage } from "@/components/tool/ToolPage";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { useI18n } from "@/lib/i18n";

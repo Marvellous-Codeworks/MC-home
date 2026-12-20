@@ -559,8 +559,16 @@ const localeStore = createLocalStorageStore<Locale>(
   "en",
 );
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const locale = localeStore.useValue();
+export function I18nProvider({
+  children,
+  locale: forced,
+}: {
+  children: ReactNode;
+  /** Fixed language, ignoring the saved one (tests). */
+  locale?: Locale;
+}) {
+  const stored = localeStore.useValue();
+  const locale = forced ?? stored;
 
   const value = useMemo<I18nCtx>(() => {
     const dict = dicts[locale];

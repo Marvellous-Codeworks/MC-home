@@ -46,6 +46,7 @@ export const RESTYLED_FILES: string[] = [
   "src/components/ScreenshotGallery.tsx",
   "src/components/ReleaseNotes.tsx",
   "src/components/tool/ToolPage.tsx",
+  "src/components/page/PageSections.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";

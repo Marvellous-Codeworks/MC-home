@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { SectionHeading } from "@/components/design/SectionHeading";
-import { PageSection } from "@/components/extension/ExtensionPage";
+import { PageSection } from "@/components/page/PageSections";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { ToolPage } from "@/components/tool/ToolPage";
 import { getGithubStats } from "@/lib/github-stats.functions";
