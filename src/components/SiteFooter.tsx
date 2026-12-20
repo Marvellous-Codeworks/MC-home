@@ -1,5 +1,6 @@
 import { useI18n } from "@/lib/i18n";
 import logo from "@/assets/marvellous-logo-opt.webp";
+import { SITE_CONTAINER } from "@/lib/design/layout";
 
 const DOCS_URL = "https://kb.marvellouscode.works/";
 const BLOG_URL = "https://kb.marvellouscode.works/blog";
@@ -39,8 +40,10 @@ export function SiteFooter() {
   const { t } = useI18n();
 
   return (
-    <footer className="border-t border-border bg-card py-20 px-6">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+    <footer className="border-t border-border bg-card py-20">
+      <div
+        className={`${SITE_CONTAINER} flex flex-col md:flex-row justify-between items-start gap-12`}
+      >
         <div className="space-y-6">
           <div className="flex items-center gap-2">
             <img src={logo} alt="" className="h-4 w-auto" />
@@ -87,13 +90,15 @@ export function SiteFooter() {
           />
         </div>
       </div>
-      <div className="max-w-7xl mx-auto mt-20 border-t border-border pt-8 space-y-4">
-        <span className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Marvellous Codeworks
-        </span>
-        <p className="text-xs text-muted-foreground leading-relaxed max-w-4xl">
-          {t("footer.copyright")}
-        </p>
+      <div className={`${SITE_CONTAINER} mt-20`}>
+        <div className="border-t border-border pt-8 space-y-4">
+          <span className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} Marvellous Codeworks
+          </span>
+          <p className="text-xs text-muted-foreground leading-relaxed max-w-4xl">
+            {t("footer.copyright")}
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -2,6 +2,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 import { LanguageToggle, ThemeToggle } from "@/components/Toggles";
 import { useI18n } from "@/lib/i18n";
 import logo from "@/assets/marvellous-logo-opt.webp";
+import { SITE_CONTAINER } from "@/lib/design/layout";
 
 const DOCS_URL = "https://kb.marvellouscode.works/";
 const BLOG_URL = "https://kb.marvellouscode.works/blog";
@@ -19,7 +20,7 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-paper/80 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between gap-4">
+      <div className={`${SITE_CONTAINER} h-18 flex items-center justify-between gap-4`}>
         <a href="/" className="flex items-center gap-3 min-w-0">
           <img src={logo} alt="" className="h-6 w-auto" />
           <span className="text-[15px] font-semibold tracking-[-0.01em] truncate">
