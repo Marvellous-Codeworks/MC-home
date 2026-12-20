@@ -31,6 +31,7 @@ export const RESTYLED_FILES: string[] = [
   "src/components/sketch/PenCheck.tsx",
   "src/components/sketch/RobotSketch.tsx",
   "src/components/sketch/variation.ts",
+  "src/components/sketch/SketchButton.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";

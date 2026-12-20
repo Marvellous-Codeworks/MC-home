@@ -7,6 +7,7 @@ import { Highlight } from "./Highlight";
 import { PenNote } from "./PenNote";
 import { PencilFrame } from "./PencilFrame";
 import { RobotReveal } from "./RobotSketch";
+import { SketchButton } from "./SketchButton";
 import { seeded, vary } from "./variation";
 
 type Fake = { dataset: Record<string, string> };
@@ -164,5 +165,19 @@ describe("sketch primitives markup", () => {
     for (const sel of selectors) expect(sel.startsWith(".sketch-js ")).toBe(true);
     const shell = readFileSync(join(root, "src/routes/__root.tsx"), "utf8");
     expect(shell).toContain("classList.add('sketch-js')");
+  });
+
+  test("SketchButton: primary edge is a decorative svg, the label stays a crisp link", () => {
+    const html = renderToStaticMarkup(
+      <SketchButton href="/tms" variant="primary">
+        Go
+      </SketchButton>,
+    );
+    expect(html).toMatch(/^<a href="\/tms"[^>]*focus-visible:outline/);
+    expect(html).toMatch(/<svg aria-hidden="true"/);
+    expect(html).toMatch(/<\/svg>Go<\/a>$/);
+    const secondary = renderToStaticMarkup(<SketchButton href="/tgd">Go</SketchButton>);
+    expect(secondary).toContain("sketch-rough");
+    expect(secondary).toMatch(/<a href="\/tgd"[^>]*>Go<\/a>/);
   });
 });

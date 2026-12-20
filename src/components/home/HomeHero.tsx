@@ -1,11 +1,10 @@
 import { useI18n } from "@/lib/i18n";
-import { CTA_PRIMARY, CTA_SKETCH } from "@/lib/design/cta";
 import { formatCompact, formatThousands, formatUsersTotal, type Proof } from "@/lib/home-proof";
 import { Highlight } from "@/components/sketch/Highlight";
-import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { PenNote } from "@/components/sketch/PenNote";
 import { MarkerCircle } from "@/components/sketch/MarkerCircle";
 import { RobotReveal } from "@/components/sketch/RobotSketch";
+import { SketchButton } from "@/components/sketch/SketchButton";
 import mascot from "@/assets/suspendy-guy-success.webp";
 
 export interface HeroProofState {
@@ -58,14 +57,12 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
               {t("hero.ext.subtitle")}
             </p>
             <div className="relative mt-8 flex flex-wrap items-center gap-3 md:pb-9">
-              <a href="/tms" className={CTA_PRIMARY}>
+              <SketchButton href="/tms" variant="primary">
                 {t("tms.name")}
-              </a>
-              <PencilFrame inline delay={600}>
-                <a href="/tgd" className={CTA_SKETCH}>
-                  {t("tgd.name")}
-                </a>
-              </PencilFrame>
+              </SketchButton>
+              <SketchButton href="/tgd" delay={600}>
+                {t("tgd.name")}
+              </SketchButton>
               <PenNote
                 arrow="up-left"
                 hideBelow="md"

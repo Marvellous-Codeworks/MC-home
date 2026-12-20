@@ -1,5 +1,5 @@
 import { useI18n } from "@/lib/i18n";
-import { LINK_BRAND } from "@/lib/design/cta";
+import { SketchButton } from "@/components/sketch/SketchButton";
 import logdropIcon from "@/assets/logdrop-icon.svg";
 import oauthProxyIcon from "@/assets/tms-oauth-proxy-icon.svg";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
@@ -45,9 +45,9 @@ export function ToolCards() {
               {tool.body}
             </p>
             <div className="mt-auto pt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <a href={tool.href} className={LINK_BRAND}>
+              <SketchButton href={tool.href} size="sm" delay={200 + i * 150}>
                 {t("product.learnMore")} <span aria-hidden="true">→</span>
-              </a>
+              </SketchButton>
               <a
                 href={tool.docs}
                 className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"

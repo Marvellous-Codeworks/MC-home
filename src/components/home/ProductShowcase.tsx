@@ -2,7 +2,8 @@ import { Fragment, type ReactNode } from "react";
 import type { ExtensionStats } from "@/lib/extension-stats.functions";
 import type { GithubStats } from "@/lib/github-stats.functions";
 import { useI18n } from "@/lib/i18n";
-import { CTA_PRIMARY, CTA_SKETCH, LINK_BRAND } from "@/lib/design/cta";
+import { LINK_BRAND } from "@/lib/design/cta";
+import { SketchButton } from "@/components/sketch/SketchButton";
 import { formatCompact, formatThousands, formatUsersTotal } from "@/lib/home-proof";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
@@ -228,14 +229,12 @@ export function ProductShowcase({
           </ul>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-4">
-            <a href={storeUrl} target="_blank" rel="noreferrer" className={CTA_PRIMARY}>
+            <SketchButton href={storeUrl} variant="primary" external>
               {t("card.cta.store")}
-            </a>
-            <PencilFrame inline delay={400}>
-              <a href={repoHref} target="_blank" rel="noreferrer" className={CTA_SKETCH}>
-                {t("card.cta.source")}
-              </a>
-            </PencilFrame>
+            </SketchButton>
+            <SketchButton href={repoHref} external delay={400}>
+              {t("card.cta.source")}
+            </SketchButton>
             {edgeUrl && (
               <a href={edgeUrl} target="_blank" rel="noreferrer" className={`${LINK_BRAND} ml-2`}>
                 {t("card.cta.edge")} <span aria-hidden="true">→</span>
