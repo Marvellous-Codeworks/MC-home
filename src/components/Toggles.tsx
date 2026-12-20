@@ -1,8 +1,9 @@
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { Check, Languages, Monitor, Moon, Sun } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTheme, type ThemeChoice } from "@/lib/theme";
@@ -30,7 +31,7 @@ export function ThemeCycleButton({
   const { t } = useI18n();
   const Icon = THEME_ICONS[theme];
   const next = NEXT_THEME[theme];
-  const label = `${t("theme.label")}: ${t(`theme.${theme}`)} → ${t(`theme.${next}`)}`;
+  const label = `${t("theme.label")}: ${t(`theme.${theme}`)}. ${t("theme.switch", { theme: t(`theme.${next}`) })}`;
   return (
     <button
       type="button"
@@ -64,22 +65,24 @@ export function LanguageToggle() {
         <Languages className="h-3.5 w-3.5" aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-36">
-        {LOCALES.map((code) => {
-          const active = code === locale;
-          return (
-            <DropdownMenuItem
+        <DropdownMenuRadioGroup
+          value={locale}
+          onValueChange={(value) => setLocale(value as Locale)}
+        >
+          {LOCALES.map((code) => (
+            <DropdownMenuPrimitive.RadioItem
               key={code}
+              value={code}
               lang={code}
-              onSelect={() => setLocale(code)}
-              role="menuitemradio"
-              aria-checked={active}
-              className="justify-between gap-6"
+              className="flex cursor-default select-none items-center justify-between gap-6 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground"
             >
               {t(`lang.${code}`)}
-              {active ? <Check className="h-3.5 w-3.5" aria-hidden /> : null}
-            </DropdownMenuItem>
-          );
-        })}
+              <DropdownMenuPrimitive.ItemIndicator>
+                <Check className="h-3.5 w-3.5" aria-hidden />
+              </DropdownMenuPrimitive.ItemIndicator>
+            </DropdownMenuPrimitive.RadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

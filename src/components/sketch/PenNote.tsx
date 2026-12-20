@@ -36,7 +36,6 @@ function PenArrow({ arrow }: { arrow: Arrow }) {
 export function PenNote({
   children,
   arrow,
-  tone = "pen",
   rotate = -4,
   delay = 400,
   hideBelow,
@@ -46,7 +45,6 @@ export function PenNote({
   arrow?: Arrow;
   /** Hide on small screens, where the note would overlap the content. */
   hideBelow?: "md" | "lg";
-  tone?: "pen" | "brand";
   rotate?: number;
   delay?: number;
   className?: string;
@@ -61,7 +59,7 @@ export function PenNote({
     <span
       aria-hidden="true"
       ref={ref}
-      className={`pointer-events-none absolute z-10 ${display} ${vertical ? "flex-col" : ""} items-center gap-1 whitespace-nowrap font-hand text-2xl font-medium leading-none ${tone === "brand" ? "text-brand" : "text-pen"} ${className}`}
+      className={`pointer-events-none absolute z-10 ${display} ${vertical ? "flex-col" : ""} items-center gap-1 whitespace-nowrap font-hand text-2xl font-medium leading-none text-pen ${className}`}
       style={sketchDelay(delay, { rotate: `${rotate}deg` })}
     >
       {arrow && before && <PenArrow arrow={arrow} />}

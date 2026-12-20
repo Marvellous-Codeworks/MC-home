@@ -38,6 +38,6 @@ describe("ThemeCycleButton", () => {
 
   test("label names the current theme and the next one", () => {
     const html = render("light");
-    expect(html).toContain('aria-label="Theme: Light → Dark"');
+    expect(html).toContain('aria-label="Theme: Light. Switch to Dark"');
   });
 });

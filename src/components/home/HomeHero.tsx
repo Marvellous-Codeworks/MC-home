@@ -1,5 +1,5 @@
 import { useI18n } from "@/lib/i18n";
-import { CTA_PRIMARY, CTA_SECONDARY } from "@/lib/design/cta";
+import { CTA_PRIMARY, CTA_SKETCH } from "@/lib/design/cta";
 import { Eyebrow } from "@/components/design/Eyebrow";
 import { formatCompact, formatThousands, formatUsersTotal, type Proof } from "@/lib/home-proof";
 import { Highlight } from "@/components/sketch/Highlight";
@@ -67,7 +67,7 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
                 {t("tms.name")}
               </a>
               <PencilFrame inline delay={600}>
-                <a href="/tgd" className={`${CTA_SECONDARY} border-transparent! bg-transparent!`}>
+                <a href="/tgd" className={CTA_SKETCH}>
                   {t("tgd.name")}
                 </a>
               </PencilFrame>

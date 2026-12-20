@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import type { ExtensionStats } from "@/lib/extension-stats.functions";
 import type { GithubStats } from "@/lib/github-stats.functions";
 import { useI18n } from "@/lib/i18n";
-import { CTA_PRIMARY, CTA_SECONDARY, LINK_BRAND } from "@/lib/design/cta";
+import { CTA_PRIMARY, CTA_SKETCH, LINK_BRAND } from "@/lib/design/cta";
 import { formatCompact, formatThousands, formatUsersTotal } from "@/lib/home-proof";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
@@ -231,12 +231,7 @@ export function ProductShowcase({
             {t("card.cta.store")}
           </a>
           <PencilFrame inline delay={400}>
-            <a
-              href={repoHref}
-              target="_blank"
-              rel="noreferrer"
-              className={`${CTA_SECONDARY} border-transparent! bg-transparent!`}
-            >
+            <a href={repoHref} target="_blank" rel="noreferrer" className={CTA_SKETCH}>
               {t("card.cta.source")}
             </a>
           </PencilFrame>
