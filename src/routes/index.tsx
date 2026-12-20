@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -6,6 +5,7 @@ import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/design/SectionHeading";
+import { PageSection } from "@/components/page/PageSections";
 import { StickyHeading } from "@/components/home/StickyHeading";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
@@ -80,26 +80,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-/**
- * One rhythm for every home section: same padding, hairline aligned with the content.
- * `divider={false}` after a full-width band, whose own edge already separates the sections.
- */
-function HomeSection({
-  id,
-  divider = true,
-  children,
-}: {
-  id?: string;
-  divider?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className={`scroll-mt-24 ${SITE_CONTAINER}`}>
-      <div className={`py-14 md:py-16 ${divider ? "border-t border-border" : ""}`}>{children}</div>
-    </section>
-  );
-}
-
 function Index() {
   const { t } = useI18n();
   useSmoothAnchorScroll();
@@ -150,7 +130,7 @@ function Index() {
 
       <main>
         {/* Extensions: one row per product, text and gallery alternating */}
-        <HomeSection id="extensions" divider={false}>
+        <PageSection id="extensions" divider={false}>
           <StickyHeading>
             <SectionHeading
               title={
@@ -221,7 +201,7 @@ function Index() {
               githubLoading={tgdGithub.isLoading}
             />
           </div>
-        </HomeSection>
+        </PageSection>
 
         {/* Principles: texts on inverted marker bands, over a band of scrolling code */}
         <section className="relative isolate overflow-hidden bg-muted/40 py-16 md:py-20">
@@ -251,7 +231,7 @@ function Index() {
         </section>
 
         {/* Self-hostable tools */}
-        <HomeSection id="tools" divider={false}>
+        <PageSection id="tools" divider={false}>
           <StickyHeading>
             <SectionHeading
               title={
@@ -270,10 +250,10 @@ function Index() {
             />
           </StickyHeading>
           <ToolCards />
-        </HomeSection>
+        </PageSection>
 
         {/* Blog */}
-        <HomeSection>
+        <PageSection>
           <StickyHeading>
             <SectionHeading
               title={t("blog.section")}
@@ -285,7 +265,7 @@ function Index() {
             />
           </StickyHeading>
           <BlogGrid />
-        </HomeSection>
+        </PageSection>
       </main>
 
       <SiteFooter />
