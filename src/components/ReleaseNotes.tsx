@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/design/SectionHeading";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { LINK_BRAND } from "@/lib/design/cta";
 import { useI18n } from "@/lib/i18n";
+import { formatDate } from "@/lib/format-date";
 
 // Release notes come from GitHub (GitHub-flavored Markdown). react-markdown
 // doesn't render raw HTML by default, so the body is safe to display as-is.
@@ -48,18 +49,6 @@ const MARKDOWN_COMPONENTS: Components = {
   ),
 };
 
-function formatDate(dateStr: string): string {
-  try {
-    return new Date(dateStr).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return dateStr;
-  }
-}
-
 export function ReleaseNotes({
   version,
   body,
@@ -71,7 +60,7 @@ export function ReleaseNotes({
   publishedAt: string | null;
   url: string | null;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <div>
@@ -79,7 +68,9 @@ export function ReleaseNotes({
       {(publishedAt || url) && (
         <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground">
           {publishedAt && (
-            <span>{t("product.changelog.released", { date: formatDate(publishedAt) })}</span>
+            <span>
+              {t("product.changelog.released", { date: formatDate(publishedAt, locale) })}
+            </span>
           )}
           {url && (
             <a href={url} target="_blank" rel="noreferrer" className={LINK_BRAND}>

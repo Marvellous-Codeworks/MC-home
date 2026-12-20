@@ -1,4 +1,5 @@
 import { useI18n } from "@/lib/i18n";
+import { formatDate } from "@/lib/format-date";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Highlight } from "@/components/sketch/Highlight";
@@ -13,10 +14,7 @@ export function LegalPage({ content }: { content: LegalContent }) {
   const { locale } = useI18n();
   const doc = content[locale] ?? content.en;
 
-  const effectiveDate = new Date(doc.effectiveDate).toLocaleDateString(
-    locale === "it" ? "it-IT" : "en-GB",
-    { year: "numeric", month: "long", day: "numeric" },
-  );
+  const effectiveDate = formatDate(doc.effectiveDate, locale, "long");
 
   return (
     <div className="min-h-screen overflow-x-clip text-foreground">

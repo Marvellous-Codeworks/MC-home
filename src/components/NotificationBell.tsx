@@ -7,6 +7,7 @@ import { NAV_ICON_BUTTON } from "@/lib/design/layout";
 import { LINK_BRAND } from "@/lib/design/cta";
 import { getBlogNotifications, type BlogNotification } from "@/lib/blog-notifications.functions";
 import { useI18n } from "@/lib/i18n";
+import { formatDate } from "@/lib/format-date";
 import { createLocalStorageStore } from "@/lib/local-storage-store";
 
 const STORAGE_KEY = "mc.notif.read";
@@ -30,17 +31,8 @@ const readIdsStore = createLocalStorageStore<ReadonlySet<string>>(
   EMPTY_IDS,
 );
 
-function formatDate(dateStr: string): string {
-  try {
-    const d = new Date(dateStr);
-    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-  } catch {
-    return "";
-  }
-}
-
 export function NotificationBell() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const fetchNotifs = useServerFn(getBlogNotifications);
   const readIds = readIdsStore.useValue();
   const [open, setOpen] = useState(false);
@@ -148,7 +140,7 @@ export function NotificationBell() {
                     </a>
                     {post.date && (
                       <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
-                        {formatDate(post.date)}
+                        {formatDate(post.date, locale)}
                       </p>
                     )}
                     {post.excerpt && (

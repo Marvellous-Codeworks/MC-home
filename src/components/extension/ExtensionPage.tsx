@@ -12,6 +12,7 @@ import { LINK_BRAND } from "@/lib/design/cta";
 import { SITE_CONTAINER } from "@/lib/design/layout";
 import type { BlogPost } from "@/lib/blog-posts-by-tag.functions";
 import { useI18n } from "@/lib/i18n";
+import { formatDate } from "@/lib/format-date";
 import { BLOG_URL } from "@/lib/links";
 
 export interface ExtensionLink {
@@ -34,18 +35,6 @@ export interface ExtensionPageProps extends Omit<StatsLineProps, "store"> {
   blogPosts?: BlogPost[];
   /** Report / privacy / terms pages, shown under the hero and again at the end. */
   legal?: ExtensionLink[];
-}
-
-function formatDate(dateStr: string): string {
-  try {
-    return new Date(dateStr).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return "";
-  }
 }
 
 function LegalLinks({ links, delay = 0 }: { links: ExtensionLink[]; delay?: number }) {
@@ -81,7 +70,7 @@ export function ExtensionPage({
   github,
   githubLoading,
 }: ExtensionPageProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   return (
     <div className="min-h-screen overflow-x-clip text-foreground">
@@ -196,7 +185,9 @@ export function ExtensionPage({
                   className="group flex flex-col gap-3 border-t border-border pt-5"
                 >
                   {post.date && (
-                    <span className="text-xs text-muted-foreground">{formatDate(post.date)}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {formatDate(post.date, locale)}
+                    </span>
                   )}
                   <h3 className="text-base font-semibold tracking-[-0.01em] leading-snug text-foreground line-clamp-3 group-hover:underline underline-offset-4">
                     {post.title}
