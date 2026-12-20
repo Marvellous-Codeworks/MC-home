@@ -21,33 +21,33 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
     <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between gap-4">
         <a href="/" className="flex items-center gap-3 min-w-0">
-          <img src={logo} alt="" className="h-7 w-auto" />
-          <span className="font-mono text-sm font-bold tracking-tighter uppercase truncate">
+          <img src={logo} alt="" className="h-6 w-auto" />
+          <span className="text-[15px] font-semibold tracking-[-0.01em] truncate">
             Marvellous Codeworks
           </span>
         </a>
         <div className="flex items-center gap-5 sm:gap-8">
           <a
             href={extensionsHref}
-            className="hidden lg:inline text-sm font-mono text-muted-foreground hover:text-primary transition-colors"
+            className="hidden lg:inline text-sm font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-brand transition-colors"
           >
             {t("nav.extensions")}
           </a>
           <a
             href={toolsHref}
-            className="hidden lg:inline text-sm font-mono text-muted-foreground hover:text-primary transition-colors"
+            className="hidden lg:inline text-sm font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-brand transition-colors"
           >
             {t("nav.tools")}
           </a>
           <a
             href={DOCS_URL}
-            className="hidden lg:inline text-sm font-mono text-muted-foreground hover:text-primary transition-colors"
+            className="hidden lg:inline text-sm font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-brand transition-colors"
           >
             {t("nav.docs")}
           </a>
           <a
             href={BLOG_URL}
-            className="hidden lg:inline text-sm font-mono text-muted-foreground hover:text-primary transition-colors"
+            className="hidden lg:inline text-sm font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-brand transition-colors"
           >
             {t("nav.blog")}
           </a>
@@ -55,7 +55,7 @@ export function SiteNav({ extensionsHref = "/#extensions", toolsHref = "/#tools"
             href={GITHUB_URL}
             target="_blank"
             rel="noreferrer"
-            className="hidden lg:inline text-sm font-mono text-muted-foreground hover:text-primary transition-colors"
+            className="hidden lg:inline text-sm font-medium text-muted-foreground hover:text-foreground hover:underline underline-offset-4 decoration-brand transition-colors"
           >
             {t("nav.github")}
           </a>
