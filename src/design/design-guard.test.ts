@@ -26,7 +26,7 @@ export const RESTYLED_FILES: string[] = [
   "src/components/home/BlogGrid.tsx",
   "src/lib/home-proof.ts",
   "src/components/sketch/useDrawOnView.ts",
-  "src/components/sketch/SketchDefs.tsx",
+  "src/components/sketch/wobble.ts",
   "src/components/sketch/Highlight.tsx",
   "src/components/sketch/PencilFrame.tsx",
   "src/components/sketch/PenNote.tsx",

@@ -14,7 +14,6 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ThemeProvider } from "../lib/theme";
 import { I18nProvider } from "../lib/i18n";
-import { SketchDefs } from "@/components/sketch/SketchDefs";
 
 function NotFoundComponent() {
   return (
@@ -142,7 +141,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <SketchDefs />
         {children}
         <Scripts />
         <SpeedInsights />

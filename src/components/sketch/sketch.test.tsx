@@ -9,6 +9,7 @@ import { PencilFrame } from "./PencilFrame";
 import { RobotReveal } from "./RobotSketch";
 import { SketchButton } from "./SketchButton";
 import { seeded, vary } from "./variation";
+import { wobblyFrame, wobblyLine } from "./wobble";
 
 type Fake = { dataset: Record<string, string> };
 
@@ -97,14 +98,16 @@ describe("sketch primitives markup", () => {
     expect(html).toContain("font-hand");
   });
 
-  test("PencilFrame keeps children outside the filtered svg", () => {
+  test("PencilFrame keeps children outside the drawn svg, with no raster filter", () => {
     const html = renderToStaticMarkup(
       <PencilFrame>
         <p>crisp text</p>
       </PencilFrame>,
     );
     const svg = html.slice(html.indexOf("<svg"), html.indexOf("</svg>") + 6);
-    expect(svg).toContain("sketch-rough");
+    expect(svg).not.toContain("filter");
+    expect(svg).toContain('vector-effect="non-scaling-stroke"');
+    expect(svg.match(/<path /g)).toHaveLength(4);
     expect(svg).not.toContain("crisp text");
     expect(html).toContain("<p>crisp text</p>");
   });
@@ -131,7 +134,7 @@ describe("sketch primitives markup", () => {
 
   test("PencilFrame draws four sides, one after another", () => {
     const html = renderToStaticMarkup(<PencilFrame>x</PencilFrame>);
-    const delays = [...html.matchAll(/<line[^>]*--sketch-delay:(\d+)ms/g)].map((m) => Number(m[1]));
+    const delays = [...html.matchAll(/<path[^>]*--sketch-delay:(\d+)ms/g)].map((m) => Number(m[1]));
     expect(delays).toHaveLength(4);
     expect([...delays].sort((a, b) => a - b)).toEqual(delays);
     expect(new Set(delays).size).toBe(4);
@@ -175,8 +178,8 @@ describe("sketch primitives markup", () => {
     );
     const secondary = renderToStaticMarkup(<SketchButton href="/tgd">Go</SketchButton>);
     for (const html of [primary, secondary]) {
-      expect(html).toContain("sketch-rough");
-      expect(html.match(/<line /g)).toHaveLength(4);
+      expect(html).not.toContain("sketch-rough");
+      expect(html.match(/<path /g)).toHaveLength(4);
       expect(html).toMatch(/<a href="[^"]*" class="[^"]*focus-visible:outline[^"]*">Go<\/a>/);
     }
     expect(primary).toContain("text-foreground");
@@ -224,5 +227,18 @@ describe("sketch primitives markup", () => {
     const delays = poses.map((p) => Number(p[4].match(/--sketch-delay:(\d+)ms/)?.[1]));
     expect(delays[1]).toBeGreaterThan(delays[0]);
     expect(delays[2]).toBeGreaterThan(delays[1]);
+  });
+});
+
+describe("wobbly geometry", () => {
+  test("same seed, same path; ends near the corners; drift stays within a pixel or so", () => {
+    const sides = wobblyFrame(600, 300, "card");
+    expect(sides).toEqual(wobblyFrame(600, 300, "card"));
+    expect(sides).not.toEqual(wobblyFrame(600, 300, "other"));
+    expect(sides).toHaveLength(4);
+    const top = wobblyLine([0, 0], [600, 0], "edge");
+    expect(top.startsWith("M")).toBe(true);
+    const ys = [...top.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[2]));
+    for (const y of ys) expect(Math.abs(y)).toBeLessThan(2);
   });
 });
