@@ -36,7 +36,7 @@ import tmsAbout from "@/assets/tms-about.webp";
 import tmsKeyboard from "@/assets/tms-keyboard.webp";
 import { PenNote } from "@/components/sketch/PenNote";
 import { PenCheck } from "@/components/sketch/PenCheck";
-import { PencilShade } from "@/components/sketch/PencilShade";
+import { MarkerText } from "@/components/sketch/MarkerText";
 
 const TMS_STORE_URL =
   "https://chromewebstore.google.com/detail/the-marvellous-suspender/noogafoofpebimajpfpamcfhoaifemoa";
@@ -223,7 +223,7 @@ function Index() {
           </div>
         </HomeSection>
 
-        {/* Principles: each text shaded over with paper-toned pencil, over a band of scrolling code */}
+        {/* Principles: texts gone over with a highlighter, over a band of scrolling code */}
         <section className="relative isolate overflow-hidden bg-muted/40 py-16 md:py-20">
           <CodeBackdrop className="-z-10" />
           <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-12`}>
@@ -232,18 +232,17 @@ function Index() {
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
               { n: "03", t: t("trust.03.t"), b: t("trust.03.b") },
             ].map((p, i) => (
-              <div key={p.n} className="relative isolate w-fit max-w-[26ch]">
-                <PencilShade
-                  seed={p.n}
-                  delay={i * 150}
-                  className="-inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)]"
-                />
-                <span className="flex items-center gap-2 text-sm text-muted-foreground tabular-nums">
-                  {p.n}
-                  <PenCheck delay={900 + i * 150} className="-mt-1" />
+              <div key={p.n} className="max-w-[26ch]">
+                <span className="flex items-center gap-2 text-sm text-muted-foreground dark:text-foreground tabular-nums">
+                  <MarkerText delay={i * 300}>{p.n}</MarkerText>
+                  <PenCheck delay={800 + i * 300} className="-mt-1" />
                 </span>
-                <h3 className="mt-2 text-base font-semibold text-foreground">{p.t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.b}</p>
+                <h3 className="mt-2 text-base font-semibold text-foreground">
+                  <MarkerText delay={i * 300 + 120}>{p.t}</MarkerText>
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground dark:text-foreground leading-relaxed">
+                  <MarkerText delay={i * 300 + 260}>{p.b}</MarkerText>
+                </p>
               </div>
             ))}
           </div>

@@ -10,7 +10,7 @@ export const RESTYLED_FILES: string[] = [
   "src/routes/__root.tsx",
   "src/lib/design/cta.ts",
   "src/components/home/CodeBackdrop.tsx",
-  "src/components/sketch/PencilShade.tsx",
+  "src/components/sketch/MarkerText.tsx",
   "src/components/design/Eyebrow.tsx",
   "src/components/design/SectionHeading.tsx",
   "src/components/SiteNav.tsx",
