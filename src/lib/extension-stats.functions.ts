@@ -23,9 +23,7 @@ function parseStats(html: string): ExtensionStats {
   // Total users. Legacy markup: ">100,000 users<".
   // Current markup splits value and label into sibling spans:
   // "<span ...>90K</span><span ...>users</span>"
-  const usersMatch = html.match(
-    />\s*([0-9][0-9,.]*\s*[KkMm]?)\+?\s*(?:<[^>]*>\s*)*users?\s*</,
-  );
+  const usersMatch = html.match(/>\s*([0-9][0-9,.]*\s*[KkMm]?)\+?\s*(?:<[^>]*>\s*)*users?\s*</);
   const usersLabel = usersMatch ? usersMatch[1].replace(/\s+/g, "").toUpperCase() : null;
   const users = usersLabel ? parseUsers(usersLabel) : null;
 
