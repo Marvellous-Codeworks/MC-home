@@ -6,6 +6,7 @@ import { ScreenshotCarousel } from "@/components/ScreenshotCarousel";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/design/SectionHeading";
+import { StickyHeading } from "@/components/home/StickyHeading";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { ToolCards } from "@/components/home/ToolCards";
@@ -151,7 +152,7 @@ function Index() {
       <main>
         {/* Extensions: one row per product, text and gallery alternating */}
         <HomeSection id="extensions">
-          <div className="mb-8">
+          <StickyHeading>
             <SectionHeading
               title={
                 <span className="relative">
@@ -167,7 +168,7 @@ function Index() {
                 </span>
               }
             />
-          </div>
+          </StickyHeading>
           <div className="space-y-8 md:space-y-10">
             <ProductShowcase
               name={t("tms.name")}
@@ -245,7 +246,7 @@ function Index() {
 
         {/* Self-hostable tools */}
         <HomeSection id="tools" divider={false}>
-          <div className="mb-8">
+          <StickyHeading>
             <SectionHeading
               title={
                 <span className="relative">
@@ -261,13 +262,13 @@ function Index() {
                 </span>
               }
             />
-          </div>
+          </StickyHeading>
           <ToolCards />
         </HomeSection>
 
         {/* Blog */}
         <HomeSection>
-          <div className="mb-8">
+          <StickyHeading>
             <SectionHeading
               title={t("blog.section")}
               action={
@@ -276,7 +277,7 @@ function Index() {
                 </a>
               }
             />
-          </div>
+          </StickyHeading>
           <BlogGrid />
         </HomeSection>
       </main>
