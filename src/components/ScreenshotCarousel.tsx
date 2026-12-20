@@ -40,7 +40,13 @@ export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
         <div className="flex">
           {slides.map((slide, i) => (
             <div key={i} className="min-w-0 shrink-0 grow-0 basis-full aspect-[16/10]">
-              <img src={slide.src} alt={slide.alt} className="h-full w-full object-contain" />
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                loading={i === 0 ? undefined : "lazy"}
+                decoding={i === 0 ? undefined : "async"}
+                className="h-full w-full object-contain"
+              />
             </div>
           ))}
         </div>
