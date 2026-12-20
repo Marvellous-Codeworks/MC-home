@@ -7,6 +7,7 @@ import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { ToolPage } from "@/components/tool/ToolPage";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { useI18n } from "@/lib/i18n";
+import { SPLIT_SECTION } from "@/lib/design/layout";
 import proxyIcon from "@/assets/tms-oauth-proxy-icon.svg";
 
 const PROXY_DOCS_URL = "https://kb.marvellouscode.works/docs/tms-oauth-proxy/overview";
@@ -109,13 +110,13 @@ function OAuthProxyPage() {
       features={features}
       after={
         <PageSection>
-          <div className="mb-6">
+          <div className={SPLIT_SECTION}>
             <SectionHeading title={t("oauthproxy.security.heading")} />
-          </div>
-          <div className="max-w-[70ch] space-y-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            <p>{t("oauthproxy.security.p1")}</p>
-            <p>{t("oauthproxy.security.p2")}</p>
-            <p>{t("oauthproxy.security.p3")}</p>
+            <div className="max-w-[70ch] space-y-4 text-base text-muted-foreground leading-relaxed text-pretty">
+              <p>{t("oauthproxy.security.p1")}</p>
+              <p>{t("oauthproxy.security.p2")}</p>
+              <p>{t("oauthproxy.security.p3")}</p>
+            </div>
           </div>
         </PageSection>
       }

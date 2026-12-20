@@ -3,6 +3,7 @@ import remarkGfm from "remark-gfm";
 import { SectionHeading } from "@/components/design/SectionHeading";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { LINK_BRAND } from "@/lib/design/cta";
+import { SPLIT_SECTION } from "@/lib/design/layout";
 import { useI18n } from "@/lib/i18n";
 import { formatDate } from "@/lib/format-date";
 
@@ -63,23 +64,26 @@ export function ReleaseNotes({
   const { t, locale } = useI18n();
 
   return (
-    <div>
-      <SectionHeading title={t("product.changelog", { version })} />
-      {(publishedAt || url) && (
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground">
-          {publishedAt && (
-            <span>
-              {t("product.changelog.released", { date: formatDate(publishedAt, locale) })}
-            </span>
-          )}
-          {url && (
-            <a href={url} target="_blank" rel="noreferrer" className={LINK_BRAND}>
-              {t("product.changelog.github")} →
-            </a>
-          )}
-        </div>
-      )}
-      <PencilFrame className="mt-8 rounded-md bg-card">
+    /* Heading and release meta on the left third from lg up, the notes beside them */
+    <div className={`${SPLIT_SECTION} lg:items-start`}>
+      <div>
+        <SectionHeading title={t("product.changelog", { version })} />
+        {(publishedAt || url) && (
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground">
+            {publishedAt && (
+              <span>
+                {t("product.changelog.released", { date: formatDate(publishedAt, locale) })}
+              </span>
+            )}
+            {url && (
+              <a href={url} target="_blank" rel="noreferrer" className={LINK_BRAND}>
+                {t("product.changelog.github")} →
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+      <PencilFrame className="mt-2 lg:mt-0 rounded-md bg-card">
         <div className="p-6 md:p-8 max-w-[75ch] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
             {body}
