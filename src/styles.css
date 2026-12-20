@@ -132,6 +132,57 @@
   }
 }
 
+/*
+ * Sketch layer (src/components/sketch). Elements start undrawn and draw once their
+ * root gets data-drawn="true" (see useDrawOnView). With reduced motion the
+ * initial states never apply, so everything shows in its final state.
+ */
+.sketch-drop {
+  transform: rotate(var(--sketch-rot, 0deg));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 850ms var(--ease-studio) var(--sketch-delay, 0ms);
+  }
+  [data-drawn="true"] .sketch-stroke,
+  [data-drawn="true"].sketch-stroke {
+    stroke-dashoffset: 0;
+  }
+
+  .sketch-sweep {
+    transform-origin: left center;
+    scale: 0 1;
+    transition: scale 700ms var(--ease-studio) var(--sketch-delay, 0ms);
+  }
+  [data-drawn="true"] .sketch-sweep {
+    scale: 1 1;
+  }
+
+  .sketch-write {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 750ms var(--ease-studio) var(--sketch-delay, 0ms);
+  }
+  [data-drawn="true"] .sketch-write,
+  [data-drawn="true"].sketch-write {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .sketch-drop {
+    opacity: 0;
+    transform: translateY(-16px) rotate(calc(var(--sketch-rot, 0deg) - 10deg));
+    transition:
+      opacity 400ms var(--ease-studio) var(--sketch-delay, 0ms),
+      transform 800ms var(--ease-studio) var(--sketch-delay, 0ms);
+  }
+  [data-drawn="true"].sketch-drop {
+    opacity: 1;
+    transform: rotate(var(--sketch-rot, 0deg));
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);

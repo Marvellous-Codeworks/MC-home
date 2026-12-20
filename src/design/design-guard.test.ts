@@ -20,6 +20,15 @@ export const RESTYLED_FILES: string[] = [
   "src/components/home/ToolCards.tsx",
   "src/components/home/BlogGrid.tsx",
   "src/lib/home-proof.ts",
+  "src/components/sketch/useDrawOnView.ts",
+  "src/components/sketch/SketchDefs.tsx",
+  "src/components/sketch/Highlight.tsx",
+  "src/components/sketch/PencilFrame.tsx",
+  "src/components/sketch/PenNote.tsx",
+  "src/components/sketch/MarkerCircle.tsx",
+  "src/components/sketch/StickyNote.tsx",
+  "src/components/sketch/ConstructionLines.tsx",
+  "src/components/sketch/PenCheck.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";

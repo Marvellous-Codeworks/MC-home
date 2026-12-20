@@ -1,0 +1,76 @@
+import { describe, expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { startDrawing } from "./useDrawOnView";
+import { Highlight } from "./Highlight";
+import { PenNote } from "./PenNote";
+import { PencilFrame } from "./PencilFrame";
+
+type Fake = { dataset: Record<string, string> };
+
+describe("startDrawing", () => {
+  test("reduced motion: drawn at once, no observer", () => {
+    const el: Fake = { dataset: {} };
+    let observed = false;
+    startDrawing(el, {
+      matchMedia: () => ({ matches: true }),
+      IntersectionObserver: class {
+        observe() {
+          observed = true;
+        }
+        disconnect() {}
+      },
+    });
+    expect(el.dataset.drawn).toBe("true");
+    expect(observed).toBe(false);
+  });
+
+  test("motion allowed: drawn only once the element is in view", () => {
+    const el: Fake = { dataset: {} };
+    let fire: (entries: { isIntersecting: boolean }[]) => void = () => {};
+    let disconnected = false;
+    startDrawing(el, {
+      matchMedia: () => ({ matches: false }),
+      IntersectionObserver: class {
+        constructor(cb: typeof fire) {
+          fire = cb;
+        }
+        observe() {}
+        disconnect() {
+          disconnected = true;
+        }
+      },
+    });
+    expect(el.dataset.drawn).toBeUndefined();
+    fire([{ isIntersecting: false }]);
+    expect(el.dataset.drawn).toBeUndefined();
+    fire([{ isIntersecting: true }]);
+    expect(el.dataset.drawn).toBe("true");
+    expect(disconnected).toBe(true);
+  });
+});
+
+describe("sketch primitives markup", () => {
+  test("Highlight keeps the text and hides the mark", () => {
+    const html = renderToStaticMarkup(<Highlight>browser</Highlight>);
+    expect(html).toContain("browser");
+    expect(html).toMatch(/<span aria-hidden="true"[^>]*bg-highlighter/);
+  });
+
+  test("PenNote is decorative", () => {
+    const html = renderToStaticMarkup(<PenNote arrow="left">start here</PenNote>);
+    expect(html.startsWith('<span aria-hidden="true"')).toBe(true);
+    expect(html).toContain("font-hand");
+  });
+
+  test("PencilFrame keeps children outside the filtered svg", () => {
+    const html = renderToStaticMarkup(
+      <PencilFrame>
+        <p>crisp text</p>
+      </PencilFrame>,
+    );
+    const svg = html.slice(html.indexOf("<svg"), html.indexOf("</svg>") + 6);
+    expect(svg).toContain("sketch-rough");
+    expect(svg).not.toContain("crisp text");
+    expect(html).toContain("<p>crisp text</p>");
+  });
+});
