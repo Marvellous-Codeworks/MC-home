@@ -35,19 +35,25 @@ export interface ExtensionPageProps extends Omit<StatsLineProps, "store"> {
   /** Short product name used in the blog heading. */
   blogName: string;
   blogPosts?: BlogPost[];
-  /** Report / privacy / terms pages, shown under the hero and again at the end. */
+  /** Report / privacy / terms pages, linked once at the end of the page. */
   legal?: ExtensionLink[];
 }
 
-function LegalLinks({ links, delay = 0 }: { links: ExtensionLink[]; delay?: number }) {
+/** Report / privacy / terms as quiet text links, so they do not compete with the store CTA. */
+function LegalLinks({ links }: { links: ExtensionLink[] }) {
   return (
-    <div className="flex flex-wrap gap-3">
-      {links.map((l, i) => (
-        <SketchButton key={l.href} href={l.href} size="sm" delay={delay + i * 120}>
-          {l.label}
-        </SketchButton>
+    <ul className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+      {links.map((l) => (
+        <li key={l.href}>
+          <a
+            href={l.href}
+            className="text-muted-foreground hover:text-foreground hover:underline underline-offset-4 transition-colors"
+          >
+            {l.label}
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -119,12 +125,6 @@ export function ExtensionPage({
                     {t("card.cta.source")}
                   </SketchButton>
                 </div>
-
-                {legal && legal.length > 0 && (
-                  <div className="mt-8">
-                    <LegalLinks links={legal} delay={700} />
-                  </div>
-                )}
               </div>
 
               <ScreenshotMat slides={slides} />
