@@ -180,4 +180,18 @@ describe("sketch primitives markup", () => {
     expect(secondary).toContain("sketch-rough");
     expect(secondary).toMatch(/<a href="\/tgd"[^>]*>Go<\/a>/);
   });
+
+  test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {
+    const html = renderToStaticMarkup(<RobotReveal src="/robot.webp" />);
+    expect(html).toContain("sketch-erased");
+    expect(html).toMatch(/<mask id="sketch-erase-/);
+    expect(html).toMatch(
+      /aria-hidden="true" class="pointer-events-none absolute -inset-12 overflow-hidden"/,
+    );
+    const css = readFileSync(join(import.meta.dir, "..", "..", "styles.css"), "utf8");
+    // Outside the motion block the guides, eraser and crumbs start hidden (final state).
+    const base = css.slice(0, css.indexOf("@media (prefers-reduced-motion: no-preference)"));
+    expect(base).toMatch(/\.sketch-erased \{\s*opacity: 0;/);
+    expect(base).toMatch(/\.sketch-eraser,\s*\.sketch-crumb \{\s*display: none;/);
+  });
 });
