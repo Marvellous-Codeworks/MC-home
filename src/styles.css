@@ -137,8 +137,15 @@
  * root gets data-drawn="true" (see useDrawOnView). With reduced motion the
  * initial states never apply, so everything shows in its final state.
  */
-.sketch-drop {
-  transform: rotate(var(--sketch-rot, 0deg));
+.sketch-highlight {
+  background-image: linear-gradient(var(--highlighter), var(--highlighter));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.45em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -152,13 +159,12 @@
     stroke-dashoffset: 0;
   }
 
-  .sketch-sweep {
-    transform-origin: left center;
-    scale: 0 1;
-    transition: scale 700ms var(--ease-studio) var(--sketch-delay, 0ms);
+  .sketch-highlight {
+    background-size: 0% 0.45em;
+    transition: background-size 800ms var(--ease-studio) var(--sketch-delay, 0ms);
   }
-  [data-drawn="true"] .sketch-sweep {
-    scale: 1 1;
+  [data-drawn="true"].sketch-highlight {
+    background-size: 100% 0.45em;
   }
 
   .sketch-write {
@@ -168,18 +174,6 @@
   [data-drawn="true"] .sketch-write,
   [data-drawn="true"].sketch-write {
     clip-path: inset(0 0 0 0);
-  }
-
-  .sketch-drop {
-    opacity: 0;
-    transform: translateY(-16px) rotate(calc(var(--sketch-rot, 0deg) - 10deg));
-    transition:
-      opacity 400ms var(--ease-studio) var(--sketch-delay, 0ms),
-      transform 800ms var(--ease-studio) var(--sketch-delay, 0ms);
-  }
-  [data-drawn="true"].sketch-drop {
-    opacity: 1;
-    transform: rotate(var(--sketch-rot, 0deg));
   }
 }
 

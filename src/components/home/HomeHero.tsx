@@ -1,12 +1,10 @@
 import { useI18n } from "@/lib/i18n";
 import { CTA_PRIMARY, CTA_SKETCH } from "@/lib/design/cta";
-import { Eyebrow } from "@/components/design/Eyebrow";
 import { formatCompact, formatThousands, formatUsersTotal, type Proof } from "@/lib/home-proof";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { PenNote } from "@/components/sketch/PenNote";
 import { MarkerCircle } from "@/components/sketch/MarkerCircle";
-import { StickyNote } from "@/components/sketch/StickyNote";
 import { ConstructionLines } from "@/components/sketch/ConstructionLines";
 import mascot from "@/assets/suspendy-guy-success.webp";
 
@@ -51,9 +49,6 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
           <div>
-            <div className="mb-6">
-              <Eyebrow>{t("hero.ext.eyebrow")}</Eyebrow>
-            </div>
             <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-balance leading-[1.05]">
               {t("hero.title.a")}
               <Highlight delay={350}>{t("hero.title.b")}</Highlight>
@@ -93,12 +88,6 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
                 height={840}
                 className="relative h-full w-full"
               />
-              <PenNote arrow="right" delay={700} rotate={-8} className="-left-6 top-10">
-                {t("sketch.mascot")}
-              </PenNote>
-              <StickyNote rotate={4} delay={1300} className="bottom-12 -right-2 max-w-[8.5rem]">
-                {t("sketch.sticky")}
-              </StickyNote>
             </div>
           </div>
         </div>

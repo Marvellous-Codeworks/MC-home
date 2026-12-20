@@ -50,10 +50,11 @@ describe("startDrawing", () => {
 });
 
 describe("sketch primitives markup", () => {
-  test("Highlight keeps the text and hides the mark", () => {
-    const html = renderToStaticMarkup(<Highlight>browser</Highlight>);
-    expect(html).toContain("browser");
-    expect(html).toMatch(/<span aria-hidden="true"[^>]*bg-highlighter/);
+  test("Highlight keeps the text and paints the mark as a wrapping background", () => {
+    const html = renderToStaticMarkup(<Highlight>browser memory.</Highlight>);
+    expect(html).toContain(">browser memory.</span>");
+    expect(html).toContain("sketch-highlight");
+    expect(html).not.toContain("whitespace-nowrap");
   });
 
   test("PenNote is decorative", () => {

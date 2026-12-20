@@ -26,7 +26,6 @@ export const RESTYLED_FILES: string[] = [
   "src/components/sketch/PencilFrame.tsx",
   "src/components/sketch/PenNote.tsx",
   "src/components/sketch/MarkerCircle.tsx",
-  "src/components/sketch/StickyNote.tsx",
   "src/components/sketch/ConstructionLines.tsx",
   "src/components/sketch/PenCheck.tsx",
 ];

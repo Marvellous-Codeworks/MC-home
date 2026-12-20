@@ -19,8 +19,8 @@ describe("i18n dictionaries", () => {
       "hero.proxy.title.c": dicts.en["hero.proxy.title.c"],
     }).toEqual({
       "hero.title.a": "Reclaim your ",
-      "hero.title.b": "browser",
-      "hero.title.c": " memory.",
+      "hero.title.b": "browser memory.",
+      "hero.title.c": "",
       "hero.logdrop.title.a": "Share logs without ",
       "hero.logdrop.title.b": "going public",
       "hero.logdrop.title.c": ".",
@@ -41,8 +41,8 @@ describe("i18n dictionaries", () => {
       "hero.proxy.title.c": dicts.it["hero.proxy.title.c"],
     }).toEqual({
       "hero.title.a": "Libera la ",
-      "hero.title.b": "memoria",
-      "hero.title.c": " del tuo browser.",
+      "hero.title.b": "memoria del tuo browser.",
+      "hero.title.c": "",
       "hero.logdrop.title.a": "Condividi i log senza ",
       "hero.logdrop.title.b": "renderli pubblici",
       "hero.logdrop.title.c": ".",
