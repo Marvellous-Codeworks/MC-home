@@ -22,6 +22,9 @@ const en: Dict = {
   "hero.ext.eyebrow": "Open source · Chromium extensions",
   "hero.ext.subtitle":
     "Suspend or discard the tabs you aren't using, and give your browser its memory back without losing your place.",
+  "home.proof.users": "users · Chrome Web Store",
+  "home.proof.stars": "stars · GitHub",
+  "home.proof.ratings": "ratings",
   "hero.logdrop.eyebrow": "Open source · Self-hostable",
   "hero.logdrop.title.a": "Share logs without ",
   "hero.logdrop.title.b": "going public",
@@ -277,6 +280,9 @@ const it: Dict = {
   "hero.ext.eyebrow": "Open source · Estensioni Chromium",
   "hero.ext.subtitle":
     "Sospendi o scarta le schede che non usi e restituisci memoria al browser, senza perdere il punto in cui eri.",
+  "home.proof.users": "utenti · Chrome Web Store",
+  "home.proof.stars": "stelle · GitHub",
+  "home.proof.ratings": "recensioni",
   "hero.logdrop.eyebrow": "Open source · Autospitabile",
   "hero.logdrop.title.a": "Condividi i log senza ",
   "hero.logdrop.title.b": "renderli pubblici",
