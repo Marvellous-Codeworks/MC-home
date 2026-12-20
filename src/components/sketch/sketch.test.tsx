@@ -212,6 +212,24 @@ describe("sketch primitives markup", () => {
     expect(plain).not.toContain("data-accent");
   });
 
+  test("SketchButton: without href it is a real button, with type and disabled state", () => {
+    const html = renderToStaticMarkup(
+      <SketchButton variant="primary" type="submit" disabled>
+        Send
+      </SketchButton>,
+    );
+    expect(html).not.toContain("<a ");
+    const button = html.match(/<button [^>]*>Send<\/button>/)?.[0] ?? "";
+    expect(button).toContain('type="submit"');
+    expect(button).toMatch(/ disabled=""/);
+    expect(button).toContain("disabled:opacity-50");
+    expect(button).toContain("bg-foreground");
+    expect(html.match(/<path /g)).toHaveLength(4);
+    const plain = renderToStaticMarkup(<SketchButton>Post</SketchButton>);
+    expect(plain).toMatch(/<button type="button"[^>]*>Post<\/button>/);
+    expect(plain).not.toMatch(/ disabled=""/);
+  });
+
   test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {
     const html = renderToStaticMarkup(<RobotReveal src="/robot.webp" />);
     expect(html).toContain("sketch-erased");
