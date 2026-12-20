@@ -5,6 +5,7 @@ import { ToolPage } from "@/components/tool/ToolPage";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { UploadCloud, KeyRound, Timer, Bot } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { LOGDROP_REPO } from "@/lib/links";
 import logdropIcon from "@/assets/logdrop-icon.svg";
 import logdropUploadFilled from "@/assets/logdrop-upload-filled.webp";
 import logdropUploadResult from "@/assets/logdrop-upload-result.webp";
@@ -22,7 +23,6 @@ const SLIDES = [
 
 const LOGDROP_URL = "https://logdrop.marvellouscode.works";
 const LOGDROP_DOCS_URL = "https://kb.marvellouscode.works/docs/logdrop/overview";
-const LOGDROP_REPO = { owner: "Marvellous-Codeworks", repo: "logdrop" } as const;
 
 export const Route = createFileRoute("/logdrop")({
   head: () => ({

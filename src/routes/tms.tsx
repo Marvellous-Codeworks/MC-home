@@ -7,10 +7,8 @@ import { getGithubStats } from "@/lib/github-stats.functions";
 import { getBlogPostsByTag } from "@/lib/blog-posts-by-tag.functions";
 import { SlidersHorizontal, RotateCcw, Zap } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { TMS_REPO, TMS_STORE_URL, githubRepoUrl } from "@/lib/links";
+import { TMS_BLOG_TAG as BLOG_TAG, TMS_REPO, TMS_STORE_URL, githubRepoUrl } from "@/lib/links";
 import { TMS_SLIDES as SLIDES } from "@/lib/slides";
-
-const BLOG_TAG = "the marvellous suspender";
 
 export const Route = createFileRoute("/tms")({
   head: () => ({

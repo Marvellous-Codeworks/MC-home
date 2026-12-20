@@ -8,11 +8,11 @@ import { ToolPage } from "@/components/tool/ToolPage";
 import { getGithubStats } from "@/lib/github-stats.functions";
 import { KeyRound, RefreshCw, ArrowLeftRight, GitFork } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { OAUTH_PROXY_REPO as PROXY_REPO } from "@/lib/links";
 import { SPLIT_SECTION } from "@/lib/design/layout";
 import proxyIcon from "@/assets/tms-oauth-proxy-icon.svg";
 
 const PROXY_DOCS_URL = "https://kb.marvellouscode.works/docs/tms-oauth-proxy/overview";
-const PROXY_REPO = { owner: "Marvellous-Codeworks", repo: "tms-oauth-proxy" } as const;
 
 export const Route = createFileRoute("/tms-oauth-proxy")({
   head: () => ({

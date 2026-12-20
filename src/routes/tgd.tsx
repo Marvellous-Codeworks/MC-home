@@ -7,10 +7,14 @@ import { getGithubStats } from "@/lib/github-stats.functions";
 import { getBlogPostsByTag } from "@/lib/blog-posts-by-tag.functions";
 import { Cpu, Zap, Shield } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { TGD_EDGE_URL, TGD_REPO, TGD_STORE_URL, githubRepoUrl } from "@/lib/links";
+import {
+  TGD_BLOG_TAG as BLOG_TAG,
+  TGD_EDGE_URL,
+  TGD_REPO,
+  TGD_STORE_URL,
+  githubRepoUrl,
+} from "@/lib/links";
 import { TGD_SLIDES as SLIDES } from "@/lib/slides";
-
-const BLOG_TAG = "the great-er tab discarder";
 
 export const Route = createFileRoute("/tgd")({
   head: () => ({

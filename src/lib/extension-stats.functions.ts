@@ -38,6 +38,29 @@ export function parseStats(html: string): ExtensionStats {
   return { users, usersLabel, rating, ratingCount };
 }
 
+const EMPTY_STATS: ExtensionStats = {
+  users: null,
+  usersLabel: null,
+  rating: null,
+  ratingCount: null,
+};
+
+/**
+ * Download a Chrome Web Store listing and parse its stats. Throws on network
+ * errors and non-2xx responses. Also used by the live data checks in `tests/live/`.
+ */
+export async function fetchExtensionStats(url: string): Promise<ExtensionStats> {
+  const res = await fetch(url, {
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+      "Accept-Language": "en-US,en;q=0.9",
+    },
+  });
+  if (!res.ok) throw new Error(`CWS fetch ${res.status} for ${url}`);
+  return parseStats(await res.text());
+}
+
 export const getExtensionStats = createServerFn({ method: "GET" })
   .inputValidator((data: { url: string }) => {
     if (!/^https:\/\/chromewebstore\.google\.com\/detail\//.test(data.url)) {
@@ -47,21 +70,9 @@ export const getExtensionStats = createServerFn({ method: "GET" })
   })
   .handler(async ({ data }): Promise<ExtensionStats> => {
     try {
-      const res = await fetch(data.url, {
-        headers: {
-          "User-Agent":
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
-          "Accept-Language": "en-US,en;q=0.9",
-        },
-      });
-      if (!res.ok) {
-        console.error(`CWS fetch ${res.status} for ${data.url}`);
-        return { users: null, usersLabel: null, rating: null, ratingCount: null };
-      }
-      const html = await res.text();
-      return parseStats(html);
+      return await fetchExtensionStats(data.url);
     } catch (err) {
       console.error("CWS fetch failed:", err);
-      return { users: null, usersLabel: null, rating: null, ratingCount: null };
+      return { ...EMPTY_STATS };
     }
   });
