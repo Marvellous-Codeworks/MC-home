@@ -224,19 +224,19 @@ function Index() {
         </HomeSection>
 
         {/* Principles: each text shaded over with paper-toned pencil, over a band of scrolling code */}
-        <section className="relative isolate overflow-hidden bg-muted/40 py-14">
+        <section className="relative isolate overflow-hidden bg-muted/40 py-16 md:py-20">
           <CodeBackdrop className="-z-10" />
-          <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-20 md:gap-16`}>
+          <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-12`}>
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
               { n: "03", t: t("trust.03.t"), b: t("trust.03.b") },
             ].map((p, i) => (
-              <div key={p.n} className="relative isolate">
+              <div key={p.n} className="relative isolate w-fit max-w-[26ch]">
                 <PencilShade
                   seed={p.n}
                   delay={i * 150}
-                  className="-inset-x-9 -inset-y-9 -z-10 h-[calc(100%+4.5rem)] w-[calc(100%+4.5rem)]"
+                  className="-inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)]"
                 />
                 <span className="flex items-center gap-2 text-sm text-muted-foreground tabular-nums">
                   {p.n}
