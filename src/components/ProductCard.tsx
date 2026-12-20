@@ -141,7 +141,10 @@ export function ProductCard({
       <div className="lg:pt-6 lg:pb-6">
         <h2 className="text-xl font-semibold tracking-[-0.01em] mb-3">
           {pageUrl ? (
-            <a href={pageUrl} className="hover:text-foreground hover:underline underline-offset-4 transition-colors">
+            <a
+              href={pageUrl}
+              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
+            >
               {name}
             </a>
           ) : (
@@ -166,9 +169,7 @@ export function ProductCard({
       {/* Row 4: Chrome Web Store metrics */}
       <div>
         <div className="mb-4">
-          <span className="text-xs font-medium text-muted-foreground">
-            {t("card.cws")}
-          </span>
+          <span className="text-xs font-medium text-muted-foreground">{t("card.cws")}</span>
         </div>
         <div className="grid grid-cols-2 gap-6 mb-6">
           <StatBlock
@@ -256,12 +257,7 @@ export function ProductCard({
           </a>
         </div>
         {edgeUrl && (
-          <a
-            href={edgeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={CTA_EDGE}
-          >
+          <a href={edgeUrl} target="_blank" rel="noreferrer" className={CTA_EDGE}>
             {t("card.cta.edge")}
           </a>
         )}

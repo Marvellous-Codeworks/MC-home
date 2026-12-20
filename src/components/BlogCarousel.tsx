@@ -27,11 +27,7 @@ function BlogPostCard({ post, readLabel }: { post: BlogPost; readLabel: string }
       rel="noreferrer"
       className="group flex flex-col gap-4 h-full p-6 rounded-lg bg-card border border-border hover:border-foreground/30 transition-colors"
     >
-      {post.date && (
-        <span className="text-xs text-muted-foreground">
-          {formatDate(post.date)}
-        </span>
-      )}
+      {post.date && <span className="text-xs text-muted-foreground">{formatDate(post.date)}</span>}
       <h3 className="text-base font-semibold tracking-[-0.01em] leading-snug text-foreground line-clamp-3">
         {post.title}
       </h3>
@@ -40,7 +36,9 @@ function BlogPostCard({ post, readLabel }: { post: BlogPost; readLabel: string }
           {post.excerpt}
         </p>
       )}
-      <span className="text-sm font-medium text-brand mt-auto group-hover:underline underline-offset-4">{readLabel}</span>
+      <span className="text-sm font-medium text-brand mt-auto group-hover:underline underline-offset-4">
+        {readLabel}
+      </span>
     </a>
   );
 }

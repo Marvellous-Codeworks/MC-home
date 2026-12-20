@@ -10,7 +10,6 @@ import logdropDashboard from "@/assets/logdrop-admin-dashboard.webp";
 const LOGDROP_DOCS_URL = "https://kb.marvellouscode.works/docs/logdrop/overview";
 const OAUTH_PROXY_DOCS_URL = "https://kb.marvellouscode.works/docs/tms-oauth-proxy/overview";
 
-
 interface Slide {
   id: string;
   tab: { title: string; body: string };
@@ -228,9 +227,7 @@ export function HeroCarousel() {
                     className="hero-progress absolute inset-x-0 top-0 h-0.5 bg-brand origin-left"
                   />
                 )}
-                <span className="block text-sm font-semibold">
-                  {slide.tab.title}
-                </span>
+                <span className="block text-sm font-semibold">{slide.tab.title}</span>
                 <span className="block mt-1 text-sm text-muted-foreground">{slide.tab.body}</span>
               </button>
             );
