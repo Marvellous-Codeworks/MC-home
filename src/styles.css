@@ -206,7 +206,8 @@
  * root gets data-drawn="true" (see useDrawOnView). The undrawn initial states only
  * apply under html.sketch-js (set by an inline script in the root head) and without
  * reduced motion, so with no JavaScript or with reduced motion everything shows in
- * its final state.
+ * its final state. If the client bundle never runs, the head script drops
+ * sketch-js after a few seconds (src/lib/boot-script.ts).
  */
 /*
  * Marker over whole lines of text (MarkerText): per line box, a solid paper layer,

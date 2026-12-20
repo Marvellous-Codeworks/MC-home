@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { ThemeProvider } from "../lib/theme";
 import { I18nProvider } from "../lib/i18n";
+import { bootScript } from "../lib/boot-script";
 import { ErrorPage, NotFoundPage } from "../components/page/StatusPages";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -66,12 +67,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
-  const themeInitScript = `(function(){document.documentElement.classList.add('sketch-js');try{var s=localStorage.getItem('mc.theme')||'system';var d=s==='dark'||(s==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(d)r.classList.add('dark');r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
+  // The bundle is running (any route, error pages too): cancel the head script's
+  // failsafe (see lib/boot-script).
+  useEffect(() => {
+    document.documentElement.classList.add("sketch-ready");
+  }, []);
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
         {children}

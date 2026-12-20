@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
+import { bootScript, SKETCH_FAILSAFE_MS } from "../../lib/boot-script";
 import { startDrawing } from "./useDrawOnView";
 import { Highlight } from "./Highlight";
 import { PenNote } from "./PenNote";
@@ -228,7 +229,36 @@ describe("sketch primitives markup", () => {
     expect(selectors.length).toBeGreaterThan(10);
     for (const sel of selectors) expect(sel.startsWith(".sketch-js ")).toBe(true);
     const shell = readFileSync(join(root, "src/routes/__root.tsx"), "utf8");
-    expect(shell).toContain("classList.add('sketch-js')");
+    expect(shell).toContain("__html: bootScript");
+    expect(bootScript).toContain("classList.add('sketch-js')");
+  });
+
+  test("failsafe: sketch-js is dropped after a delay unless the bundle marked sketch-ready", () => {
+    const run = (ready: boolean) => {
+      const classes = new Set<string>();
+      const classList = {
+        add: (c: string) => classes.add(c),
+        remove: (c: string) => classes.delete(c),
+        contains: (c: string) => classes.has(c),
+      };
+      const timers: { fn: () => void; ms: number }[] = [];
+      const doc = { documentElement: { classList, style: {} as Record<string, string> } };
+      new Function("document", "window", "localStorage", "setTimeout", bootScript)(
+        doc,
+        { matchMedia: () => ({ matches: false }) },
+        { getItem: () => null },
+        (fn: () => void, ms: number) => timers.push({ fn, ms }),
+      );
+      expect(classes.has("sketch-js")).toBe(true);
+      expect(timers.map((t) => t.ms)).toEqual([SKETCH_FAILSAFE_MS]);
+      if (ready) classes.add("sketch-ready");
+      timers[0].fn();
+      return classes.has("sketch-js");
+    };
+    expect(run(true)).toBe(true);
+    expect(run(false)).toBe(false);
+    const shell = readFileSync(join(import.meta.dir, "..", "..", "routes", "__root.tsx"), "utf8");
+    expect(shell).toContain('classList.add("sketch-ready")');
   });
 
   test("SketchButton: primary and secondary share the same drawn frame", () => {
