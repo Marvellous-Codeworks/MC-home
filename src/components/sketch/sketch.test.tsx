@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { startDrawing } from "./useDrawOnView";
 import { Highlight } from "./Highlight";
@@ -117,5 +119,21 @@ describe("sketch primitives markup", () => {
     );
     expect(shaft).toBeGreaterThan(write + 700);
     expect(head).toBeGreaterThan(shaft);
+  });
+
+  test("without JavaScript nothing starts hidden: undrawn states need html.sketch-js", () => {
+    const root = join(import.meta.dir, "..", "..", "..");
+    const css = readFileSync(join(root, "src/styles.css"), "utf8");
+    const motion = css.slice(
+      css.indexOf("@media (prefers-reduced-motion: no-preference) {\n  /* Pencil"),
+    );
+    const block = motion.slice(0, motion.indexOf("\n}\n"));
+    const selectors = [...block.matchAll(/^ {2}([^\s/*@}][^{;]*)\{/gm)].flatMap((m) =>
+      m[1].split(",").map((x) => x.trim()),
+    );
+    expect(selectors.length).toBeGreaterThan(10);
+    for (const sel of selectors) expect(sel.startsWith(".sketch-js ")).toBe(true);
+    const shell = readFileSync(join(root, "src/routes/__root.tsx"), "utf8");
+    expect(shell).toContain("classList.add('sketch-js')");
   });
 });
