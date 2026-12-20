@@ -36,6 +36,7 @@ import tmsAbout from "@/assets/tms-about.webp";
 import tmsKeyboard from "@/assets/tms-keyboard.webp";
 import { PenNote } from "@/components/sketch/PenNote";
 import { PenCheck } from "@/components/sketch/PenCheck";
+import { PencilFrame } from "@/components/sketch/PencilFrame";
 
 const TMS_STORE_URL =
   "https://chromewebstore.google.com/detail/the-marvellous-suspender/noogafoofpebimajpfpamcfhoaifemoa";
@@ -222,23 +223,23 @@ function Index() {
           </div>
         </HomeSection>
 
-        {/* Principles: a quiet full-width band right under the products, over scrolling code */}
-        <section className="relative isolate overflow-hidden bg-muted/40 py-12">
+        {/* Principles: paper plates over a band of scrolling code, which shows in the gutters */}
+        <section className="relative isolate overflow-hidden bg-muted/40 py-14">
           <CodeBackdrop className="-z-10" />
-          <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-10 md:gap-12`}>
+          <div className={`${SITE_CONTAINER} grid md:grid-cols-3 gap-8 md:gap-12`}>
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
               { n: "02", t: t("trust.02.t"), b: t("trust.02.b") },
               { n: "03", t: t("trust.03.t"), b: t("trust.03.b") },
             ].map((p, i) => (
-              <div key={p.n}>
+              <PencilFrame key={p.n} delay={i * 120} className="rounded-md bg-card p-6">
                 <span className="flex items-center gap-2 text-sm text-muted-foreground tabular-nums">
                   {p.n}
                   <PenCheck delay={i * 120} className="-mt-1" />
                 </span>
-                <h3 className="mt-2 text-base font-semibold">{p.t}</h3>
+                <h3 className="mt-2 text-base font-semibold text-foreground">{p.t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.b}</p>
-              </div>
+              </PencilFrame>
             ))}
           </div>
         </section>

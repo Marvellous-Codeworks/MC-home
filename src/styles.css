@@ -177,25 +177,16 @@
   --code-a: 14%;
   color: color-mix(in oklab, var(--color-foreground) var(--code-a), transparent);
   -webkit-mask-image:
-    linear-gradient(to bottom, transparent, black 25%, black 75%, transparent),
+    linear-gradient(to bottom, transparent, black 18%, black 82%, transparent),
     linear-gradient(to right, transparent, black 12%, black 88%, transparent);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, transparent, black 25%, black 75%, transparent),
+    linear-gradient(to bottom, transparent, black 18%, black 82%, transparent),
     linear-gradient(to right, transparent, black 12%, black 88%, transparent);
   mask-composite: intersect;
 }
 .dark .code-backdrop {
   --code-a: 17%;
-}
-/* One column runs right under the stacked texts on small screens: keep it fainter. */
-@media (max-width: 767px) {
-  .code-backdrop {
-    --code-a: 9%;
-  }
-  .dark .code-backdrop {
-    --code-a: 11%;
-  }
 }
 .code-kw {
   color: color-mix(in oklab, var(--color-pen) calc(var(--code-a) * 1.5), transparent);
