@@ -19,8 +19,6 @@ interface Slide {
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
   visual: ReactNode;
-  /** Keeps the text clear of a visual that can't sit behind it. */
-  narrow?: boolean;
 }
 
 /** Masks instead of overlays: the edges are transparent whatever the image's colors. */
@@ -39,6 +37,7 @@ function HeroImage({ src }: { src: string }) {
       className="hidden lg:block absolute -top-20 -bottom-10 right-0 w-[62%] pointer-events-none z-0"
     >
       <div className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-background via-background/60 to-transparent z-10" />
+      <div className="absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background to-transparent z-10" />
       <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent z-10" />
       <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-background to-transparent z-10" />
       <img
@@ -138,7 +137,6 @@ export function HeroCarousel() {
       primary: { label: t("product.learnMore"), href: "/tms-oauth-proxy" },
       secondary: { label: t("oauthproxy.cta.docs"), href: OAUTH_PROXY_DOCS_URL },
       visual: <ProxyFlow />,
-      narrow: true,
     },
   ];
 
@@ -173,20 +171,16 @@ export function HeroCarousel() {
               >
                 <div className="max-w-6xl mx-auto relative h-full flex flex-col justify-center">
                   {slide.visual}
-                  <div className="relative z-10">
+                  <div className="relative z-10 lg:max-w-[38rem]">
                     <div className="mb-6">
                       <Eyebrow>{slide.eyebrow}</Eyebrow>
                     </div>
-                    <Heading
-                      className={`text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-balance leading-[1.05] max-w-4xl ${slide.narrow ? "lg:max-w-[58%]" : ""}`}
-                    >
+                    <Heading className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-balance leading-[1.05] max-w-4xl">
                       {slide.title[0]}
                       {slide.title[1]}
                       {slide.title[2]}
                     </Heading>
-                    <p
-                      className={`mt-8 text-lg text-muted-foreground max-w-[50ch] text-pretty ${slide.narrow ? "lg:max-w-[58%]" : ""}`}
-                    >
+                    <p className="mt-8 text-lg text-muted-foreground max-w-[50ch] text-pretty">
                       {slide.subtitle}
                     </p>
                     <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -239,12 +233,6 @@ export function HeroCarousel() {
       <div
         aria-hidden
         className="pointer-events-none absolute -top-32 -right-32 -z-10 h-[32rem] w-[32rem] rounded-full bg-brand-warm opacity-60 blur-3xl dark:opacity-20"
-      />
-
-      {/* Background grid */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,white_70%,transparent_100%)]"
       />
     </header>
   );

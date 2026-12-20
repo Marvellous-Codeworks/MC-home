@@ -132,7 +132,7 @@ function Index() {
 
       <main>
         {/* Blog carousel */}
-        <section className="max-w-6xl mx-auto px-6 py-24 border-t border-border">
+        <section className="max-w-[75rem] mx-auto px-6 py-24 border-t border-border">
           <div className="mb-10">
             <SectionHeading
               title={t("blog.section")}
@@ -149,7 +149,7 @@ function Index() {
         {/* Extensions */}
         <section
           id="extensions"
-          className="scroll-mt-24 max-w-6xl mx-auto px-6 pb-24 border-t border-border"
+          className="scroll-mt-24 max-w-[75rem] mx-auto px-6 pb-24 border-t border-border"
         >
           <div className="mb-10 pt-24">
             <SectionHeading title={t("nav.extensions")} />
@@ -211,7 +211,7 @@ function Index() {
         </section>
 
         {/* Trust signals — extension-specific, keep it right under the extension showcase */}
-        <section className="max-w-6xl mx-auto px-6 py-24 border-t border-border">
+        <section className="max-w-[75rem] mx-auto px-6 py-24 border-t border-border">
           <div className="grid md:grid-cols-3 gap-12">
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
@@ -235,7 +235,7 @@ function Index() {
         {/* Self-hostable tools */}
         <section
           id="tools"
-          className="scroll-mt-24 max-w-6xl mx-auto px-6 pb-24 border-t border-border"
+          className="scroll-mt-24 max-w-[75rem] mx-auto px-6 pb-24 border-t border-border"
         >
           <div className="mb-10 pt-24">
             <SectionHeading title={t("nav.tools")} />
