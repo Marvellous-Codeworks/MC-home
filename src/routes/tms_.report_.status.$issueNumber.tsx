@@ -98,7 +98,12 @@ function TmsReportStatusPage() {
       <SiteNav />
       <main className={`${SITE_CONTAINER} pt-12 md:pt-16 pb-16 md:pb-20`}>
         <div className="max-w-2xl space-y-10">
-          {query.isLoading && <p className="text-sm text-muted-foreground">…</p>}
+          {query.isLoading && (
+            <p role="status" className="text-sm text-muted-foreground">
+              <span aria-hidden="true">…</span>
+              <span className="sr-only">{t("notif.loading")}</span>
+            </p>
+          )}
           {query.isError && !query.data && (
             <p role="alert" className={ALERT_ERROR}>
               {t("report.status.error")}
@@ -135,7 +140,7 @@ function TmsReportStatusPage() {
                     {/* GitHub-rendered markdown: links in brand, inline code in mono */}
                     <div
                       // design-allow-mono: only code elements of the comment body
-                      className="[&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-sm [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_a]:text-brand [&_a]:underline-offset-4 [&_a:hover]:underline [&_code]:font-mono [&_code]:text-[0.9em] [&_pre]:overflow-x-auto"
+                      className="[&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-sm [&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_a]:decoration-brand/40 [&_a:hover]:decoration-brand [&_code]:font-mono [&_code]:text-[0.9em] [&_pre]:overflow-x-auto"
                       dangerouslySetInnerHTML={{ __html: c.bodyHtml }}
                     />
                   </div>

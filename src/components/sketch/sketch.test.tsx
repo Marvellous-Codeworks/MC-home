@@ -59,6 +59,67 @@ describe("startDrawing", () => {
     expect(disconnected).toBe(false);
   });
 
+  test("tall element: drawn once it fills 40% of the viewport, even below 40% of itself", () => {
+    type Entry = {
+      isIntersecting: boolean;
+      intersectionRatio: number;
+      intersectionRect: { height: number };
+    };
+    const el: Fake = { dataset: {} };
+    let fire: (entries: Entry[]) => void = () => {};
+    let thresholds: number[] = [];
+    let disconnected = false;
+    startDrawing(el, {
+      matchMedia: () => ({ matches: false }),
+      innerHeight: 800,
+      IntersectionObserver: class {
+        constructor(cb: typeof fire, options?: { threshold?: number | number[] }) {
+          fire = cb;
+          thresholds = [options?.threshold ?? []].flat();
+        }
+        observe() {}
+        disconnect() {
+          disconnected = true;
+        }
+      },
+    });
+    // Lower steps are needed, or a tall element would never get a callback.
+    expect(Math.min(...thresholds)).toBeLessThan(0.1);
+    // A 3000px form: a sliver in view is not enough.
+    fire([{ isIntersecting: true, intersectionRatio: 0.05, intersectionRect: { height: 150 } }]);
+    expect(el.dataset.drawn).toBeUndefined();
+    // It now covers 400px of an 800px viewport, though only 13% of itself is visible.
+    fire([{ isIntersecting: true, intersectionRatio: 0.13, intersectionRect: { height: 400 } }]);
+    expect(el.dataset.drawn).toBe("true");
+    expect(disconnected).toBe(true);
+  });
+
+  test("short element: still needs 40% of itself in view", () => {
+    const el: Fake = { dataset: {} };
+    let fire: (
+      entries: {
+        isIntersecting: boolean;
+        intersectionRatio: number;
+        intersectionRect: { height: number };
+      }[],
+    ) => void = () => {};
+    startDrawing(el, {
+      matchMedia: () => ({ matches: false }),
+      innerHeight: 800,
+      IntersectionObserver: class {
+        constructor(cb: typeof fire) {
+          fire = cb;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    });
+    fire([{ isIntersecting: true, intersectionRatio: 0.2, intersectionRect: { height: 20 } }]);
+    expect(el.dataset.drawn).toBeUndefined();
+    fire([{ isIntersecting: true, intersectionRatio: 0.4, intersectionRect: { height: 40 } }]);
+    expect(el.dataset.drawn).toBe("true");
+  });
+
   test("motion allowed: drawn only once the element is in view", () => {
     const el: Fake = { dataset: {} };
     let fire: (entries: { isIntersecting: boolean }[]) => void = () => {};
@@ -222,12 +283,15 @@ describe("sketch primitives markup", () => {
     const button = html.match(/<button [^>]*>Send<\/button>/)?.[0] ?? "";
     expect(button).toContain('type="submit"');
     expect(button).toMatch(/ disabled=""/);
-    expect(button).toContain("disabled:opacity-50");
+    // The whole drawn button fades, frame included: the opacity is on the wrapper.
+    expect(html).toMatch(/^<div class="[^"]*opacity-50[^"]*"/);
+    expect(html.match(/opacity-50/g)).toHaveLength(1);
     expect(button).toContain("bg-foreground");
     expect(html.match(/<path /g)).toHaveLength(4);
     const plain = renderToStaticMarkup(<SketchButton>Post</SketchButton>);
     expect(plain).toMatch(/<button type="button"[^>]*>Post<\/button>/);
     expect(plain).not.toMatch(/ disabled=""/);
+    expect(plain).not.toContain("opacity-50");
   });
 
   test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {

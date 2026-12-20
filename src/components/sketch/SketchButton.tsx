@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { CTA_SKETCH_FRAMED, CTA_SKETCH_PRIMARY, CTA_SKETCH_SM, EDGE_TEXT } from "@/lib/design/cta";
 import { PencilFrame } from "./PencilFrame";
 
-/** A disabled button fades and stops reacting to hover. */
-const SKETCH_DISABLED =
-  "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none";
+/** A disabled button stops reacting to hover; the fade is on the frame wrapper. */
+const SKETCH_DISABLED = "disabled:pointer-events-none";
+/** Wrapper of a disabled button: frame and fill fade together. */
+const FRAME_DISABLED = "opacity-50 cursor-not-allowed";
 
 /** A link: goes somewhere. */
 interface LinkTarget {
@@ -60,6 +61,7 @@ export type SketchButtonProps = PrimaryProps | SecondaryProps;
  */
 export function SketchButton(props: SketchButtonProps) {
   const { children, delay = 0, className = "" } = props;
+  const disabled = props.href === undefined && !!props.disabled;
   const primary = props.variant === "primary";
   const size = primary ? "md" : (props.size ?? "md");
   const accent = primary ? undefined : props.accent;
@@ -90,7 +92,12 @@ export function SketchButton(props: SketchButtonProps) {
     );
 
   return (
-    <PencilFrame inline tone={primary ? "ink" : "pencil"} delay={delay} className={className}>
+    <PencilFrame
+      inline
+      tone={primary ? "ink" : "pencil"}
+      delay={delay}
+      className={`${className}${disabled ? ` ${FRAME_DISABLED}` : ""}`}
+    >
       {control}
     </PencilFrame>
   );

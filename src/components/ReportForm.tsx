@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -128,6 +128,13 @@ export function ReportForm({
 
   const type = useWatch({ control: form.control, name: "type" });
 
+  // When the form is replaced by the success message, move focus to its heading so
+  // screen readers announce it and keyboard users are not left on a removed button.
+  const successHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (status === "sent") successHeading.current?.focus();
+  }, [status]);
+
   async function onSubmit(values: FormValues) {
     setStatus("sending");
     try {
@@ -152,10 +159,14 @@ export function ReportForm({
 
   if (status === "sent") {
     return (
-      <div role="status" className="space-y-2">
-        <p className="text-base font-semibold tracking-[-0.01em]">
+      <div className="space-y-2">
+        <h2
+          ref={successHeading}
+          tabIndex={-1}
+          className="text-base font-semibold tracking-[-0.01em] outline-none"
+        >
           {t("report.form.success.title")}
-        </p>
+        </h2>
         <p className="text-sm text-muted-foreground leading-relaxed">
           {t("report.form.success.body").replace("{email}", form.getValues("email"))}
         </p>
