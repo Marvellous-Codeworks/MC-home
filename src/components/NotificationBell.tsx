@@ -69,7 +69,7 @@ export function NotificationBell() {
           aria-label={unreadCount > 0 ? `${t("notif.label")} (${unreadCount})` : t("notif.label")}
           className={`${NAV_ICON_BUTTON} relative`}
         >
-          <Bell className="h-3.5 w-3.5" aria-hidden />
+          <Bell aria-hidden />
           {unreadCount > 0 && (
             <span
               aria-hidden="true"

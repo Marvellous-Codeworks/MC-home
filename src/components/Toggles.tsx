@@ -38,7 +38,7 @@ export function ThemeCycleButton({
       title={label}
       className={NAV_ICON_BUTTON}
     >
-      <Icon className="h-3.5 w-3.5" aria-hidden />
+      <Icon aria-hidden />
     </button>
   );
 }
@@ -60,7 +60,7 @@ export function LanguageToggle() {
         title={t("lang.label")}
         className={NAV_ICON_BUTTON}
       >
-        <Languages className="h-3.5 w-3.5" aria-hidden />
+        <Languages aria-hidden />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-36">
         <DropdownMenuRadioGroup

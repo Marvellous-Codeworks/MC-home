@@ -101,7 +101,7 @@ export function MobileMenu({ primary, secondary }: MobileMenuProps) {
         }}
         className={`${NAV_ICON_BUTTON} lg:hidden`}
       >
-        {open ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
+        {open ? <X aria-hidden /> : <Menu aria-hidden />}
       </button>
       <div
         ref={panel}
