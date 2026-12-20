@@ -31,4 +31,15 @@ describe("ProductShowcase", () => {
     expect(html).not.toContain("lg:order-first");
     expect(html.indexOf("<h3")).toBeLessThan(html.indexOf("data-gallery"));
   });
+
+  test("stats sit in a footer strip under the whole card, not in the text column", () => {
+    const html = render({ statsLoading: true, githubLoading: true });
+    const article = html.indexOf("</article>");
+    const footer = html.indexOf("<footer");
+    expect(footer).toBeGreaterThan(article);
+    expect(html.slice(footer)).toContain("animate-pulse");
+    expect(html.slice(0, article)).not.toContain("animate-pulse");
+    // Separators are drawn by CSS, never as inline text a line could start with.
+    expect(html).not.toContain(">·<");
+  });
 });

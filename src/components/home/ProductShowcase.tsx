@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { ExtensionStats } from "@/lib/extension-stats.functions";
 import type { GithubStats } from "@/lib/github-stats.functions";
 import { useI18n } from "@/lib/i18n";
@@ -58,10 +58,10 @@ interface MetaItem {
 }
 
 const Skeleton = () => (
-  <span className="inline-block h-4 w-40 bg-muted animate-pulse rounded-sm align-middle" />
+  <span className="inline-block h-4 w-40 bg-foreground/10 animate-pulse rounded-sm align-middle" />
 );
 
-/** All stats on one muted line: values in ink, labels muted, items separated by a dot. */
+/** All stats in one muted row: values in ink, labels muted, items separated by a dot. */
 function StatsLine({
   stats,
   statsLoading,
@@ -165,25 +165,27 @@ function StatsLine({
       });
   }
 
+  // Each item carries its own dot in its left padding; the list is pulled left by the
+  // same amount inside a clipping box, so the dot of whatever item starts a line is
+  // cut off and no line ever begins or ends with a stray separator.
   return (
-    <p className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground leading-relaxed">
-      {items.map((item, i) => (
-        <Fragment key={item.key}>
-          {i > 0 && (
-            <span aria-hidden="true" className="text-muted-foreground/50">
-              ·
-            </span>
-          )}
-          <span title={item.tip} className="whitespace-nowrap">
+    <div className="overflow-hidden">
+      <ul className="-ml-6 flex min-h-6 flex-wrap items-center gap-y-1 text-sm text-muted-foreground leading-6">
+        {items.map((item) => (
+          <li
+            key={item.key}
+            title={item.tip}
+            className="relative whitespace-nowrap pl-6 before:absolute before:left-2.5 before:text-muted-foreground/50 before:content-['·']"
+          >
             {item.node}
-          </span>
-        </Fragment>
-      ))}
-    </p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-/** One full-width product row: copy, features, CTAs and stats beside the screenshot gallery. */
+/** One full-width product row: copy, features and CTAs beside the screenshot gallery, stats in a footer strip. */
 export function ProductShowcase({
   name,
   description,
@@ -241,13 +243,6 @@ export function ProductShowcase({
               </a>
             )}
           </div>
-
-          <StatsLine
-            stats={stats}
-            statsLoading={statsLoading}
-            github={github}
-            githubLoading={githubLoading}
-          />
         </div>
 
         <div data-gallery className={`w-full ${reverse ? "lg:order-first" : ""}`}>
@@ -261,6 +256,15 @@ export function ProductShowcase({
           </div>
         </div>
       </article>
+      {/* Stats footer: a tinted strip across the whole card */}
+      <footer className="rounded-b-md border-t border-border bg-muted/40 px-6 md:px-8 py-3">
+        <StatsLine
+          stats={stats}
+          statsLoading={statsLoading}
+          github={github}
+          githubLoading={githubLoading}
+        />
+      </footer>
     </PencilFrame>
   );
 }
