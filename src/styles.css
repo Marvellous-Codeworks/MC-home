@@ -40,8 +40,6 @@
   --color-pencil: var(--pencil);
   --color-pen: var(--pen);
   --color-highlighter: var(--highlighter);
-  --color-sticky: var(--sticky);
-  --color-sticky-ink: var(--sticky-ink);
   --color-tape: var(--tape);
   --color-marker-invert: var(--marker-invert);
   --color-marker-invert-fg: var(--marker-invert-fg);
@@ -75,13 +73,11 @@
   --brand-warm: oklch(0.97 0.04 85);
   --ring: var(--brand);
 
-  /* Sketchbook layer: drawing paper, pencil, ballpoint, highlighter, sticky note */
+  /* Sketchbook layer: drawing paper, pencil, ballpoint, highlighter */
   --paper: oklch(0.993 0.002 100);
   --pencil: oklch(0.42 0.01 265);
   --pen: oklch(0.52 0.19 262);
   --highlighter: oklch(0.9 0.16 95 / 0.75);
-  --sticky: oklch(0.95 0.09 100);
-  --sticky-ink: oklch(0.32 0.04 80);
   /* Masking tape over the screenshot mats */
   --tape: oklch(0.18 0.006 265 / 0.1);
   /* Inverted marker (MarkerText): washed ink band with paper-coloured text */
@@ -118,8 +114,6 @@
   --pencil: oklch(0.75 0.01 265);
   --pen: oklch(0.72 0.14 262);
   --highlighter: oklch(0.75 0.15 95 / 0.35);
-  --sticky: oklch(0.82 0.08 100);
-  --sticky-ink: oklch(0.25 0.03 80);
   --tape: oklch(0.9 0.02 95 / 0.22);
   --marker-invert: oklch(0.93 0.01 90 / 0.88);
   --marker-invert-fg: oklch(0.17 0.005 265);

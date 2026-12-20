@@ -85,7 +85,7 @@ describe("design guard", () => {
     expect(css).toContain('--font-sans: "Geist"');
     expect(css).toContain('--font-mono: "Geist Mono"');
     expect(css).toContain('--font-hand: "Caveat"');
-    for (const token of ["paper", "pencil", "pen", "highlighter", "sticky", "sticky-ink"]) {
+    for (const token of ["paper", "pencil", "pen", "highlighter"]) {
       expect(css.match(new RegExp(`--${token}:`, "g"))?.length).toBe(2);
       expect(css).toContain(`--color-${token}: var(--${token})`);
     }
