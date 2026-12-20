@@ -193,10 +193,23 @@ describe("sketch primitives markup", () => {
         Edge
       </SketchButton>,
     );
-    expect(html).toMatch(/<a [^>]*class="[^"]*text-\[#0b7acc\][^"]*"[^>]*>Edge<\/a>/);
-    expect(html).toContain("text-pencil");
+    const anchor = html.match(/<a [^>]*>Edge<\/a>/)?.[0] ?? "";
+    const anchorClasses = anchor.match(/class="([^"]*)"/)?.[1].split(/\s+/) ?? [];
+    expect(anchor).toContain('data-accent="edge"');
+    expect(anchorClasses).toContain("text-[#0b7acc]");
+    expect(anchorClasses).toContain("dark:text-[#4ab4f5]");
+    // The only text colours on the link are the Edge ones: nothing there to compete.
+    const colours = anchorClasses.filter((c) =>
+      /^(dark:)?text-(?!sm$|xs$|base$|lg$|xl$|\d)/.test(c),
+    );
+    expect(colours.sort()).toEqual(["dark:text-[#4ab4f5]", "text-[#0b7acc]"]);
+    // The pencil colour is on the frame's svg, a different element.
+    const svg = html.match(/<svg [^>]*>/)?.[0] ?? "";
+    expect(svg).toContain("text-pencil");
+    expect(svg).not.toContain("#0b7acc");
     const plain = renderToStaticMarkup(<SketchButton href="/x">X</SketchButton>);
     expect(plain).not.toContain("#0b7acc");
+    expect(plain).not.toContain("data-accent");
   });
 
   test("RobotReveal: guides are erased by an aria-hidden eraser, intro-only", () => {

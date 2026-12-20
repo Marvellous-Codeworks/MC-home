@@ -119,9 +119,21 @@ export function ExtensionPage({
               </p>
 
               <div className="relative mt-8 flex flex-wrap items-center gap-3 md:pb-9">
-                <SketchButton href={storeUrl} variant="primary" external delay={450}>
-                  {t("card.cta.store")}
-                </SketchButton>
+                {/* The note hangs from the store button itself, whatever its label length */}
+                <span className="relative inline-flex">
+                  <SketchButton href={storeUrl} variant="primary" external delay={450}>
+                    {t("card.cta.store")}
+                  </SketchButton>
+                  <PenNote
+                    arrow="up-left"
+                    hideBelow="md"
+                    delay={900}
+                    rotate={-3}
+                    className="left-1/2 top-full mt-1"
+                  >
+                    {t("sketch.start")}
+                  </PenNote>
+                </span>
                 {edgeUrl && (
                   <SketchButton href={edgeUrl} accent="edge" external delay={600}>
                     {t("card.cta.edge")}
@@ -130,15 +142,6 @@ export function ExtensionPage({
                 <SketchButton href={repoUrl} external delay={edgeUrl ? 750 : 600}>
                   {t("card.cta.source")}
                 </SketchButton>
-                <PenNote
-                  arrow="up-left"
-                  hideBelow="md"
-                  delay={900}
-                  rotate={-3}
-                  className="bottom-0 left-24"
-                >
-                  {t("sketch.start")}
-                </PenNote>
               </div>
             </div>
 
@@ -163,7 +166,7 @@ export function ExtensionPage({
         {/* Screenshots: a sheet pinned on a pencil-framed card */}
         <PageSection>
           <div className="mb-6">
-            <SectionHeading title="Screenshots" />
+            <SectionHeading title={t("product.screenshots")} />
           </div>
           <PencilFrame className="rounded-md bg-card">
             <div className="p-3 md:p-6">
