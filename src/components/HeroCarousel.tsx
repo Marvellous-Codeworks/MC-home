@@ -2,16 +2,14 @@ import { useCallback, useState, type ReactNode } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useEmblaState } from "@/hooks/use-embla-state";
 import { useI18n } from "@/lib/i18n";
+import { CTA_PRIMARY, CTA_SECONDARY } from "@/lib/design/cta";
+import { Eyebrow } from "@/components/design/Eyebrow";
 import heroChrome from "@/assets/hero-chrome-opt.webp";
 import logdropDashboard from "@/assets/logdrop-admin-dashboard.webp";
 
 const LOGDROP_DOCS_URL = "https://kb.marvellouscode.works/docs/logdrop/overview";
 const OAUTH_PROXY_DOCS_URL = "https://kb.marvellouscode.works/docs/tms-oauth-proxy/overview";
 
-const CTA_BASE =
-  "h-11 px-6 font-mono font-bold text-xs uppercase tracking-widest inline-flex items-center justify-center transition-colors rounded-sm";
-const CTA_PRIMARY = `${CTA_BASE} bg-primary text-primary-foreground hover:bg-foreground`;
-const CTA_SECONDARY = `${CTA_BASE} border border-border hover:bg-accent`;
 
 interface Slide {
   id: string;
@@ -29,7 +27,7 @@ interface Slide {
 /** Masks instead of overlays: the edges are transparent whatever the image's colors. */
 const FADE_ALL_EDGES = {
   maskImage:
-    "linear-gradient(to right, transparent, #000 45%, #000 75%, transparent), linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent)",
+    "linear-gradient(to right, transparent, black 45%, black 75%, transparent), linear-gradient(to bottom, transparent, black 25%, black 75%, transparent)",
   maskComposite: "intersect",
   WebkitMaskComposite: "source-in",
 } as const;
@@ -83,15 +81,18 @@ function ProxyFlow() {
       aria-hidden
       className="hidden lg:flex absolute -top-20 -bottom-10 right-0 w-[62%] items-center justify-end pointer-events-none z-0 opacity-70"
       style={{
-        maskImage: "linear-gradient(to right, transparent, #000 50%)",
+        maskImage: "linear-gradient(to right, transparent, black 50%)",
       }}
     >
       <div className="w-[62%]">
         {steps.map((step, i) => (
           <div key={step.name}>
             {i > 0 && <div className="ml-8 h-8 w-px bg-border" />}
-            <div className={`border p-6 ${step.highlight ? "border-primary" : "border-border"}`}>
-              <p className="font-mono text-sm font-bold uppercase tracking-widest">{step.name}</p>
+            <div
+              className={`rounded-lg border p-6 ${step.highlight ? "border-foreground" : "border-border"}`}
+            >
+              <p className="text-sm font-semibold">{step.name}</p>
+              {/* design-allow-mono: the step body is protocol text */}
               <p className="mt-2 font-mono text-sm text-muted-foreground">{step.body}</p>
             </div>
           </div>
@@ -174,18 +175,18 @@ export function HeroCarousel() {
                 <div className="max-w-6xl mx-auto relative h-full flex flex-col justify-center">
                   {slide.visual}
                   <div className="relative z-10">
-                    <p className="font-mono text-xs font-bold text-primary uppercase tracking-widest mb-6">
-                      {slide.eyebrow}
-                    </p>
+                    <div className="mb-6">
+                      <Eyebrow>{slide.eyebrow}</Eyebrow>
+                    </div>
                     <Heading
-                      className={`text-5xl md:text-7xl font-mono font-extrabold tracking-tight text-balance leading-[0.9] max-w-4xl ${slide.narrow ? "lg:max-w-[58%]" : ""}`}
+                      className={`text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-balance leading-[1.05] max-w-4xl ${slide.narrow ? "lg:max-w-[58%]" : ""}`}
                     >
                       {slide.title[0]}
-                      <span className="text-primary">{slide.title[1]}</span>
+                      {slide.title[1]}
                       {slide.title[2]}
                     </Heading>
                     <p
-                      className={`mt-8 text-xl text-muted-foreground max-w-[50ch] text-pretty ${slide.narrow ? "lg:max-w-[58%]" : ""}`}
+                      className={`mt-8 text-lg text-muted-foreground max-w-[50ch] text-pretty ${slide.narrow ? "lg:max-w-[58%]" : ""}`}
                     >
                       {slide.subtitle}
                     </p>
@@ -207,7 +208,7 @@ export function HeroCarousel() {
 
       {/* Always visible, so the three products read at a glance */}
       <div className="px-6 pb-16">
-        <div className="max-w-6xl mx-auto grid sm:grid-cols-3 border border-border bg-background">
+        <div className="max-w-6xl mx-auto grid sm:grid-cols-3 rounded-lg border border-border bg-background overflow-hidden">
           {slides.map((slide, i) => {
             const active = i === selected;
             return (
@@ -216,7 +217,7 @@ export function HeroCarousel() {
                 type="button"
                 onClick={() => emblaApi?.scrollTo(i)}
                 aria-current={active}
-                className={`relative p-4 text-left border-border not-last:border-b sm:not-last:border-b-0 sm:not-last:border-r transition-colors hover:bg-accent ${active ? "" : "text-muted-foreground"}`}
+                className={`relative p-4 text-left border-border not-last:border-b sm:not-last:border-b-0 sm:not-last:border-r transition-colors hover:bg-muted ${active ? "" : "text-muted-foreground"}`}
               >
                 {active && (
                   <span
@@ -224,10 +225,10 @@ export function HeroCarousel() {
                     aria-hidden
                     onAnimationEnd={next}
                     style={{ animationPlayState: paused ? "paused" : "running" }}
-                    className="hero-progress absolute inset-x-0 top-0 h-0.5 bg-primary origin-left"
+                    className="hero-progress absolute inset-x-0 top-0 h-0.5 bg-brand origin-left"
                   />
                 )}
-                <span className="block font-mono text-xs font-bold uppercase tracking-widest">
+                <span className="block text-sm font-semibold">
                   {slide.tab.title}
                 </span>
                 <span className="block mt-1 text-sm text-muted-foreground">{slide.tab.body}</span>
@@ -237,10 +238,16 @@ export function HeroCarousel() {
         </div>
       </div>
 
+      {/* Soft warm glow, top right */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-32 -right-32 -z-10 h-[32rem] w-[32rem] rounded-full bg-brand-warm opacity-60 blur-3xl dark:opacity-20"
+      />
+
       {/* Background grid */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#fff_70%,transparent_100%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,white_70%,transparent_100%)]"
       />
     </header>
   );

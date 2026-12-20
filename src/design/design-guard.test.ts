@@ -13,6 +13,7 @@ export const RESTYLED_FILES: string[] = [
   "src/components/design/SectionHeading.tsx",
   "src/components/SiteNav.tsx",
   "src/components/SiteFooter.tsx",
+  "src/components/HeroCarousel.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";
