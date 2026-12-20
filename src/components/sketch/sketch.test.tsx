@@ -198,24 +198,31 @@ describe("sketch primitives markup", () => {
     expect(base).toMatch(/\.sketch-eraser,\s*\.sketch-crumb \{\s*display: none;/);
   });
 
-  test("RobotReveal poses: decorative, only the first pose visible until the ring starts", () => {
+  test("RobotReveal poses: all on the ring from the start, each sketched before its image", () => {
+    const lines = [{ group: "head" as const, d: ["M0 0 L10 10"] }];
     const html = renderToStaticMarkup(
       <RobotReveal
         src="/a.webp"
         poses={[
-          { src: "/b.webp", scale: 0.8 },
-          { src: "/c.webp", scale: 0.84 },
+          { src: "/b.webp", scale: 0.8, sketch: lines },
+          { src: "/c.webp", scale: 0.84, sketch: lines },
         ]}
       />,
     );
     const poses = [
       ...html.matchAll(
-        /<div class="sketch-pose[^"]*" style="([^"]*)"><img src="([^"]*)" alt="" aria-hidden="true"/g,
+        /<div class="sketch-pose[^"]*" style="([^"]*)">(.*?)<img src="([^"]*)" alt="" aria-hidden="true"[^>]*style="([^"]*)"/g,
       ),
     ];
-    expect(poses.map((m) => m[2])).toEqual(["/a.webp", "/b.webp", "/c.webp"]);
+    expect(poses.map((m) => m[3])).toEqual(["/a.webp", "/b.webp", "/c.webp"]);
     expect(poses[0][1]).toContain("opacity:1");
-    expect(poses[1][1]).toContain("opacity:0.000");
-    expect(poses[2][1]).toContain("opacity:0.000");
+    // Sides already at their ring opacity: nothing pops in later.
+    for (const p of poses.slice(1))
+      expect(Number(p[1].match(/opacity:([\d.]+)/)?.[1])).toBeGreaterThan(0.3);
+    for (const p of poses) expect(p[2]).toContain("sketch-fade");
+    // Images wipe in one after the other.
+    const delays = poses.map((p) => Number(p[4].match(/--sketch-delay:(\d+)ms/)?.[1]));
+    expect(delays[1]).toBeGreaterThan(delays[0]);
+    expect(delays[2]).toBeGreaterThan(delays[1]);
   });
 });

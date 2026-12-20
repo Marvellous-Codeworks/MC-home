@@ -1,7 +1,13 @@
 """
 Trace the mascot's dark outline into the line art used by the hero's sketch-to-image reveal.
 
-  python scripts/trace-robot.py src/assets/suspendy-guy-success.webp src/components/sketch/robot-sketch-paths.ts
+  python scripts/trace-robot.py <image> <out.ts> [CONST_NAME] [epsilon]
+
+  e.g. python scripts/trace-robot.py src/assets/suspendy-guy-lotus.webp \
+         src/components/sketch/robot-sketch-lotus.ts ROBOT_SKETCH_LOTUS 1.6
+
+Images are scaled to 840x840 first, so every pose shares one viewBox and one set of
+thresholds. Raise epsilon to trade detail for a smaller file (aim for about 10 KB).
 
 Needs numpy, opencv-python-headless and scikit-image (use a throwaway venv).
 Run `bunx prettier --write` on the output afterwards.
@@ -13,7 +19,12 @@ import numpy as np, cv2
 from skimage.morphology import skeletonize
 
 src, out_ts = sys.argv[1], sys.argv[2]
+name = sys.argv[3] if len(sys.argv) > 3 else "ROBOT_SKETCH"
+eps = float(sys.argv[4]) if len(sys.argv) > 4 else 1.6
+SIZE = 840
 img = cv2.imread(src, cv2.IMREAD_UNCHANGED)
+if img.shape[:2] != (SIZE, SIZE):
+    img = cv2.resize(img, (SIZE, SIZE), interpolation=cv2.INTER_CUBIC)
 h, w = img.shape[:2]
 bgr, a = img[:, :, :3].astype(np.float32), img[:, :, 3]
 lum = 0.114 * bgr[:, :, 0] + 0.587 * bgr[:, :, 1] + 0.299 * bgr[:, :, 2]
@@ -65,7 +76,7 @@ for path in paths:
     length = cv2.arcLength(arr, False)
     if length < 25:
         continue
-    simp = cv2.approxPolyDP(arr, 1.6, False).reshape(-1, 2)
+    simp = cv2.approxPolyDP(arr, eps, False).reshape(-1, 2)
     if len(simp) < 2:
         continue
     result.append({"len": float(length), "pts": simp.tolist()})
@@ -76,19 +87,20 @@ groups = {"head": [], "body": [], "arms": [], "legs": []}
 for r in data["paths"]:
     xs = [p[0] for p in r["pts"]]; ys = [p[1] for p in r["pts"]]
     cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
-    if cy < 300 and 230 < cx < 600:
+    # Fractions of the 840 box (head 300/840, arms outside 330..560 above 430, ...).
+    if cy < 0.357 * h and 0.274 * w < cx < 0.714 * w:
         g = "head"
-    elif (cx < 330 or cx > 560) and cy < 430:
+    elif (cx < 0.393 * w or cx > 0.667 * w) and cy < 0.512 * h:
         g = "arms"
-    elif cy < 500:
+    elif cy < 0.595 * h:
         g = "body"
     else:
         g = "legs"
     d = "M" + " L".join(f"{x} {y}" for x, y in r["pts"])
     groups[g].append((min(ys), d))
-out = ["// Generated from src/assets/suspendy-guy-success.webp by scripts/trace-robot.py. Do not edit by hand.",
+out = [f"// Generated from {src} by scripts/trace-robot.py. Do not edit by hand.",
        "/** Outline of the mascot, 840x840, grouped in drawing order (top to bottom within each group). */",
-       "export const ROBOT_SKETCH: { group: \"head\" | \"body\" | \"arms\" | \"legs\"; d: string[] }[] = ["]
+       f"export const {name}: {{ group: \"head\" | \"body\" | \"arms\" | \"legs\"; d: string[] }}[] = ["]
 for g in ["head", "body", "arms", "legs"]:
     ds = [d for _, d in sorted(groups[g])]
     out.append(f'  {{ group: "{g}", d: [')

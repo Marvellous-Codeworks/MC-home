@@ -6,14 +6,16 @@ import { PenNote } from "@/components/sketch/PenNote";
 import { MarkerCircle } from "@/components/sketch/MarkerCircle";
 import { RobotReveal } from "@/components/sketch/RobotSketch";
 import { SketchButton } from "@/components/sketch/SketchButton";
+import { ROBOT_SKETCH_WAVING } from "@/components/sketch/robot-sketch-waving";
+import { ROBOT_SKETCH_LOTUS } from "@/components/sketch/robot-sketch-lotus";
 import mascot from "@/assets/suspendy-guy-success.webp";
 import mascotWaving from "@/assets/suspendy-guy.webp";
 import mascotZen from "@/assets/suspendy-guy-lotus.webp";
 
-/** Poses that follow the cheering one, scaled to match its framing. */
+/** The other poses on the ring, scaled to match the cheering one, with their line art. */
 const MASCOT_POSES = [
-  { src: mascotWaving, scale: 0.8 },
-  { src: mascotZen, scale: 0.84 },
+  { src: mascotWaving, scale: 0.8, sketch: ROBOT_SKETCH_WAVING },
+  { src: mascotZen, scale: 0.84, sketch: ROBOT_SKETCH_LOTUS },
 ];
 
 export interface HeroProofState {

@@ -1,6 +1,8 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { ConstructionLines } from "./ConstructionLines";
 import { ROBOT_SKETCH } from "./robot-sketch-paths";
+
+export type PoseSketch = typeof ROBOT_SKETCH;
 import { sketchDelay, useDrawOnView } from "./useDrawOnView";
 
 /** When each part of the robot starts drawing (ms after the hero enters view). */
@@ -17,7 +19,10 @@ const ERASER_ENTER = 200;
 const ERASER_SCRUB = 1400;
 const ERASER_TOTAL = 1850;
 
-/** After the eraser leaves, the poses start taking turns in the middle. */
+/** Side poses sketch and wipe in a little after the front one (ms per ring slot). */
+const POSE_STAGGER = 150;
+
+/** As soon as the eraser leaves, the ring starts turning. */
 const CAROUSEL_START = ERASER_START + ERASER_TOTAL + 150;
 
 /** A few crumbs dropped along the way: where (% of the box) and when (ms). */
@@ -43,7 +48,6 @@ function Eraser() {
 /** Ring motion: each step turns the ring by 120°, then it rests on the new front pose. */
 const TURN_MS = 1000;
 const DWELL_MS = 1800;
-const GROW_MS = 700;
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -51,19 +55,18 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /**
  * Where a pose sits on the ring at angle `deg` (0 = front, ±120 = sides, 180 = back):
  * a horizontal ellipse seen slightly from above, smaller and dimmer toward the back.
- * `grow` (0–1) fades the non-front poses in from nothing at the start.
  */
-function ringPlacement(deg: number, grow = 1, width = 440, rest = false) {
+function ringPlacement(deg: number, width = 440, rest = false) {
   const rad = (deg * Math.PI) / 180;
   const front = (1 + Math.cos(rad)) / 2;
-  const scale = lerp(0.34, 1, front) * (grow < 1 ? lerp(0, 1, grow) : 1);
+  const scale = lerp(0.34, 1, front);
   // At rest, snap to half pixels so the images do not shimmer between frames.
   const snap = (n: number) => (rest ? Math.round(n * 2) / 2 : Math.round(n * 100) / 100);
   const x = snap(0.4 * width * Math.sin(rad));
   const y = snap(0.12 * width * (1 - front));
   return {
     transform: `translate3d(${x}px, ${y}px, 0) scale(${scale.toFixed(3)})`,
-    opacity: (lerp(0.3, 1, front) * grow).toFixed(3),
+    opacity: lerp(0.3, 1, front).toFixed(3),
     zIndex: String(Math.round(front * 10)),
   };
 }
@@ -89,7 +92,7 @@ function usePoseRing(
     const step = 360 / count;
     let started = false;
     let visible = true;
-    let phase: "grow" | "dwell" | "turn" = "grow";
+    let phase: "dwell" | "turn" = "turn";
     let t = 0;
     let angle = 0;
     let from = 0;
@@ -99,11 +102,11 @@ function usePoseRing(
 
     const running = () => started && visible && document.visibilityState === "visible";
 
-    const apply = (grow: number, rest = false) => {
+    const apply = (rest = false) => {
       const width = el.offsetWidth || 440;
       items.current.forEach((item, i) => {
         if (!item) return;
-        const p = ringPlacement(angle + i * step, i === 0 ? 1 : grow, width, rest);
+        const p = ringPlacement(angle + i * step, width, rest);
         item.style.transform = p.transform;
         item.style.opacity = p.opacity;
         item.style.zIndex = p.zIndex;
@@ -117,16 +120,13 @@ function usePoseRing(
       }
       t += Math.min(now - last, 100);
       last = now;
-      if (phase === "grow") {
-        apply(ease(Math.min(t / GROW_MS, 1)), t >= GROW_MS);
-        if (t >= GROW_MS) [phase, t] = ["dwell", 0];
-      } else if (phase === "dwell") {
+      if (phase === "dwell") {
         if (t >= DWELL_MS) [phase, t, from] = ["turn", 0, angle];
       } else {
         // Right to left: the pose on the right comes to the front.
         const done = t >= TURN_MS;
         angle = done ? from - step : from - step * ease(t / TURN_MS);
-        apply(1, done);
+        apply(done);
         if (done) [phase, t] = ["dwell", 0];
       }
       raf = requestAnimationFrame(frame);
@@ -170,29 +170,67 @@ function usePoseRing(
   }, [box, items, count]);
 }
 
+/** Pencil line art of one pose, drawn part by part from `offset` ms, then faded out. */
+function PoseLines({ sketch, offset }: { sketch: PoseSketch; offset: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 840 840"
+      className="sketch-fade pointer-events-none absolute inset-0 h-full w-full text-pencil"
+      style={sketchDelay(REVEAL_DELAY + 150 + offset)}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {sketch.map(({ group, d }) => (
+        <g key={group}>
+          {d.map((path, i) => (
+            <path
+              key={i}
+              d={path}
+              pathLength={1}
+              className="sketch-stroke"
+              style={sketchDelay(
+                offset + GROUP_START[group] + Math.min(i * STROKE_STAGGER, MAX_GROUP_SPREAD),
+                { ["--sketch-dur" as string]: `${STROKE_MS}ms` },
+              )}
+            />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /**
  * The mascot as it is being sketched: guides, then pencil line art traced from the
- * image itself (see scripts/trace-robot.py), then the real image wipes in over it
- * while the pencil fades out, and an eraser rubs the guides away behind the robot.
- * With reduced motion (or no JavaScript) the image shows at once and neither the
- * sketch, the guides nor the eraser is ever visible. Keeps the box size of the plain
- * image (no layout shift). Afterwards, if `poses` are given, the mascot keeps changing
- * pose: the three stand on a slowly turning ring, the front one large, the others
- * smaller and dimmer toward the back, turning right to left. Static first pose with reduced motion or without JavaScript.
+ * images themselves (see scripts/trace-robot.py), then the real images wipe in over
+ * it while the pencil fades out, and an eraser rubs the guides away. All the poses
+ * stand on their ring from the start (front large, sides smaller and dimmer) and are
+ * sketched together, the sides a beat after the front, so nothing appears later; once
+ * the eraser leaves, the ring turns right to left, resting on each pose in turn.
+ * With reduced motion (or no JavaScript) the images show at once, at rest on the
+ * ring, and neither the sketch, the guides nor the eraser is ever visible. Keeps the
+ * box size of the plain image (no layout shift).
  */
 export function RobotReveal({
   src,
+  sketch,
   poses = [],
   className = "",
 }: {
   src: string;
-  /** Further poses for the carousel, each with a scale that evens out its framing. */
-  poses?: { src: string; scale: number }[];
+  /** Line art of the main pose (defaults to the cheering mascot). */
+  sketch?: PoseSketch;
+  /** Further poses on the ring, each with its line art and a scale that evens out its framing. */
+  poses?: { src: string; scale: number; sketch?: PoseSketch }[];
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useDrawOnView(ref, true);
-  const all = [{ src, scale: 1 }, ...poses];
+  const all = [{ src, scale: 1, sketch: sketch ?? ROBOT_SKETCH }, ...poses];
   const items = useRef<(HTMLDivElement | null)[]>([]);
   usePoseRing(ref, items, all.length);
   return (
@@ -201,34 +239,6 @@ export function RobotReveal({
         className="inset-0 h-full w-full"
         erase={{ at: ERASER_START + ERASER_ENTER, ms: ERASER_SCRUB }}
       />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 840 840"
-        className="sketch-fade pointer-events-none absolute inset-0 h-full w-full text-pencil"
-        style={sketchDelay(REVEAL_DELAY + 150)}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {ROBOT_SKETCH.map(({ group, d }) => (
-          <g key={group}>
-            {d.map((path, i) => (
-              <path
-                key={i}
-                d={path}
-                pathLength={1}
-                className="sketch-stroke"
-                style={sketchDelay(
-                  GROUP_START[group] + Math.min(i * STROKE_STAGGER, MAX_GROUP_SPREAD),
-                  { ["--sketch-dur" as string]: `${STROKE_MS}ms` },
-                )}
-              />
-            ))}
-          </g>
-        ))}
-      </svg>
       {/* Clip box a little larger than the robot, so the eraser never widens the page. */}
       <div aria-hidden="true" className="pointer-events-none absolute -inset-12 overflow-hidden">
         <div
@@ -251,31 +261,40 @@ export function RobotReveal({
         />
       ))}
       <div className="relative h-full w-full">
-        {all.map((pose, i) => (
-          <div
-            key={pose.src}
-            ref={(node) => {
-              items.current[i] = node;
-            }}
-            className={`sketch-pose ${i === 0 ? "relative" : "absolute inset-0"} h-full w-full`}
-            style={ringPlacement((i * 360) / all.length, i === 0 ? 1 : 0)}
-          >
-            <img
-              src={pose.src}
-              alt=""
-              aria-hidden="true"
-              width={840}
-              height={840}
-              decoding="async"
-              className={`h-full w-full ${i === 0 ? "sketch-reveal" : ""}`}
-              style={
-                i === 0
-                  ? sketchDelay(REVEAL_DELAY)
-                  : { transform: `translateY(${(1 - pose.scale) * 30}%) scale(${pose.scale})` }
-              }
-            />
-          </div>
-        ))}
+        {all.map((pose, i) => {
+          const offset = i * POSE_STAGGER;
+          return (
+            <div
+              key={pose.src}
+              ref={(node) => {
+                items.current[i] = node;
+              }}
+              className={`sketch-pose ${i === 0 ? "relative" : "absolute inset-0"} h-full w-full`}
+              style={ringPlacement((i * 360) / all.length, 440, true)}
+            >
+              <div
+                className="relative h-full w-full"
+                style={
+                  pose.scale === 1
+                    ? undefined
+                    : { transform: `translateY(${(1 - pose.scale) * 30}%) scale(${pose.scale})` }
+                }
+              >
+                {pose.sketch && <PoseLines sketch={pose.sketch} offset={offset} />}
+                <img
+                  src={pose.src}
+                  alt=""
+                  aria-hidden="true"
+                  width={840}
+                  height={840}
+                  decoding="async"
+                  className="sketch-reveal relative h-full w-full"
+                  style={sketchDelay(REVEAL_DELAY + offset)}
+                />
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
