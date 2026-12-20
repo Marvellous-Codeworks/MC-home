@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
+import { useI18n } from "@/lib/i18n";
 
 export interface ScreenshotSlide {
   src: string;
@@ -15,6 +16,7 @@ interface ScreenshotCarouselProps {
  * below the image so they never cover it.
  */
 export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
+  const { t } = useI18n();
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [current, setCurrent] = useState(0);
 
@@ -48,7 +50,7 @@ export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
         <button
           type="button"
           onClick={() => emblaApi?.scrollPrev()}
-          aria-label="Previous screenshot"
+          aria-label={t("lightbox.prev")}
           className={arrow}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -65,7 +67,7 @@ export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
             key={i}
             type="button"
             onClick={() => scrollTo(i)}
-            aria-label={`Go to screenshot ${i + 1}`}
+            aria-label={t("carousel.goto", { n: i + 1 })}
             aria-current={i === current}
             className="h-6 w-4 flex items-center justify-center"
           >
@@ -81,7 +83,7 @@ export function ScreenshotCarousel({ slides }: ScreenshotCarouselProps) {
         <button
           type="button"
           onClick={() => emblaApi?.scrollNext()}
-          aria-label="Next screenshot"
+          aria-label={t("lightbox.next")}
           className={arrow}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
