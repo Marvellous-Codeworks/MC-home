@@ -45,12 +45,23 @@ function Eraser() {
   );
 }
 
-/** Ring motion: each step turns the ring by 120°, then it rests on the new front pose. */
-const TURN_MS = 1000;
-const DWELL_MS = 1800;
+/**
+ * Ring motion: one full turn every RING_TURN_MS at constant speed, never resting on a
+ * pose (about 3.5 s per pose passing the front). It eases up to that speed over
+ * RING_RAMP_MS so the hand-off from the eraser is soft.
+ */
+const RING_TURN_MS = 10500;
+const RING_RAMP_MS = 600;
 
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** Ring angle after `t` ms of running time: a quadratic ramp, then linear. */
+function ringAngle(t: number) {
+  const speed = 360 / RING_TURN_MS;
+  const travelled = t < RING_RAMP_MS ? (t * t) / (2 * RING_RAMP_MS) : t - RING_RAMP_MS / 2;
+  // Right to left: the pose on the right comes to the front.
+  return -(speed * travelled) % 360;
+}
 
 /**
  * Where a pose sits on the ring at angle `deg` (0 = front, ±120 = sides, 180 = back):
@@ -60,12 +71,13 @@ function ringPlacement(deg: number, width = 440, rest = false) {
   const rad = (deg * Math.PI) / 180;
   const front = (1 + Math.cos(rad)) / 2;
   const scale = lerp(0.34, 1, front);
-  // At rest, snap to half pixels so the images do not shimmer between frames.
-  const snap = (n: number) => (rest ? Math.round(n * 2) / 2 : Math.round(n * 100) / 100);
+  // The static first frame snaps to half pixels; while turning, positions stay exact
+  // so the motion glides instead of stepping.
+  const snap = (n: number) => (rest ? Math.round(n * 2) / 2 : n);
   const x = snap(0.4 * width * Math.sin(rad));
   const y = snap(0.12 * width * (1 - front));
   return {
-    transform: `translate3d(${x}px, ${y}px, 0) scale(${scale.toFixed(3)})`,
+    transform: `translate3d(${x}px, ${y}px, 0) scale(${scale.toFixed(4)})`,
     opacity: lerp(0.3, 1, front).toFixed(3),
     zIndex: String(Math.round(front * 10)),
   };
@@ -92,21 +104,19 @@ function usePoseRing(
     const step = 360 / count;
     let started = false;
     let visible = true;
-    let phase: "dwell" | "turn" = "turn";
     let t = 0;
-    let angle = 0;
-    let from = 0;
     let raf = 0;
     let last = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const running = () => started && visible && document.visibilityState === "visible";
 
-    const apply = (rest = false) => {
+    const apply = () => {
       const width = el.offsetWidth || 440;
+      const angle = ringAngle(t);
       items.current.forEach((item, i) => {
         if (!item) return;
-        const p = ringPlacement(angle + i * step, width, rest);
+        const p = ringPlacement(angle + i * step, width);
         item.style.transform = p.transform;
         item.style.opacity = p.opacity;
         item.style.zIndex = p.zIndex;
@@ -118,17 +128,11 @@ function usePoseRing(
         raf = 0;
         return;
       }
+      // Running time only: a pause resumes from the same angle, and a long frame
+      // (tab switch, hiccup) is capped so the ring never jumps.
       t += Math.min(now - last, 100);
       last = now;
-      if (phase === "dwell") {
-        if (t >= DWELL_MS) [phase, t, from] = ["turn", 0, angle];
-      } else {
-        // Right to left: the pose on the right comes to the front.
-        const done = t >= TURN_MS;
-        angle = done ? from - step : from - step * ease(t / TURN_MS);
-        apply(done);
-        if (done) [phase, t] = ["dwell", 0];
-      }
+      apply();
       raf = requestAnimationFrame(frame);
     };
 
@@ -210,7 +214,7 @@ function PoseLines({ sketch, offset }: { sketch: PoseSketch; offset: number }) {
  * it while the pencil fades out, and an eraser rubs the guides away. All the poses
  * stand on their ring from the start (front large, sides smaller and dimmer) and are
  * sketched together, the sides a beat after the front, so nothing appears later; once
- * the eraser leaves, the ring turns right to left, resting on each pose in turn.
+ * the eraser leaves, the ring turns right to left at a steady pace, never stopping on a pose.
  * With reduced motion (or no JavaScript) the images show at once, at rest on the
  * ring, and neither the sketch, the guides nor the eraser is ever visible. Keeps the
  * box size of the plain image (no layout shift).
