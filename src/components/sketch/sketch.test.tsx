@@ -194,4 +194,25 @@ describe("sketch primitives markup", () => {
     expect(base).toMatch(/\.sketch-erased \{\s*opacity: 0;/);
     expect(base).toMatch(/\.sketch-eraser,\s*\.sketch-crumb \{\s*display: none;/);
   });
+
+  test("RobotReveal poses: decorative, only the first pose visible until the ring starts", () => {
+    const html = renderToStaticMarkup(
+      <RobotReveal
+        src="/a.webp"
+        poses={[
+          { src: "/b.webp", scale: 0.8 },
+          { src: "/c.webp", scale: 0.84 },
+        ]}
+      />,
+    );
+    const poses = [
+      ...html.matchAll(
+        /<div class="sketch-pose[^"]*" style="([^"]*)"><img src="([^"]*)" alt="" aria-hidden="true"/g,
+      ),
+    ];
+    expect(poses.map((m) => m[2])).toEqual(["/a.webp", "/b.webp", "/c.webp"]);
+    expect(poses[0][1]).toContain("opacity:1");
+    expect(poses[1][1]).toContain("opacity:0.000");
+    expect(poses[2][1]).toContain("opacity:0.000");
+  });
 });

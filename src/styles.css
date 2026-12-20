@@ -170,6 +170,13 @@
   opacity: 0;
 }
 
+/* Mascot poses on the ring (RobotReveal): placed from script, transforms only. */
+.sketch-pose {
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
 /* Intro-only pieces: guides that get erased, the eraser and its crumbs. */
 .sketch-erased {
   opacity: 0;
@@ -260,7 +267,7 @@
 
 /*
  * Idle motion: a few annotations keep moving a little once drawn (pen notes sway,
- * their arrows nudge toward the target, the marker loop breathes, the robot floats).
+ * their arrows nudge toward the target, the marker loop breathes).
  * Transforms only, paused off screen (data-inview="false"), off with reduced motion.
  */
 @media (prefers-reduced-motion: no-preference) {
@@ -304,16 +311,6 @@
   }
   50% {
     transform: scale(1.02);
-  }
-}
-
-@keyframes sketch-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
   }
 }
 

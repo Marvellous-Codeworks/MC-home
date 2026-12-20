@@ -67,7 +67,7 @@ export function sketchDelay(ms: number, extra?: CSSProperties): CSSProperties {
  * how long one loop takes, and when it starts (after the element has been drawn).
  */
 export function idleMotion(
-  name: "sketch-sway" | "sketch-nudge" | "sketch-breathe" | "sketch-float",
+  name: "sketch-sway" | "sketch-nudge" | "sketch-breathe",
   durMs: number,
   delayMs: number,
   extra?: CSSProperties,

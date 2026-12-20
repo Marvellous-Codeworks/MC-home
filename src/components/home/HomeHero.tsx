@@ -6,6 +6,14 @@ import { MarkerCircle } from "@/components/sketch/MarkerCircle";
 import { RobotReveal } from "@/components/sketch/RobotSketch";
 import { SketchButton } from "@/components/sketch/SketchButton";
 import mascot from "@/assets/suspendy-guy-success.webp";
+import mascotWaving from "@/assets/suspendy-guy.webp";
+import mascotZen from "@/assets/suspendy-guy-lotus.webp";
+
+/** Poses that follow the cheering one, scaled to match its framing. */
+const MASCOT_POSES = [
+  { src: mascotWaving, scale: 0.8 },
+  { src: mascotZen, scale: 0.84 },
+];
 
 export interface HeroProofState {
   proof: Proof;
@@ -76,7 +84,7 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
           </div>
           <div aria-hidden className="relative hidden lg:flex items-center justify-center">
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-warm opacity-50 blur-3xl dark:opacity-15" />
-            <RobotReveal src={mascot} className="h-[440px] w-[440px]" />
+            <RobotReveal src={mascot} poses={MASCOT_POSES} className="h-[440px] w-[440px]" />
           </div>
         </div>
 
