@@ -205,6 +205,7 @@ const en: Dict = {
 
   "product.back.extensions": "← All extensions",
   "product.back.tools": "← All tools",
+  "product.back.tms": "← The Marvellous Suspender",
   "product.features": "Key Features",
   "product.screenshots": "Screenshots",
   "product.learnMore": "Learn More",
@@ -485,6 +486,7 @@ const it: Dict = {
 
   "product.back.extensions": "← Tutte le estensioni",
   "product.back.tools": "← Tutti gli strumenti",
+  "product.back.tms": "← The Marvellous Suspender",
   "product.features": "Caratteristiche principali",
   "product.screenshots": "Screenshot",
   "product.learnMore": "Scopri di più",

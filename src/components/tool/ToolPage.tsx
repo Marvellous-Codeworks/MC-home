@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ReleaseNotes } from "@/components/ReleaseNotes";
+import { BackLink } from "@/components/design/BackLink";
 import { SectionHeading } from "@/components/design/SectionHeading";
 import { Highlight } from "@/components/sketch/Highlight";
 import { PenCheck } from "@/components/sketch/PenCheck";
@@ -73,12 +74,7 @@ export function ToolPage({
       <main>
         <header className="pt-8 md:pt-10 pb-10 md:pb-12">
           <div className={SITE_CONTAINER}>
-            <a
-              href="/#tools"
-              className="inline-block text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {t("product.back.tools")}
-            </a>
+            <BackLink href="/#tools">{t("product.back.tools")}</BackLink>
 
             <div className={`mt-8 grid gap-10 ${side ? `${columns} lg:items-center` : ""}`}>
               <div className="max-w-3xl">

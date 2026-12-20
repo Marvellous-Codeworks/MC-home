@@ -1,5 +1,6 @@
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { BackLink } from "@/components/design/BackLink";
 import { SectionHeading } from "@/components/design/SectionHeading";
 import { PageSection } from "@/components/page/PageSections";
 import { ScreenshotMat } from "@/components/ScreenshotMat";
@@ -80,12 +81,7 @@ export function ExtensionPage({
       <main>
         <header className="pt-8 md:pt-10 pb-10 md:pb-12">
           <div className={SITE_CONTAINER}>
-            <a
-              href="/#extensions"
-              className="inline-block text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {t("product.back.extensions")}
-            </a>
+            <BackLink href="/#extensions">{t("product.back.extensions")}</BackLink>
 
             {/* Pitch on the left, the screenshots pinned beside it from lg up */}
             <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-12">
