@@ -37,7 +37,7 @@ export function PencilFrame({
 }: {
   children: ReactNode;
   inline?: boolean;
-  /** pencil: grey frame just outside the box; ink: dark frame on the box edge (filled buttons). */
+  /** pencil: grey frame just outside the box; ink: frame on the box edge for filled buttons (ink in light, pencil in dark). */
   tone?: "pencil" | "ink";
   delay?: number;
   className?: string;
@@ -52,7 +52,7 @@ export function PencilFrame({
         aria-hidden="true"
         className={`pointer-events-none absolute overflow-visible ${
           tone === "ink"
-            ? "inset-0 h-full w-full text-foreground"
+            ? "inset-0 h-full w-full text-foreground dark:text-pencil"
             : "-left-px -top-px h-[calc(100%+2px)] w-[calc(100%+2px)] text-pencil"
         }`}
       >

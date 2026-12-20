@@ -9,10 +9,11 @@ export const CTA_SKETCH = `${BASE} bg-transparent hover:bg-muted`;
 const SKETCH_FOCUS =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 /**
- * Primary inside an ink PencilFrame (SketchButton): solid ink fill inset 1px with a
- * transparent border, so it sits just inside the drawn stroke.
+ * Primary inside an ink PencilFrame (SketchButton): solid ink fill inset with a
+ * transparent border, so it sits just inside the drawn stroke. In dark the fill is
+ * light, so it sits 3px in and a strip of paper shows between fill and pencil line.
  */
-export const CTA_SKETCH_PRIMARY = `h-11 px-5 rounded-[2px] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors border border-transparent bg-clip-padding bg-foreground text-background hover:bg-foreground/85 ${SKETCH_FOCUS}`;
+export const CTA_SKETCH_PRIMARY = `h-11 px-5 rounded-[2px] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors border dark:border-[3px] border-transparent bg-clip-padding bg-foreground text-background hover:bg-foreground/85 ${SKETCH_FOCUS}`;
 /** CTA_SKETCH plus the focus ring, for use inside SketchButton. */
 export const CTA_SKETCH_FRAMED = `${CTA_SKETCH} ${SKETCH_FOCUS}`;
 /** Smaller sketched secondary, for cards. */

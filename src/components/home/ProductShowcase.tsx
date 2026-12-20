@@ -255,7 +255,7 @@ export function ProductShowcase({
           <div className="relative rounded-sm border border-border bg-muted/40 p-3">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-foreground/5 bg-foreground/10 backdrop-blur-[1px]"
+              className="pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-[2px] border border-foreground/5 bg-tape backdrop-blur-[1px]"
             />
             {preview}
           </div>
