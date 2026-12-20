@@ -4,6 +4,7 @@ import { startDrawing } from "./useDrawOnView";
 import { Highlight } from "./Highlight";
 import { PenNote } from "./PenNote";
 import { PencilFrame } from "./PencilFrame";
+import { RobotReveal } from "./RobotSketch";
 
 type Fake = { dataset: Record<string, string> };
 
@@ -73,5 +74,14 @@ describe("sketch primitives markup", () => {
     expect(svg).toContain("sketch-rough");
     expect(svg).not.toContain("crisp text");
     expect(html).toContain("<p>crisp text</p>");
+  });
+
+  test("RobotReveal: line art is decorative, the image still renders", () => {
+    const html = renderToStaticMarkup(<RobotReveal src="/robot.webp" />);
+    expect(html).toMatch(/<svg aria-hidden="true"[^>]*viewBox="0 0 840 840"/);
+    expect(html).toMatch(
+      /<img[^>]*src="\/robot.webp"[^>]*alt=""|<img[^>]*alt=""[^>]*src="\/robot.webp"/,
+    );
+    expect(html.match(/<path/g)?.length ?? 0).toBeGreaterThan(50);
   });
 });

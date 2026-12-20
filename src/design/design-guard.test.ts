@@ -29,6 +29,7 @@ export const RESTYLED_FILES: string[] = [
   "src/components/sketch/MarkerCircle.tsx",
   "src/components/sketch/ConstructionLines.tsx",
   "src/components/sketch/PenCheck.tsx",
+  "src/components/sketch/RobotSketch.tsx",
 ];
 
 const CTA_FILE = "src/lib/design/cta.ts";

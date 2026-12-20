@@ -5,7 +5,7 @@ import { Highlight } from "@/components/sketch/Highlight";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { PenNote } from "@/components/sketch/PenNote";
 import { MarkerCircle } from "@/components/sketch/MarkerCircle";
-import { ConstructionLines } from "@/components/sketch/ConstructionLines";
+import { RobotReveal } from "@/components/sketch/RobotSketch";
 import mascot from "@/assets/suspendy-guy-success.webp";
 
 export interface HeroProofState {
@@ -79,16 +79,7 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
           </div>
           <div aria-hidden className="relative hidden lg:flex items-center justify-center">
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-warm opacity-50 blur-3xl dark:opacity-15" />
-            <div className="relative h-[440px] w-[440px]">
-              <ConstructionLines className="inset-0 h-full w-full" />
-              <img
-                src={mascot}
-                alt=""
-                width={840}
-                height={840}
-                className="relative h-full w-full"
-              />
-            </div>
+            <RobotReveal src={mascot} className="h-[440px] w-[440px]" />
           </div>
         </div>
 
