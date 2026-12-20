@@ -42,8 +42,14 @@ export interface Companion {
   flip?: boolean;
   opacity?: number;
   blur?: number;
+  /** Viewport width from which this companion shows (where the hero has room for it). */
+  from?: CompanionFrom;
   z: number;
 }
+
+/** Breakpoints a companion can start at, with their (static) Tailwind classes. */
+const FROM_CLASS = { 1100: "hidden min-[1100px]:block", 1280: "hidden xl:block" } as const;
+export type CompanionFrom = keyof typeof FROM_CLASS;
 
 /** 1x1 transparent GIF: the image source below `companionsFrom`. */
 const BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -145,17 +151,22 @@ export function RobotReveal({
       </div>
       {companions.map((c, i) => {
         const offset = (i + 1) * POSE_STAGGER;
+        const hiddenBelow = Math.max(companionsFrom ?? 0, c.from ?? 0);
         return (
-          <div key={c.src} className="sketch-pose absolute" style={companionStyle(c)}>
+          <div
+            key={c.src}
+            className={`sketch-pose absolute ${c.from ? FROM_CLASS[c.from] : ""}`}
+            style={companionStyle(c)}
+          >
             <div
               className="relative h-full w-full"
               style={c.flip ? { transform: "scaleX(-1)" } : undefined}
             >
               {c.sketch && <PoseLines sketch={c.sketch} offset={offset} />}
               <picture>
-                {/* Below `companionsFrom` the crew is hidden: an empty source, so nothing downloads. */}
-                {companionsFrom && (
-                  <source media={`(max-width: ${companionsFrom - 0.02}px)`} srcSet={BLANK_GIF} />
+                {/* Where it is hidden, an empty source, so nothing downloads. */}
+                {hiddenBelow > 0 && (
+                  <source media={`(max-width: ${hiddenBelow - 0.02}px)`} srcSet={BLANK_GIF} />
                 )}
                 <img
                   src={c.src}

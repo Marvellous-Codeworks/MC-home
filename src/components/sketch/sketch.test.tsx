@@ -397,6 +397,23 @@ describe("sketch primitives markup", () => {
     expect(delays[2]).toBeGreaterThan(delays[1]);
   });
 
+  test("RobotReveal crew: companions with `from` stay hidden, and unfetched, below it", () => {
+    const html = renderToStaticMarkup(
+      <RobotReveal
+        src="/a.webp"
+        companionsFrom={1024}
+        companions={[
+          { src: "/b.webp", size: 0.5, x: 0, ground: 400, foot: 1, z: 1 },
+          { src: "/c.webp", size: 0.4, x: 0, ground: 400, foot: 1, z: 1, from: 1280 },
+        ]}
+      />,
+    );
+    expect(html).toContain('<div class="sketch-pose absolute "');
+    expect(html).toContain('class="sketch-pose absolute hidden xl:block"');
+    expect(html).toContain('media="(max-width: 1023.98px)"');
+    expect(html).toContain('media="(max-width: 1279.98px)"');
+  });
+
   test("RobotReveal: no motion after the intro (no ring loop)", () => {
     const src = readFileSync(join(import.meta.dir, "RobotSketch.tsx"), "utf8");
     expect(src).not.toMatch(/requestAnimationFrame|usePoseRing|setInterval/);

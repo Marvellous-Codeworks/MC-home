@@ -21,7 +21,9 @@ import mascotVacation from "@/assets/suspendy-guy-vacation.webp";
 /**
  * The mascot's crew round the front pose (units of a 440 box, scaled to the real one; see RobotReveal):
  * each its own size and ground line, out of focus so the front pose holds the scene,
- * blurrier and a touch fainter the further back they stand.
+ * blurrier and a touch fainter the further back they stand. Between lg and xl the
+ * hero is narrower: the cast is smaller and the companions furthest out stay hidden
+ * (`from`), so nobody reaches the copy.
  */
 const MASCOT_CREW: Companion[] = [
   // The doctor, just behind on the right, thermometer toward the hero.
@@ -58,6 +60,7 @@ const MASCOT_CREW: Companion[] = [
     flip: true,
     opacity: 0.9,
     blur: 1.5,
+    from: 1280,
     z: 1,
   },
   // On holiday further back on the left, drink raised toward the hero.
@@ -71,6 +74,7 @@ const MASCOT_CREW: Companion[] = [
     flip: true,
     opacity: 0.95,
     blur: 1.2,
+    from: 1100,
     z: 2,
   },
   // Hands on hips, furthest back.
@@ -78,11 +82,12 @@ const MASCOT_CREW: Companion[] = [
     src: mascotAlt,
     sketch: ROBOT_SKETCH_ALT,
     size: 0.42,
-    x: 435,
+    x: 415,
     ground: 262,
     foot: 0.956,
     opacity: 0.9,
     blur: 1.5,
+    from: 1280,
     z: 1,
   },
 ];
@@ -182,7 +187,7 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
               src={mascot}
               companions={MASCOT_CREW}
               companionsFrom={1024}
-              className="h-[480px] w-[480px]"
+              className="h-[360px] w-[360px] xl:h-[480px] xl:w-[480px]"
             />
           </div>
         </div>
