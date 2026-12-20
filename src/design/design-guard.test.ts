@@ -5,7 +5,13 @@ import { join } from "node:path";
 const ROOT = join(import.meta.dir, "..", "..");
 
 /** Files already restyled. Later tasks append their paths here. */
-export const RESTYLED_FILES: string[] = ["src/styles.css", "src/routes/__root.tsx"];
+export const RESTYLED_FILES: string[] = [
+  "src/styles.css",
+  "src/routes/__root.tsx",
+  "src/lib/design/cta.ts",
+  "src/components/design/Eyebrow.tsx",
+  "src/components/design/SectionHeading.tsx",
+];
 
 const CTA_FILE = "src/lib/design/cta.ts";
 
