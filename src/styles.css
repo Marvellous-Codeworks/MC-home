@@ -139,6 +139,32 @@
 }
 
 /*
+ * Stuck section heading (StickyHeading): a full-width paper band with the page grain
+ * and a hairline below, behind the heading row. It reaches the viewport edges with a
+ * pseudo element; the page wrapper clips horizontal overflow (overflow-x: clip keeps
+ * sticky working). The grain is fixed to the viewport, so it matches the body's noise
+ * texture closely enough to read as the same sheet.
+ */
+.sticky-band {
+  isolation: isolate;
+}
+.sticky-band::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-color: var(--color-paper);
+  background-image: var(--grain);
+  background-attachment: fixed;
+  border-bottom: 1px solid var(--color-border);
+  opacity: 0;
+  pointer-events: none;
+}
+.sticky-band[data-stuck="true"]::before {
+  opacity: 1;
+}
+
+/*
  * Sketch layer (src/components/sketch). Elements start undrawn and draw once their
  * root gets data-drawn="true" (see useDrawOnView). The undrawn initial states only
  * apply under html.sketch-js (set by an inline script in the root head) and without

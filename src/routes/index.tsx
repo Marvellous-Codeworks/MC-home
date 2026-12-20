@@ -137,7 +137,7 @@ function Index() {
   const proof = aggregateProof([tmsStats.data, tgdStats.data], [tmsGithub.data, tgdGithub.data]);
 
   return (
-    <div className="min-h-screen text-foreground">
+    <div className="min-h-screen overflow-x-clip text-foreground">
       <SiteNav extensionsHref="#extensions" toolsHref="#tools" />
 
       <HomeHero
