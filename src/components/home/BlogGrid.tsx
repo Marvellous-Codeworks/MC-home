@@ -41,14 +41,14 @@ export function BlogGrid() {
   const recent = [...posts].sort((a, b) => time(b) - time(a)).slice(0, POSTS_SHOWN);
 
   return (
-    <div className="grid md:grid-cols-3 gap-10 md:gap-8">
+    <div className="grid md:grid-cols-3 gap-8 md:gap-6">
       {recent.map((post) => (
         <a
           key={post.id}
           href={post.url}
           target="_blank"
           rel="noreferrer"
-          className="group flex flex-col gap-3 border-t border-border pt-6"
+          className="group flex flex-col gap-3 border-t border-border pt-5"
         >
           {post.date && (
             <span className="text-xs text-muted-foreground">{formatDate(post.date)}</span>

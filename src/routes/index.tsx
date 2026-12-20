@@ -90,7 +90,7 @@ function HomeSection({
   return (
     <section id={id} className="scroll-mt-24 px-6">
       <div
-        className={`max-w-6xl mx-auto py-20 md:py-24 ${divider ? "border-t border-border" : ""}`}
+        className={`max-w-6xl mx-auto py-14 md:py-16 ${divider ? "border-t border-border" : ""}`}
       >
         {children}
       </div>
@@ -149,10 +149,10 @@ function Index() {
       <main>
         {/* Extensions: one row per product, text and gallery alternating */}
         <HomeSection id="extensions">
-          <div className="mb-12">
+          <div className="mb-8">
             <SectionHeading title={t("nav.extensions")} />
           </div>
-          <div className="space-y-20 md:space-y-28">
+          <div className="space-y-12 md:space-y-16">
             <ProductShowcase
               name={t("tms.name")}
               description={t("tms.description")}
@@ -208,7 +208,7 @@ function Index() {
         </HomeSection>
 
         {/* Principles: a quiet full-width band right under the products */}
-        <section className="bg-muted/40 px-6 py-20 md:py-24">
+        <section className="bg-muted/40 px-6 py-12">
           <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10 md:gap-12">
             {[
               { n: "01", t: t("trust.01.t"), b: t("trust.01.b") },
@@ -226,7 +226,7 @@ function Index() {
 
         {/* Self-hostable tools */}
         <HomeSection id="tools" divider={false}>
-          <div className="mb-10">
+          <div className="mb-8">
             <SectionHeading title={t("nav.tools")} />
           </div>
           <ToolCards />
@@ -234,7 +234,7 @@ function Index() {
 
         {/* Blog */}
         <HomeSection>
-          <div className="mb-10">
+          <div className="mb-8">
             <SectionHeading
               title={t("blog.section")}
               action={

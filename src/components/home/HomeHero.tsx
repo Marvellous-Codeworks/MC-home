@@ -29,7 +29,7 @@ function ProofItem({ value, label, loading }: { value: string; label: string; lo
 export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofState) {
   const { t } = useI18n();
   return (
-    <header id="hero" className="px-6 pt-20 md:pt-24 pb-20 md:pb-24">
+    <header id="hero" className="px-6 pt-8 md:pt-10 pb-14 md:pb-16">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-[1fr_1.05fr] gap-12 items-center">
           <div>
@@ -41,10 +41,10 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
               {t("hero.title.b")}
               {t("hero.title.c")}
             </h1>
-            <p className="mt-8 text-lg text-muted-foreground max-w-[50ch] text-pretty">
+            <p className="mt-6 text-lg text-muted-foreground max-w-[50ch] text-pretty">
               {t("hero.ext.subtitle")}
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="/tms" className={CTA_PRIMARY}>
                 {t("tms.name")}
               </a>
@@ -60,12 +60,12 @@ export function HomeHero({ proof, extensionsLoading, starsLoading }: HeroProofSt
               alt=""
               width={840}
               height={840}
-              className="relative h-[460px] w-[460px]"
+              className="relative h-[440px] w-[440px]"
             />
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-border flex flex-wrap gap-x-14 gap-y-6">
+        <div className="mt-6 pt-6 border-t border-border flex flex-wrap gap-x-14 gap-y-6">
           <ProofItem
             value={formatUsersTotal(proof.users)}
             label={t("home.proof.users")}

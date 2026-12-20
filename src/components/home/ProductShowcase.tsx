@@ -163,7 +163,7 @@ function StatsLine({
   }
 
   return (
-    <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground leading-relaxed">
+    <p className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-muted-foreground leading-relaxed">
       {items.map((item, i) => (
         <Fragment key={item.key}>
           {i > 0 && (
@@ -200,7 +200,7 @@ export function ProductShowcase({
   const repoHref = github?.repoUrl ?? sourceUrl;
 
   return (
-    <article className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <article className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
       <div>
         <h3 className="text-2xl font-semibold tracking-[-0.02em]">
           {pageUrl ? (
