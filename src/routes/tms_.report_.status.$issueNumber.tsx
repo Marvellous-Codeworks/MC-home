@@ -14,12 +14,21 @@ import { SketchButton } from "@/components/sketch/SketchButton";
 import { LINK_BRAND } from "@/lib/design/cta";
 import { ALERT_ERROR, NOTICE_CARD, TEXTAREA } from "@/lib/design/form";
 import { SITE_CONTAINER, SPLIT_SECTION, TAG, TAG_NEUTRAL } from "@/lib/design/layout";
+import { socialMeta } from "@/lib/seo";
 const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
 
 export const Route = createFileRoute("/tms_/report_/status/$issueNumber")({
   validateSearch: (search: Record<string, unknown>) => ({
     rt: typeof search.rt === "string" ? search.rt : undefined,
   }),
+  // The URL never includes ?rt=: the reply token must not end up in a canonical or a preview.
+  head: ({ params }) => {
+    const social = socialMeta({
+      path: `/tms/report/status/${encodeURIComponent(params.issueNumber)}`,
+      image: "tms",
+    });
+    return { meta: social.meta, links: social.links };
+  },
   component: TmsReportStatusPage,
 });
 

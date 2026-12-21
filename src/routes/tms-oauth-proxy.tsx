@@ -11,8 +11,11 @@ import { useI18n } from "@/lib/i18n";
 import { OAUTH_PROXY_REPO as PROXY_REPO } from "@/lib/links";
 import { SPLIT_SECTION } from "@/lib/design/layout";
 import proxyIcon from "@/assets/tms-oauth-proxy-icon.svg";
+import { socialMeta } from "@/lib/seo";
 
 const PROXY_DOCS_URL = "https://kb.marvellouscode.works/docs/tms-oauth-proxy/overview";
+
+const SOCIAL = socialMeta({ path: "/tms-oauth-proxy", image: "tms-oauth-proxy" });
 
 export const Route = createFileRoute("/tms-oauth-proxy")({
   head: () => ({
@@ -30,7 +33,9 @@ export const Route = createFileRoute("/tms-oauth-proxy")({
           "A tiny, self-hostable Cloudflare Worker that keeps a browser extension's OAuth client secret out of its package.",
       },
       { property: "og:type", content: "website" },
+      ...SOCIAL.meta,
     ],
+    links: SOCIAL.links,
   }),
   component: OAuthProxyPage,
 });

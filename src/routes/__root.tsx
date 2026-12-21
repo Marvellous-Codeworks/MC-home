@@ -8,6 +8,7 @@ import { ThemeProvider } from "../lib/theme";
 import { I18nProvider } from "../lib/i18n";
 import { bootScript } from "../lib/boot-script";
 import { ErrorPage, NotFoundPage } from "../components/page/StatusPages";
+import { defaultSocialMeta } from "../lib/seo";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -28,7 +29,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Open-source software for the professional web, from Chromium extensions to self-hostable utilities.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      ...defaultSocialMeta,
     ],
     links: [
       {

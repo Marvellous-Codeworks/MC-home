@@ -33,6 +33,9 @@ import { TGD_SLIDES, TMS_HOME_SLIDES } from "@/lib/slides";
 import { PenNote } from "@/components/sketch/PenNote";
 import { PenCheck } from "@/components/sketch/PenCheck";
 import { MarkerText } from "@/components/sketch/MarkerText";
+import { socialMeta } from "@/lib/seo";
+
+const SOCIAL = socialMeta({ path: "/", image: "home" });
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,6 +46,7 @@ export const Route = createFileRoute("/")({
         title: "Marvellous Codeworks Blog",
         href: BLOG_RSS_URL,
       },
+      ...SOCIAL.links,
     ],
     meta: [
       { title: "Marvellous Codeworks — Precision Tools for the Web" },
@@ -58,6 +62,7 @@ export const Route = createFileRoute("/")({
           "Open-source software for the professional web: memory-efficient Chromium extensions, plus self-hostable utilities like logdrop and OAuth Proxy for Google.",
       },
       { property: "og:type", content: "website" },
+      ...SOCIAL.meta,
     ],
   }),
   component: Index,
