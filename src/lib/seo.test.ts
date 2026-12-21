@@ -16,6 +16,9 @@ const routeFiles = readdirSync(ROUTES_DIR).filter(
   (f) => f.endsWith(".tsx") && f !== "__root.tsx" && !f.endsWith(".test.tsx"),
 );
 
+// Per-user pages: a card for shared links, but noindex and no canonical URL.
+const PRIVATE_ROUTES = new Set(["tms_.report_.status.$issueNumber.tsx"]);
+
 const content = (meta: Meta[], key: string) =>
   meta.find((m) => m.property === key || m.name === key)?.content;
 
@@ -66,8 +69,15 @@ describe("every route head", () => {
       expect(content(meta, "og:site_name")).toBe("Marvellous Codeworks");
 
       const url = content(meta, "og:url");
-      expect(url).toStartWith(`${SITE_URL}/`);
       const canonical = links.filter((l) => l.rel === "canonical");
+      if (PRIVATE_ROUTES.has(file)) {
+        // Private pages stay out of search: no canonical, no og:url.
+        expect(content(meta, "robots")).toBe("noindex, nofollow");
+        expect(url).toBeUndefined();
+        expect(canonical).toEqual([]);
+        return;
+      }
+      expect(url).toStartWith(`${SITE_URL}/`);
       expect(canonical).toEqual([{ rel: "canonical", href: url }]);
     });
   }

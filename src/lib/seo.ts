@@ -30,7 +30,8 @@ export function absoluteUrl(path: string): string {
   return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 }
 
-function imageMeta(image: OgImage): Meta[] {
+/** Card tags only (image, site name, Twitter card), for pages that must not have a canonical URL. */
+export function imageMeta(image: OgImage): Meta[] {
   const url = `${SITE_URL}/og/${image}.png`;
   const alt = OG_IMAGES[image];
   return [
