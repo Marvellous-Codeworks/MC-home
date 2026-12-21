@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
 import { TMS_TERMS_CONTENT } from "@/lib/tms-legal-content";
+import { socialMeta } from "@/lib/seo";
+
+const SOCIAL = socialMeta({ path: "/tms/terms", image: "tms" });
 
 export const Route = createFileRoute("/tms_/terms")({
   head: () => ({
@@ -13,7 +16,9 @@ export const Route = createFileRoute("/tms_/terms")({
       },
       { property: "og:title", content: "Terms of Use — The Marvellous Suspender" },
       { name: "robots", content: "noindex" },
+      ...SOCIAL.meta,
     ],
+    links: SOCIAL.links,
   }),
   component: () => <LegalPage content={TMS_TERMS_CONTENT} />,
 });

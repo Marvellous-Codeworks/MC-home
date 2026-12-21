@@ -12,6 +12,7 @@ import logdropUploadResult from "@/assets/logdrop-upload-result.webp";
 import logdropAdminLogin from "@/assets/logdrop-admin-login.webp";
 import logdropAdminDashboard from "@/assets/logdrop-admin-dashboard.webp";
 import logdropPasteView from "@/assets/logdrop-paste-view.webp";
+import { socialMeta } from "@/lib/seo";
 
 const SLIDES = [
   { src: logdropUploadFilled, alt: "logdrop — uploading a log, ready to submit" },
@@ -23,6 +24,8 @@ const SLIDES = [
 
 const LOGDROP_URL = "https://logdrop.marvellouscode.works";
 const LOGDROP_DOCS_URL = "https://kb.marvellouscode.works/docs/logdrop/overview";
+
+const SOCIAL = socialMeta({ path: "/logdrop", image: "logdrop" });
 
 export const Route = createFileRoute("/logdrop")({
   head: () => ({
@@ -40,7 +43,9 @@ export const Route = createFileRoute("/logdrop")({
           "A generic, self-hostable plain-text drop-off for safely sharing diagnostic reports and logs.",
       },
       { property: "og:type", content: "website" },
+      ...SOCIAL.meta,
     ],
+    links: SOCIAL.links,
   }),
   component: LogdropPage,
 });

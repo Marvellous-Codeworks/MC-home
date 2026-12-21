@@ -1,0 +1,240 @@
+<!doctype html>
+<!--
+  Social card template (1200x630). scripts/og/render.mjs fills the {{...}} slots for
+  each card in scripts/og/cards.mjs, inlines fonts and images as data URLs, and
+  screenshots the page with headless Chrome. Colours are the light-theme sketchbook
+  tokens from src/styles.css.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      {{FONTS}}
+
+      :root {
+        --paper: oklch(0.993 0.002 100);
+        --paper-warm: oklch(0.975 0.018 88);
+        --foreground: oklch(0.18 0.006 265);
+        --pencil: oklch(0.42 0.01 265);
+        --pen: oklch(0.52 0.19 262);
+        --brand: oklch(0.5 0.17 25);
+        --highlighter: oklch(0.9 0.16 95 / 0.75);
+        --tape: oklch(0.18 0.006 265 / 0.1);
+        --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .03 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        font-family: "Geist", sans-serif;
+        color: var(--foreground);
+        background:
+          var(--grain),
+          radial-gradient(120% 90% at 100% 100%, var(--paper-warm), transparent 60%),
+          var(--paper);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Everything that matters stays 64px from the edges (crop-safe on X, LinkedIn, Facebook). */
+      .safe {
+        position: absolute;
+        inset: 64px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .brand img {
+        height: 46px;
+        width: auto;
+      }
+
+      /* Centred between the brand line and the domain line. */
+      .copy {
+        position: absolute;
+        left: 0;
+        top: 72px;
+        bottom: 44px;
+        width: {{COPY_WIDTH}}px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* Like the site's Eyebrow: a pen note in Caveat with a small logo-red dot. */
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: "Caveat", cursive;
+        font-size: 40px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--pen);
+        margin-bottom: 18px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--brand);
+        flex: none;
+      }
+
+      h1 {
+        font-size: {{TITLE_SIZE}}px;
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+      }
+
+      /* Two marker passes, like .sketch-highlight on the site. */
+      .hl {
+        background-image:
+          linear-gradient(var(--highlighter), var(--highlighter)),
+          linear-gradient(
+            color-mix(in oklab, var(--highlighter) 55%, transparent),
+            color-mix(in oklab, var(--highlighter) 55%, transparent)
+          );
+        background-repeat: no-repeat;
+        background-position:
+          0 92%,
+          0 82%;
+        background-size:
+          100% 0.34em,
+          100% 0.48em;
+        padding-inline: 0.08em;
+        margin-inline: -0.08em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+
+      .tagline {
+        margin-top: 26px;
+        font-size: {{TAGLINE_SIZE}}px;
+        line-height: 1.3;
+        color: var(--pencil);
+        max-width: {{TAGLINE_WIDTH}}px;
+      }
+
+      .domain {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Geist Mono", monospace;
+        font-size: 22px;
+        font-weight: 500;
+        color: var(--pencil);
+      }
+      /* The logo red, used once: a short hand-drawn stroke before the domain. */
+      .domain svg {
+        width: 38px;
+        height: 12px;
+      }
+
+      .media {
+        position: absolute;
+        right: {{MEDIA_RIGHT}}px;
+        bottom: {{MEDIA_BOTTOM}}px;
+      }
+      .media img.mascot {
+        display: block;
+        width: {{MEDIA_SIZE}}px;
+        height: auto;
+      }
+      /* A product icon pinned to the page with a strip of masking tape. */
+      .media .tile {
+        position: relative;
+        transform: rotate(3deg);
+      }
+      .media .tile img {
+        display: block;
+        width: {{MEDIA_SIZE}}px;
+        height: {{MEDIA_SIZE}}px;
+        border-radius: 22%;
+        box-shadow:
+          0 1px 0 oklch(0.18 0.006 265 / 0.06),
+          0 18px 40px -18px oklch(0.18 0.006 265 / 0.35);
+      }
+      .media .tile::before {
+        content: "";
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        width: 120px;
+        height: 36px;
+        transform: translateX(-50%) rotate(-6deg);
+        background: var(--tape);
+        z-index: 1;
+      }
+
+      .note {
+        position: absolute;
+        right: {{NOTE_RIGHT}}px;
+        top: {{NOTE_TOP}}px;
+        font-family: "Caveat", cursive;
+        font-size: 40px;
+        font-weight: 600;
+        color: var(--pen);
+        transform: rotate(-4deg);
+        white-space: nowrap;
+      }
+      .note svg {
+        position: absolute;
+        width: 70px;
+        height: 56px;
+        left: {{ARROW_LEFT}}px;
+        top: 44px;
+        overflow: visible;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="safe">
+      <div class="brand"><img src="{{LOGO}}" alt="" />Marvellous Codeworks</div>
+
+      <div class="copy">
+        {{EYEBROW}}
+        <h1>{{TITLE}}</h1>
+        <p class="tagline">{{TAGLINE}}</p>
+      </div>
+
+      <div class="domain">
+        <svg viewBox="0 0 38 12" aria-hidden="true">
+          <path
+            d="M2 7.5 C 10 4, 18 9, 26 5.5 S 34 5, 36 6"
+            fill="none"
+            stroke="oklch(0.5 0.17 25)"
+            stroke-width="3.2"
+            stroke-linecap="round"
+          />
+        </svg>
+        {{DOMAIN}}
+      </div>
+
+      <div class="media">{{MEDIA}}</div>
+
+      {{NOTE}}
+    </div>
+  </body>
+</html>

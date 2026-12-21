@@ -15,6 +15,9 @@ import {
   githubRepoUrl,
 } from "@/lib/links";
 import { TGD_SLIDES as SLIDES } from "@/lib/slides";
+import { socialMeta } from "@/lib/seo";
+
+const SOCIAL = socialMeta({ path: "/tgd", image: "tgd" });
 
 export const Route = createFileRoute("/tgd")({
   head: () => ({
@@ -32,7 +35,9 @@ export const Route = createFileRoute("/tgd")({
           "Native Chromium tab discarding. Zero performance overhead, force purge hotkey, smart context whitelist — all open source.",
       },
       { property: "og:type", content: "website" },
+      ...SOCIAL.meta,
     ],
+    links: SOCIAL.links,
   }),
   component: TgdPage,
 });

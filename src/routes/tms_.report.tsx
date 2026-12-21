@@ -9,11 +9,15 @@ import { ALERT_ERROR } from "@/lib/design/form";
 import { PencilFrame } from "@/components/sketch/PencilFrame";
 import { PinnedSheet } from "@/components/sketch/PinnedSheet";
 import { SITE_CONTAINER } from "@/lib/design/layout";
+import { socialMeta } from "@/lib/seo";
+
+const SOCIAL = socialMeta({ path: "/tms/report", image: "tms" });
 
 export const Route = createFileRoute("/tms_/report")({
   validateSearch: (search: Record<string, unknown>) => ({
     error: typeof search.error === "string" ? search.error : undefined,
   }),
+  head: () => ({ meta: SOCIAL.meta, links: SOCIAL.links }),
   component: TmsReportPage,
 });
 

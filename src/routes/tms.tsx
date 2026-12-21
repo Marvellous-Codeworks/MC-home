@@ -9,6 +9,9 @@ import { SlidersHorizontal, RotateCcw, Zap } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { TMS_BLOG_TAG as BLOG_TAG, TMS_REPO, TMS_STORE_URL, githubRepoUrl } from "@/lib/links";
 import { TMS_SLIDES as SLIDES } from "@/lib/slides";
+import { socialMeta } from "@/lib/seo";
+
+const SOCIAL = socialMeta({ path: "/tms", image: "tms" });
 
 export const Route = createFileRoute("/tms")({
   head: () => ({
@@ -26,7 +29,9 @@ export const Route = createFileRoute("/tms")({
           "Granular tab hibernation for Chromium. Screenshot previews, session recovery, battery power mode — all open source.",
       },
       { property: "og:type", content: "website" },
+      ...SOCIAL.meta,
     ],
+    links: SOCIAL.links,
   }),
   component: TmsPage,
 });

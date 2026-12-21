@@ -14,11 +14,17 @@ import { SketchButton } from "@/components/sketch/SketchButton";
 import { LINK_BRAND } from "@/lib/design/cta";
 import { ALERT_ERROR, NOTICE_CARD, TEXTAREA } from "@/lib/design/form";
 import { SITE_CONTAINER, SPLIT_SECTION, TAG, TAG_NEUTRAL } from "@/lib/design/layout";
+import { imageMeta } from "@/lib/seo";
 const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
 
 export const Route = createFileRoute("/tms_/report_/status/$issueNumber")({
   validateSearch: (search: Record<string, unknown>) => ({
     rt: typeof search.rt === "string" ? search.rt : undefined,
+  }),
+  // A reporter's private status page: kept out of search, so no canonical or og:url,
+  // but a shared link still gets the TMS card.
+  head: () => ({
+    meta: [{ name: "robots", content: "noindex, nofollow" }, ...imageMeta("tms")],
   }),
   component: TmsReportStatusPage,
 });
