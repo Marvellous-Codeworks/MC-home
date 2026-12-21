@@ -77,14 +77,25 @@
         justify-content: center;
       }
 
+      /* Like the site's Eyebrow: a pen note in Caveat with a small logo-red dot. */
       .eyebrow {
-        font-family: "Geist Mono", monospace;
-        font-size: 21px;
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--pencil);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: "Caveat", cursive;
+        font-size: 40px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--pen);
         margin-bottom: 18px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--brand);
+        flex: none;
       }
 
       h1 {
