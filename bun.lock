@@ -6,7 +6,7 @@
       "name": "tanstack_start_ts",
       "dependencies": {
         "@fontsource/caveat": "^6.0.0",
-        "@fontsource/geist": "^5.3.1",
+        "@fontsource/geist": "^6.0.0",
         "@fontsource/geist-mono": "^5.3.1",
         "@hookform/resolvers": "^5.2.2",
         "@radix-ui/react-accordion": "^1.2.12",
@@ -157,7 +157,7 @@
 
     "@fontsource/caveat": ["@fontsource/caveat@6.0.0", "", {}, "sha512-F2+7r93mjaowUUAqIDzuvBhBnp58Tfu1HXWZVerpLK+f5qehEAUOVgeZuIqDxPvfQw2gVgDRUFsu016P8G/0zQ=="],
 
-    "@fontsource/geist": ["@fontsource/geist@5.3.1", "", {}, "sha512-6qMzazwZ7/0dEGlaMOdLrTa79YpWIEs/OLQ7OOD2K2dSnAguZj08gcVa6/6rviX7Gp+OLMaUYRpA8xnW37A0+w=="],
+    "@fontsource/geist": ["@fontsource/geist@6.0.0", "", {}, "sha512-UEeTsTDYC2wiisdqgYh8pKF269Xzrm5uAa4P33j6bwLiT+Y0726/l8q+mFsofiMhX7dQTTctgcqqQawOkS1Wkw=="],
 
     "@fontsource/geist-mono": ["@fontsource/geist-mono@5.3.1", "", {}, "sha512-Zln23k+Zpo++dJfjTYZ0rJ9fBmWoNBP2b2F60kkeViwTzx1J0EmpEvSMpP4IBrpxJvNTnp3AVCCjgZA4hffS5g=="],
 
