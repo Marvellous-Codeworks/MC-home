@@ -104,7 +104,7 @@ export async function fetchGithubStats(owner: string, repo: string): Promise<Git
 }
 
 export const getGithubStats = createServerFn({ method: "GET" })
-  .inputValidator((data: { owner: string; repo: string }) => {
+  .validator((data: { owner: string; repo: string }) => {
     const ok = /^[a-zA-Z0-9._-]+$/;
     if (!ok.test(data.owner) || !ok.test(data.repo)) {
       throw new Error("Invalid repo coordinates");

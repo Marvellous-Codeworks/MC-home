@@ -21,7 +21,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_ELAPSED_MS = 3000;
 
 export const submitReport = createServerFn({ method: "POST" })
-  .inputValidator((data: SubmitReportInput) => {
+  .validator((data: SubmitReportInput) => {
     if (!EMAIL_RE.test(data.email)) throw new Error("Invalid email");
     if (data.title.trim().length < 5 || data.title.length > 200) {
       throw new Error("Invalid title");
