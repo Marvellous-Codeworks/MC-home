@@ -177,7 +177,13 @@ export function ReportForm({
   return (
     <Form {...form}>
       {/* Short fields pair up from md; long text, hints and the submit row span both columns */}
-      <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-6 md:grid-cols-2 md:gap-x-8">
+      {/* noValidate: the browser's own check on the email field would block the submit
+          before ours runs, hiding the errors on the other fields. */}
+      <form
+        noValidate
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="grid gap-6 md:grid-cols-2 md:gap-x-8"
+      >
         <input
           type="text"
           tabIndex={-1}
