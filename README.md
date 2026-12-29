@@ -47,7 +47,9 @@ bun install        # install dependencies
 bun run dev        # dev server with live reload
 bun run build      # production build
 bun run preview    # preview the production build locally
+bun run typecheck  # TypeScript
 bun run lint       # ESLint
+bun test           # offline tests
 bun run format     # Prettier
 ```
 
@@ -60,6 +62,8 @@ The site needs no configuration to start. For live stats and the report flow, co
 | `RESEND_API_KEY`      | Report confirmation emails                                        |
 | `REPORT_TOKEN_SECRET` | Signing the confirmation link                                     |
 | `SITE_URL`            | Absolute links in emails                                          |
+
+The [CI](.github/workflows/ci.yml) workflow runs the type check, the linter, the tests and the build on every pull request and on every push to `main`.
 
 ## Live data checks
 
