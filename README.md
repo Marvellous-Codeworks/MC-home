@@ -46,7 +46,6 @@ Requires [Bun](https://bun.sh/).
 bun install        # install dependencies
 bun run dev        # dev server with live reload
 bun run build      # production build
-bun run preview    # preview the production build locally
 bun run typecheck  # TypeScript
 bun run lint       # ESLint
 bun test           # offline tests
