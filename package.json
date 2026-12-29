@@ -14,7 +14,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/caveat": "^6.0.0",
     "@fontsource/geist": "^5.3.1",
     "@fontsource/geist-mono": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
