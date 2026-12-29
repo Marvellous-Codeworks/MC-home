@@ -33,6 +33,14 @@ updates:
           - "prettier"
           - "globals"
     ignore:
+      # Pinned to a beta the Vercel deploy works with; betas are numbered as patch
+      # releases, so every update type is listed. Security updates still come through.
       - dependency-name: "nitro"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+      # typescript-eslint does not support TypeScript 7 yet (peer range: <6.1.0).
+      - dependency-name: "typescript"
         update-types:
           - "version-update:semver-major"
