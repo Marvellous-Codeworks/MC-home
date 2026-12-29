@@ -6,7 +6,7 @@ export type { BlogPost } from "./blog-feed";
 const MAX_POSTS = 3;
 
 export const getBlogPostsByTag = createServerFn({ method: "GET" })
-  .inputValidator((data: { tag: string }) => data)
+  .validator((data: { tag: string }) => data)
   .handler(async ({ data }): Promise<BlogPost[]> => {
     try {
       return parseBlogFeed(await fetchBlogFeedXml(), { tag: data.tag, max: MAX_POSTS });

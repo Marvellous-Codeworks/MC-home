@@ -62,7 +62,7 @@ export async function fetchExtensionStats(url: string): Promise<ExtensionStats> 
 }
 
 export const getExtensionStats = createServerFn({ method: "GET" })
-  .inputValidator((data: { url: string }) => {
+  .validator((data: { url: string }) => {
     if (!/^https:\/\/chromewebstore\.google\.com\/detail\//.test(data.url)) {
       throw new Error("Invalid Chrome Web Store URL");
     }

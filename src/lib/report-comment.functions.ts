@@ -15,7 +15,7 @@ export interface PostReportCommentInput {
 }
 
 export const postReportComment = createServerFn({ method: "POST" })
-  .inputValidator((data: PostReportCommentInput) => {
+  .validator((data: PostReportCommentInput) => {
     if (data.body.trim().length < 1 || data.body.length > 3000) {
       throw new Error("Invalid comment body");
     }
